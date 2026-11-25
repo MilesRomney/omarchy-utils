@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>TigerVNC</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFCF0"/>
+      <stop offset="100%" stop-color="#f2efe4"/>
+    </linearGradient>
+    <clipPath id="face">
+      <rect x="54" y="54" width="148" height="148" rx="28"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#CECDC3" stroke-width="3"/>
+  <g clip-path="url(#face)">
+    <rect x="54" y="54" width="148" height="148" rx="28" fill="#d0772b"/>
+    <path d="M 68 54 L 84 82 L 96 54 Z" fill="#100F0F"/>
+    <path d="M 122 54 L 114 86 L 136 54 Z" fill="#100F0F"/>
+    <path d="M 54 102 C 74 96 86 106 94 118" fill="none" stroke="#100F0F" stroke-width="12" stroke-linecap="round"/>
+    <path d="M 86 126 C 106 104 154 100 182 114 C 170 142 138 158 104 150 C 92 146 84 136 86 126 Z" fill="#FFFCF0" stroke="#100F0F" stroke-width="10" stroke-linejoin="round"/>
+    <circle cx="132" cy="128" r="18" fill="#879A39" stroke="#100F0F" stroke-width="6"/>
+    <circle cx="132" cy="128" r="7" fill="#100F0F"/>
+    <path d="M 84 172 C 118 190 158 186 184 166" fill="none" stroke="#100F0F" stroke-width="12" stroke-linecap="round"/>
+  </g>
+</svg>

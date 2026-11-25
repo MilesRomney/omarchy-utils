@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Neovim</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2525"/>
+      <stop offset="100%" stop-color="#211b1b"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#403e41" stroke-width="3"/>
+  <g>
+    <polygon points="66,86 100,56 100,200 66,170" fill="#85dacc"/>
+    <polygon points="156,56 190,86 190,170 156,200" fill="#adda78"/>
+    <polygon points="100,56 190,170 156,200 66,86" fill="#c8e292"/>
+    <polygon points="66,86 100,129 100,56" fill="#211b1b" opacity="0.18"/>
+    <polygon points="156,200 156,127 190,170" fill="#211b1b" opacity="0.22"/>
+  </g>
+</svg>

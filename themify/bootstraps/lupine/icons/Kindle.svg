@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fafafa"/>
+      <stop offset="100%" stop-color="#ececec"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="56%" cy="62%" r="58%">
+      <stop offset="0%" stop-color="#358fff" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#3264eb" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#013a6f" stop-opacity="0.16"/>
+    </radialGradient>
+    <clipPath id="badgeClip">
+      <rect x="50" y="50" width="156" height="156" rx="34"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#d0d0d0" stroke-width="3"/>
+  <g clip-path="url(#badgeClip)">
+    <rect x="50" y="50" width="156" height="156" fill="url(#glow)"/>
+    <circle cx="72" cy="74" r="3" fill="#3264eb"/>
+    <circle cx="176" cy="70" r="3.5" fill="#3264eb"/>
+    <circle cx="190" cy="94" r="2.5" fill="#4a2fd0"/>
+    <circle cx="150" cy="64" r="2.5" fill="#3264eb"/>
+    <path d="M 48 176 C 84 162 124 168 156 184 C 176 192 194 190 210 180 L 210 212 L 48 212 Z" fill="#013a6f"/>
+    <circle cx="108" cy="86" r="18" fill="#212121"/>
+    <path d="M 94 102 C 80 112 76 134 80 156 C 82 166 94 170 110 166 L 136 154 L 154 182 L 166 176 L 146 140 C 142 132 134 130 124 134 L 108 140 L 114 114 Z" fill="#212121"/>
+    <path d="M 106 116 L 132 132 L 154 118" fill="none" stroke="#212121" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 150 118 L 166 96" fill="none" stroke="#3264eb" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

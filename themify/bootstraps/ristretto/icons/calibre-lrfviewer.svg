@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>LRF viewer</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2525"/>
+      <stop offset="100%" stop-color="#211b1b"/>
+    </linearGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fcd675"/>
+      <stop offset="100%" stop-color="#f38d70"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#403e41" stroke-width="3"/>
+  <g transform="rotate(-12 122 126)">
+    <rect x="66" y="54" width="112" height="142" rx="12" fill="url(#cover)"/>
+    <path d="M 78 54 L 92 54 L 92 196 L 78 196 C 71 196 66 191 66 184 L 66 66 C 66 59 71 54 78 54 Z" fill="#181414"/>
+    <rect x="82" y="182" width="90" height="10" rx="5" fill="#e6d9db"/>
+  </g>
+  <line x1="168" y1="166" x2="196" y2="194" stroke="#c3b7b8" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="144" cy="142" r="34" fill="#85dacc" fill-opacity="0.35" stroke="#e6d9db" stroke-width="12"/>
+</svg>

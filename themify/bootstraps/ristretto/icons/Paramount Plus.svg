@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Paramount Plus</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2525"/>
+      <stop offset="100%" stop-color="#211b1b"/>
+    </linearGradient>
+    <linearGradient id="dome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8a788"/>
+      <stop offset="100%" stop-color="#f38d70"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#403e41" stroke-width="3"/>
+  <g>
+    <path d="M 62,188 A 76,76 0 1 1 194,188 L 128,108 Z" fill="url(#dome)"/>
+    <polygon points="128,116 176,188 128,188" fill="#211b1b" opacity="0.35"/>
+    <polygon points="128,116 146,144 134,148 128,136 118,150 108,144" fill="#e6d9db"/>
+  </g>
+</svg>

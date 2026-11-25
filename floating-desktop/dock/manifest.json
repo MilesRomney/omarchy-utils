@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "omarchyutils.dock",
+  "name": "Refined Dock",
+  "version": "1.0.0",
+  "author": "Omarchy",
+  "description": "Theme borders, 50% background, added padding and themed icons on floating workspaces",
+  "kinds": [
+    "service",
+    "menu"
+  ],
+  "entryPoints": {
+    "service": "Dock.qml",
+    "menu": "AppsMenu.qml"
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.dock"
+  }
+}

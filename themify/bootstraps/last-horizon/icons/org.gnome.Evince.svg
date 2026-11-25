@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Document Viewer</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c0b0c"/>
+      <stop offset="100%" stop-color="#090809"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#584e51" stroke-width="3"/>
+  <rect x="66" y="48" width="124" height="156" rx="16" fill="#e2dddc"/>
+  <g stroke="#584e51" stroke-width="10" stroke-linecap="round">
+    <line x1="86" y1="74" x2="132" y2="74"/>
+    <line x1="86" y1="96" x2="124" y2="96"/>
+    <line x1="86" y1="118" x2="124" y2="118"/>
+  </g>
+  <rect x="140" y="68" width="36" height="54" rx="6" fill="#c38b7b"/>
+  <g fill="#0c0b0c" fill-opacity="0.15" stroke="#87a9b0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="62" y="148" width="54" height="36" rx="14"/>
+    <rect x="140" y="148" width="54" height="36" rx="14"/>
+    <path d="M116 162 Q128 154 140 162" fill="none"/>
+  </g>
+</svg>

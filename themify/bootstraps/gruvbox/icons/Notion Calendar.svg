@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Notion Calendar</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c3836"/>
+      <stop offset="100%" stop-color="#282828"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#504945" stroke-width="3"/>
+  <g transform="rotate(-3 128 128)">
+    <rect x="56" y="54" width="118" height="122" rx="18" fill="#504945" stroke="#665c54" stroke-width="4"/>
+    <rect x="76" y="72" width="124" height="128" rx="18" fill="#d4be98"/>
+    <path d="M94 72 H182 A18 18 0 0 1 200 90 V106 H76 V90 A18 18 0 0 1 94 72 Z" fill="#7daea3"/>
+    <path d="M100 126 C100 119 107 115 116 115 C125 115 131 120 131 127 C131 133 126 138 119 139 C127 140 133 146 133 154 C133 163 125 170 114 170 C105 170 98 166 96 160" fill="none" stroke="#282828" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M150 125 L162 116 V168 M150 168 H174" fill="none" stroke="#282828" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>DaVinci Resolve</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#151828"/>
+      <stop offset="100%" stop-color="#0B0C16"/>
+    </linearGradient>
+    <linearGradient id="lobeTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7cf8f7"/>
+      <stop offset="100%" stop-color="#829dd4"/>
+    </linearGradient>
+    <linearGradient id="lobeLeft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#82FB9C"/>
+      <stop offset="100%" stop-color="#4fe88f"/>
+    </linearGradient>
+    <linearGradient id="lobeRight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#50f7d4"/>
+      <stop offset="100%" stop-color="#50f872"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#2d3450" stroke-width="3"/>
+  <path d="M128 120 C112 106, 102 96, 102 82 A26 26 0 1 1 154 82 C154 96, 144 106, 128 120 Z" fill="url(#lobeTop)"/>
+  <path d="M128 120 C112 106, 102 96, 102 82 A26 26 0 1 1 154 82 C154 96, 144 106, 128 120 Z" fill="url(#lobeRight)" transform="rotate(120 128 128)"/>
+  <path d="M128 120 C112 106, 102 96, 102 82 A26 26 0 1 1 154 82 C154 96, 144 106, 128 120 Z" fill="url(#lobeLeft)" transform="rotate(240 128 128)"/>
+</svg>

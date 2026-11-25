@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Uninstall DaVinci Resolve</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFCF0"/>
+      <stop offset="100%" stop-color="#f2efe4"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#878580"/>
+      <stop offset="100%" stop-color="#403E3C"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#CECDC3" stroke-width="3"/>
+  <g transform="translate(118 122)">
+    <path d="M 0 -10 C -26 -30 -26 -62 0 -62 C 26 -62 26 -30 0 -10 Z" fill="url(#petal)"/>
+    <path d="M 0 -10 C -26 -30 -26 -62 0 -62 C 26 -62 26 -30 0 -10 Z" fill="url(#petal)" transform="rotate(120)"/>
+    <path d="M 0 -10 C -26 -30 -26 -62 0 -62 C 26 -62 26 -30 0 -10 Z" fill="url(#petal)" transform="rotate(240)"/>
+  </g>
+  <circle cx="174" cy="174" r="34" fill="#D14D41" stroke="#FFFCF0" stroke-width="6"/>
+  <line x1="158" y1="174" x2="190" y2="174" stroke="#FFFCF0" stroke-width="12" stroke-linecap="round"/>
+</svg>

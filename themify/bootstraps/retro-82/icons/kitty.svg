@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>kitty</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a2540"/>
+      <stop offset="100%" stop-color="#05182e"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#2a6b78" stroke-width="3"/>
+  <path d="M 80 104 L 74 60 L 106 76 C 119 72 137 72 150 76 L 182 60 L 176 104 C 180 116 176 126 168 132 L 88 132 C 80 126 76 116 80 104 Z" fill="#743d1e"/>
+  <path d="M 84 94 L 82 72 L 100 82 Z" fill="#e97b3c"/>
+  <path d="M 172 94 L 174 72 L 156 82 Z" fill="#e97b3c"/>
+  <circle cx="109" cy="100" r="12" fill="#f6dcac"/>
+  <circle cx="147" cy="100" r="12" fill="#f6dcac"/>
+  <circle cx="111" cy="100" r="5" fill="#031222"/>
+  <circle cx="145" cy="100" r="5" fill="#031222"/>
+  <polygon points="122,112 134,112 128,118" fill="#faa968"/>
+  <line x1="56" y1="98" x2="78" y2="104" stroke="#a7c9c6" stroke-width="10" stroke-linecap="round"/>
+  <line x1="200" y1="98" x2="178" y2="104" stroke="#a7c9c6" stroke-width="10" stroke-linecap="round"/>
+  <rect x="82" y="118" width="92" height="84" rx="14" fill="#020c17"/>
+  <ellipse cx="82" cy="122" rx="18" ry="11" fill="#743d1e"/>
+  <ellipse cx="174" cy="122" rx="18" ry="11" fill="#743d1e"/>
+  <polyline points="102,144 122,160 102,176" fill="none" stroke="#faa968" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="132" y1="176" x2="154" y2="176" stroke="#f6dcac" stroke-width="11" stroke-linecap="round"/>
+</svg>

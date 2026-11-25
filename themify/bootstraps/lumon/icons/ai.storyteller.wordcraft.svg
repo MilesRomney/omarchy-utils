@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>WordCraft</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b2d40"/>
+      <stop offset="100%" stop-color="#16242d"/>
+    </linearGradient>
+    <linearGradient id="pencilGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8bc9eb"/>
+      <stop offset="100%" stop-color="#6fb8e3"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#304860" stroke-width="3"/>
+  <g transform="rotate(-5 122 128)">
+    <path d="M72 60 L144 60 L172 88 L172 192 C172 196 169 199 165 199 L79 199 C75 199 72 196 72 192 Z" fill="#d6e2ee"/>
+    <path d="M144 60 L144 88 L172 88 Z" fill="#8bc9eb"/>
+    <g stroke="#304860" stroke-width="10" stroke-linecap="round">
+      <line x1="92" y1="106" x2="150" y2="106"/>
+      <line x1="92" y1="128" x2="150" y2="128"/>
+      <line x1="92" y1="150" x2="146" y2="150"/>
+      <line x1="92" y1="172" x2="128" y2="172"/>
+    </g>
+  </g>
+  <g transform="rotate(42 162 162)">
+    <rect x="150" y="122" width="24" height="68" rx="4" fill="url(#pencilGrad)" stroke="#101b21" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="150" y="122" width="24" height="16" rx="3" fill="#f2fcff" stroke="#101b21" stroke-width="6" stroke-linejoin="round"/>
+    <polygon points="150,190 174,190 162,212" fill="#f2fcff" stroke="#101b21" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+</svg>

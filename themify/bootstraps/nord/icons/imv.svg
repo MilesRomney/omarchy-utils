@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Image Viewer</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4252"/>
+      <stop offset="100%" stop-color="#2e3440"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#88c0d0"/>
+      <stop offset="100%" stop-color="#81a1c1"/>
+    </linearGradient>
+    <clipPath id="frameClip">
+      <rect x="52" y="52" width="152" height="152" rx="28"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#4c566a" stroke-width="3"/>
+  <g clip-path="url(#frameClip)">
+    <rect x="52" y="52" width="152" height="152" fill="url(#sky)"/>
+    <circle cx="158" cy="96" r="22" fill="#434c5e"/>
+    <path d="M 48 156 C 72 126 92 108 112 114 C 132 120 140 144 162 142 C 180 140 192 128 210 122 L 210 210 L 48 210 Z" fill="#434c5e"/>
+    <path d="M 48 176 C 78 158 108 154 138 166 C 166 178 186 168 210 158 L 210 210 L 48 210 Z" fill="#2e3440" opacity="0.45"/>
+  </g>
+</svg>

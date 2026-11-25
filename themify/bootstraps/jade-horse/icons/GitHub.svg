@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>GitHub</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#203b31"/>
+      <stop offset="100%" stop-color="#142620"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a7dfc5"/>
+      <stop offset="100%" stop-color="#8bcbb1"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#2b5147" stroke-width="3"/>
+  <path d="M128 54 C87 54 54 87 54 128 C54 161 75 189 105 198 C109 199 110 197 110 194 L110 180 C89 185 85 170 85 170 C81 161 76 159 76 159 C69 154 77 154 77 154 C84 155 88 162 88 162 C95 173 106 170 110 168 C111 163 113 160 115 158 C98 156 81 149 81 121 C81 113 84 106 88 101 C88 99 85 91 89 81 C89 81 95 79 110 89 C116 87 122 86 128 86 C134 86 140 87 146 89 C161 79 167 81 167 81 C171 91 168 99 168 101 C172 106 175 113 175 121 C175 149 158 156 141 158 C144 160 146 165 146 172 L146 194 C146 197 147 199 151 198 C181 189 202 161 202 128 C202 87 169 54 128 54 Z" fill="url(#badge)"/>
+</svg>

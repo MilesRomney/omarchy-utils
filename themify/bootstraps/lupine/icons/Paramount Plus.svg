@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fafafa"/>
+      <stop offset="100%" stop-color="#ececec"/>
+    </linearGradient>
+    <linearGradient id="pm-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5482ff"/>
+      <stop offset="100%" stop-color="#3264eb"/>
+    </linearGradient>
+    <clipPath id="pm-dome">
+      <circle cx="128" cy="134" r="76"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#d0d0d0" stroke-width="3"/>
+  <g clip-path="url(#pm-dome)">
+    <rect x="48" y="54" width="160" height="140" fill="url(#pm-sky)"/>
+    <polygon points="72,194 128,104 184,194" fill="#fafafa"/>
+    <polygon points="128,104 148,144 138,154 166,194 124,194 132,166 116,154" fill="#013a6f"/>
+  </g>
+</svg>

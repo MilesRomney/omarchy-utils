@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Files</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4252"/>
+      <stop offset="100%" stop-color="#2e3440"/>
+    </linearGradient>
+    <linearGradient id="tab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#88c0d0"/>
+      <stop offset="100%" stop-color="#81a1c1"/>
+    </linearGradient>
+    <linearGradient id="flap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8dee9"/>
+      <stop offset="100%" stop-color="#adb5c4"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#4c566a" stroke-width="3"/>
+  <path d="M54 84 C54 68 62 60 78 60 H108 C116 60 120 64 126 72 L132 78 H186 C198 78 202 86 202 98 V178 C202 190 194 198 182 198 H74 C62 198 54 190 54 178 Z" fill="url(#tab)"/>
+  <rect x="54" y="92" width="148" height="106" rx="18" fill="url(#flap)"/>
+  <rect x="104" y="114" width="48" height="12" rx="6" fill="#434c5e"/>
+</svg>

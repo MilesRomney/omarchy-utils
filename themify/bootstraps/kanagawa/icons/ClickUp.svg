@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>ClickUp</title>
+  <defs>
+    <linearGradient id="plate-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f1f28"/>
+      <stop offset="100%" stop-color="#17171e"/>
+    </linearGradient>
+    <linearGradient id="top-grad" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c34043"/>
+      <stop offset="55%" stop-color="#c17158"/>
+      <stop offset="100%" stop-color="#e6c384"/>
+    </linearGradient>
+    <linearGradient id="bot-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#957fb8"/>
+      <stop offset="55%" stop-color="#7e9cd8"/>
+      <stop offset="100%" stop-color="#7fb4ca"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate-bg)" stroke="#54546D" stroke-width="3"/>
+  <path d="M 70 116 L 128 66 L 186 116" fill="none" stroke="url(#top-grad)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 70 148 A 62 62 0 0 0 186 148" fill="none" stroke="url(#bot-grad)" stroke-width="26" stroke-linecap="round"/>
+</svg>

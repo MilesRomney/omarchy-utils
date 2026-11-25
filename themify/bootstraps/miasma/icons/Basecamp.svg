@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Basecamp</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222222"/>
+      <stop offset="100%" stop-color="#191919"/>
+    </linearGradient>
+    <linearGradient id="bc-hills" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#78824b"/>
+      <stop offset="100%" stop-color="#5f875f"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#383838" stroke-width="3"/>
+  <path d="M 52 142 C 62 118 76 106 88 106 C 102 106 112 134 126 134 C 142 134 162 72 180 72 C 194 72 204 94 204 114 L 204 166 C 204 188 188 200 166 200 L 90 200 C 68 200 52 188 52 166 Z" fill="url(#bc-hills)"/>
+  <path d="M 88 106 C 102 106 112 134 126 134 C 142 134 162 72 180 72 C 170 96 154 152 128 152 C 110 152 98 124 88 106 Z" fill="#191919" opacity="0.32"/>
+  <path d="M 180 72 C 194 72 204 94 204 114 L 204 166 C 204 188 188 200 166 200 L 146 200 C 168 176 184 118 180 72 Z" fill="#c2c2b0" opacity="0.14"/>
+</svg>

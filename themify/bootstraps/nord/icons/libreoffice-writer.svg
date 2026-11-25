@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4252"/>
+      <stop offset="100%" stop-color="#2e3440"/>
+    </linearGradient>
+    <linearGradient id="docGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#81a1c1"/>
+      <stop offset="100%" stop-color="#434c5e"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#4c566a" stroke-width="3"/>
+  <path d="M 74 52 L 146 52 L 194 100 L 194 190 C 194 199 187 206 178 206 L 74 206 C 65 206 58 199 58 190 L 58 68 C 58 59 65 52 74 52 Z" fill="url(#docGrad)"/>
+  <path d="M 160 52 L 184 52 C 190 52 194 56 194 62 L 194 86 Z" fill="#88c0d0"/>
+  <rect x="76" y="106" width="44" height="10" rx="5" fill="#d8dee9"/>
+  <rect x="76" y="124" width="44" height="10" rx="5" fill="#d8dee9"/>
+  <rect x="76" y="142" width="44" height="10" rx="5" fill="#d8dee9"/>
+  <rect x="130" y="106" width="46" height="46" rx="8" fill="#222730"/>
+  <circle cx="163" cy="120" r="6" fill="#ebcb8b"/>
+  <path d="M 136 146 L 150 124 L 160 138 L 166 130 L 172 146 Z" fill="#88c0d0"/>
+  <rect x="76" y="162" width="100" height="10" rx="5" fill="#d8dee9"/>
+  <rect x="76" y="180" width="70" height="10" rx="5" fill="#d8dee9" opacity="0.8"/>
+</svg>

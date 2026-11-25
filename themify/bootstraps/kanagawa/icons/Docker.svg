@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Docker</title>
+  <defs>
+    <linearGradient id="plate-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f1f28"/>
+      <stop offset="100%" stop-color="#17171e"/>
+    </linearGradient>
+    <linearGradient id="whale-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7fb4ca"/>
+      <stop offset="100%" stop-color="#7e9cd8"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate-bg)" stroke="#54546D" stroke-width="3"/>
+  <g fill="#dcd7ba">
+    <rect x="64" y="106" width="16" height="16" rx="3"/>
+    <rect x="84" y="106" width="16" height="16" rx="3"/>
+    <rect x="104" y="106" width="16" height="16" rx="3"/>
+    <rect x="124" y="106" width="16" height="16" rx="3"/>
+    <rect x="144" y="106" width="16" height="16" rx="3"/>
+    <rect x="84" y="86" width="16" height="16" rx="3" opacity="0.9"/>
+    <rect x="104" y="86" width="16" height="16" rx="3" opacity="0.9"/>
+    <rect x="124" y="86" width="16" height="16" rx="3" opacity="0.9"/>
+    <rect x="124" y="66" width="16" height="16" rx="3" opacity="0.8"/>
+  </g>
+  <path d="M 54 128 L 168 128 C 171 118 178 109 186 105 C 191 112 192 121 189 128 C 196 126 203 128 208 132 C 204 141 195 147 184 147 C 173 175 146 192 108 192 C 74 192 52 172 52 138 C 52 133 53 130 54 128 Z" fill="url(#whale-grad)"/>
+  <circle cx="84" cy="154" r="5" fill="#17171e"/>
+</svg>

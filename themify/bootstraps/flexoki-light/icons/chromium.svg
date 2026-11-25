@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Chromium</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFCF0"/>
+      <stop offset="100%" stop-color="#f2efe4"/>
+    </linearGradient>
+    <clipPath id="chr-clip">
+      <circle cx="128" cy="128" r="76"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#CECDC3" stroke-width="3"/>
+  <g clip-path="url(#chr-clip)">
+    <circle cx="128" cy="128" r="76" fill="#FFFCF0"/>
+    <path d="M128 128 L128 94 L212 94 L212 44 L44 44 L44 106 L98 145 Z" fill="#205EA6"/>
+    <path d="M128 128 L98 145 L58 76 L44 106 L44 212 L120 212 L158 145 Z" fill="#4385BE"/>
+    <path d="M128 128 L158 145 L120 212 L212 212 L212 94 L128 94 Z" fill="#4385BE" opacity="0.45"/>
+  </g>
+  <circle cx="128" cy="128" r="35" fill="#FFFCF0"/>
+  <circle cx="128" cy="128" r="25" fill="#205EA6"/>
+</svg>

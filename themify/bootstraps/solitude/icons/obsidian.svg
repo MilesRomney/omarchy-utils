@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Obsidian</title>
+  <defs>
+    <linearGradient id="plate-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#101315"/>
+      <stop offset="100%" stop-color="#0c0e10"/>
+    </linearGradient>
+    <linearGradient id="obs-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d9dbdc"/>
+      <stop offset="100%" stop-color="#aeaeae"/>
+    </linearGradient>
+    <linearGradient id="obs-mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9a9a9a"/>
+      <stop offset="100%" stop-color="#798186"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate-bg)" stroke="#343d41" stroke-width="3"/>
+  <polygon points="130,50 162,92 128,128 92,88" fill="url(#obs-light)"/>
+  <polygon points="162,92 184,150 156,172 128,128" fill="url(#obs-mid)"/>
+  <polygon points="92,88 128,128 104,196 72,148" fill="#798186"/>
+  <polygon points="128,128 156,172 152,206 104,196" fill="#5d6367"/>
+  <polygon points="156,172 184,150 152,206" fill="#4b4e55"/>
+  <polygon points="130,50 162,92 138,118" fill="#d9dbdc" opacity="0.5"/>
+</svg>

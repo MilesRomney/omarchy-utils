@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Foot</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#101315"/>
+      <stop offset="100%" stop-color="#0c0e10"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#343d41" stroke-width="3"/>
+  <g>
+    <path d="M98 106 c-14 0 -22 10 -18 22 c3 10 10 16 8 28 c-2 10 -12 18 -12 28 c0 11 10 18 22 16 c18 -3 30 -24 32 -48 c2 -24 -12 -46 -32 -46 Z" fill="#c9c2b4"/>
+    <ellipse cx="86" cy="84" rx="10" ry="13" transform="rotate(-12 86 84)" fill="#c9c2b4"/>
+    <ellipse cx="104" cy="86" rx="7" ry="10" transform="rotate(-4 104 86)" fill="#c9c2b4"/>
+    <ellipse cx="118" cy="92" rx="6" ry="8.5" transform="rotate(8 118 92)" fill="#c9c2b4"/>
+    <ellipse cx="129" cy="101" rx="5" ry="7" transform="rotate(18 129 101)" fill="#c9c2b4"/>
+    <ellipse cx="137" cy="112" rx="4" ry="5.5" transform="rotate(28 137 112)" fill="#c9c2b4"/>
+    <rect x="136" y="168" width="52" height="14" rx="4" fill="#798186"/>
+  </g>
+</svg>

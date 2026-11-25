@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>E-book editor</title>
+  <defs>
+    <linearGradient id="plate-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f1f28"/>
+      <stop offset="100%" stop-color="#17171e"/>
+    </linearGradient>
+    <linearGradient id="book-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7fb4ca"/>
+      <stop offset="100%" stop-color="#7e9cd8"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate-bg)" stroke="#54546D" stroke-width="3"/>
+  <g transform="rotate(-12 128 128)">
+    <rect x="74" y="58" width="108" height="140" rx="12" fill="url(#book-grad)"/>
+    <path d="M 86 58 L 94 58 L 94 198 L 86 198 A 12 12 0 0 1 74 186 L 74 70 A 12 12 0 0 1 86 58 Z" fill="#223249"/>
+    <rect x="94" y="178" width="82" height="14" rx="6" fill="#dcd7ba" opacity="0.9"/>
+  </g>
+  <g transform="rotate(-42 128 128)">
+    <path d="M 62 128 L 154 128" stroke="#17171e" stroke-width="26" stroke-linecap="round"/>
+    <path d="M 62 128 L 154 128" stroke="#dcd7ba" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 150 104 A 24 24 0 1 1 150 152 L 150 138 L 170 138 L 170 118 L 150 118 Z" fill="#dcd7ba" stroke="#17171e" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="64" cy="128" r="4" fill="#17171e"/>
+  </g>
+</svg>

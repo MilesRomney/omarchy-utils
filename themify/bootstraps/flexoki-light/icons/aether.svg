@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFCF0"/>
+      <stop offset="100%" stop-color="#f2efe4"/>
+    </linearGradient>
+    <linearGradient id="aether-legs" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D0A215"/>
+      <stop offset="50%" stop-color="#3AA99F"/>
+      <stop offset="100%" stop-color="#205EA6"/>
+    </linearGradient>
+    <linearGradient id="aether-wave" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#CE5D97"/>
+      <stop offset="35%" stop-color="#D0A215"/>
+      <stop offset="70%" stop-color="#3AA99F"/>
+      <stop offset="100%" stop-color="#205EA6"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#CECDC3" stroke-width="3"/>
+  <path d="M 78 196 L 122 66 Q 128 52 134 66 L 178 196" fill="none" stroke="url(#aether-legs)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 64 156 C 98 176, 150 124, 192 146" fill="none" stroke="url(#aether-wave)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

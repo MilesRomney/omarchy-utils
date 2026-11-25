@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Visual Studio Code</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a2540"/>
+      <stop offset="100%" stop-color="#031222"/>
+    </linearGradient>
+    <linearGradient id="rightBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#faa968"/>
+      <stop offset="100%" stop-color="#e97b3c"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#2a6b78" stroke-width="3"/>
+  <path d="M168 58 L64 152 C60 156 60 162 64 166 L74 176 C78 180 84 180 88 176 L192 84 Z" fill="#028391"/>
+  <path d="M168 198 L64 104 C60 100 60 94 64 90 L74 80 C78 76 84 76 88 80 L192 172 Z" fill="#8cbfb8"/>
+  <path d="M166 56 L196 70 C200 72 202 76 202 80 V176 C202 180 200 184 196 186 L166 200 C162 202 158 199 158 194 V62 C158 57 162 54 166 56 Z" fill="url(#rightBar)"/>
+</svg>

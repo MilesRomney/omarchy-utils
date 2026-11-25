@@ -1,0 +1,46 @@
+{
+  "Generating sends each app's name, ID, description, and current icon, with this theme's colors and a small copy of its wallpaper, to Claude. It runs on your Claude account and counts against its usage or billing: about %n request(s), which can take a while.": {
+    "one": "Generating sends each app's name, ID, description, and current icon, with this theme's colors and a small copy of its wallpaper, to Claude. It runs on your Claude account and counts against its usage or billing: about %n request, which can take a while.",
+    "other": "Generating sends each app's name, ID, description, and current icon, with this theme's colors and a small copy of its wallpaper, to Claude. It runs on your Claude account and counts against its usage or billing: about %n requests, which can take a while."
+  },
+  "Generate %n icon(s) and apply": {
+    "one": "Generate %n icon and apply",
+    "other": "Generate %n icons and apply"
+  },
+  "Use %n cached icon(s)": {
+    "one": "Use %n cached icon",
+    "other": "Use %n cached icons"
+  },
+  "Stopped. The %n icon(s) generated so far are kept.": {
+    "one": "Stopped. The %n icon generated so far is kept.",
+    "other": "Stopped. The %n icons generated so far are kept."
+  },
+  "The %n icon(s) generated before the error are kept; generating again continues from there.": {
+    "one": "The %n icon generated before the error is kept; generating again continues from there.",
+    "other": "The %n icons generated before the error are kept; generating again continues from there."
+  },
+  "Claude did not answer within %n minute(s).": {
+    "one": "Claude did not answer within %n minute.",
+    "other": "Claude did not answer within %n minutes."
+  },
+  "%n icon(s) did not pass validation and were left out. Generate again to retry them.": {
+    "one": "%n icon did not pass validation and was left out. Generate again to retry it.",
+    "other": "%n icons did not pass validation and were left out. Generate again to retry them."
+  },
+  "Generating sends each missing app's name, ID, description, and current icon, with this theme's colors and a small copy of its wallpaper, to %1. It runs on your %1 account and counts against its usage or billing: about %n request(s), which can take a while.": {
+    "one": "Generating sends each missing app's name, ID, description, and current icon, with this theme's colors and a small copy of its wallpaper, to %1. It runs on your %1 account and counts against its usage or billing: about %n request, which can take a while.",
+    "other": "Generating sends each missing app's name, ID, description, and current icon, with this theme's colors and a small copy of its wallpaper, to %1. It runs on your %1 account and counts against its usage or billing: about %n requests, which can take a while."
+  },
+  "Generate %n icon(s)": {
+    "one": "Generate %n icon",
+    "other": "Generate %n icons"
+  },
+  "Generating sends each app's name, ID, description, and current icon, with this theme's colors and a small copy of its wallpaper, to AI provider. It runs on your AI provider account and counts against its usage or billing: about %n request(s), which can take a while.": {
+    "one": "Generating sends each app's name, ID, description, and current icon, with this theme's colors and a small copy of its wallpaper, to AI provider. It runs on your AI provider account and counts against its usage or billing: about %n request, which can take a while.",
+    "other": "Generating sends each app's name, ID, description, and current icon, with this theme's colors and a small copy of its wallpaper, to AI provider. It runs on your AI provider account and counts against its usage or billing: about %n requests, which can take a while."
+  },
+  "AI provider did not answer within %n minute(s).": {
+    "one": "AI provider did not answer within %n minute.",
+    "other": "AI provider did not answer within %n minutes."
+  }
+}

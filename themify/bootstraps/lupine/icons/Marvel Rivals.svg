@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Marvel Rivals</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fafafa"/>
+      <stop offset="100%" stop-color="#ececec"/>
+    </linearGradient>
+    <linearGradient id="rivals-bolt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5482ff"/>
+      <stop offset="100%" stop-color="#026fde"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#d0d0d0" stroke-width="3"/>
+  <rect x="56" y="56" width="144" height="144" rx="18" fill="#358fff"/>
+  <polygon points="72,64 192,64 192,140 180,192 64,192 64,116" fill="#212121"/>
+  <polygon points="82,110 108,118 92,122 86,144 106,146 72,158" fill="#fafafa"/>
+  <polygon points="174,146 148,138 164,134 170,112 150,110 184,98" fill="#fafafa"/>
+  <polygon points="80,96 132,96 164,132 126,132 168,162 122,162 94,126 132,126" fill="url(#rivals-bolt)"/>
+</svg>

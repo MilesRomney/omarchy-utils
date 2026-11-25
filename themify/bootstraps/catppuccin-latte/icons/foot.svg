@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Foot</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff1f5"/>
+      <stop offset="100%" stop-color="#e3e4e8"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#ccd0da" stroke-width="3"/>
+  <rect x="52" y="52" width="152" height="152" rx="28" fill="#4c4f69"/>
+  <path d="M88 94 C102 92 114 102 112 118 C110 132 104 140 100 150 C96 160 82 162 78 152 C74 142 84 132 84 122 C84 112 76 106 78 98 C80 95 84 94 88 94 Z" fill="#eff1f5"/>
+  <ellipse cx="83" cy="80" rx="6" ry="8" fill="#eff1f5"/>
+  <circle cx="95" cy="80" r="4.5" fill="#eff1f5"/>
+  <circle cx="104" cy="84" r="4" fill="#eff1f5"/>
+  <circle cx="111" cy="90" r="3.5" fill="#eff1f5"/>
+  <circle cx="116" cy="97" r="3" fill="#eff1f5"/>
+  <rect x="124" y="144" width="44" height="12" rx="6" fill="#1e66f5"/>
+</svg>

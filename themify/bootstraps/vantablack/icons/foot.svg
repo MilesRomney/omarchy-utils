@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090909"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#1a1a1a" stroke-width="3"/>
+  <g>
+    <rect x="52" y="56" width="152" height="144" rx="22" fill="#1a1a1a" stroke="#8d8d8d" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M88 104 C102 104 114 114 112 132 C110 148 106 164 98 172 C90 180 76 176 76 164 C76 154 84 148 84 136 C84 126 76 120 76 112 C76 106 81 104 88 104 Z" fill="#ececec"/>
+    <ellipse cx="80" cy="88" rx="7" ry="10" transform="rotate(-12 80 88)" fill="#ececec"/>
+    <ellipse cx="95" cy="86" rx="5.5" ry="8" transform="rotate(-4 95 86)" fill="#ececec"/>
+    <ellipse cx="107" cy="91" rx="4.5" ry="7" transform="rotate(8 107 91)" fill="#ececec"/>
+    <ellipse cx="116" cy="99" rx="4" ry="6" transform="rotate(18 116 99)" fill="#ececec"/>
+    <ellipse cx="122" cy="110" rx="3.5" ry="5" transform="rotate(28 122 110)" fill="#ececec"/>
+    <line x1="136" y1="162" x2="176" y2="162" stroke="#cecece" stroke-width="12" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Cursor</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131a3a"/>
+      <stop offset="100%" stop-color="#060B1E"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#6d7db6" stroke-opacity="0.45" stroke-width="3"/>
+  <polygon points="128,56 190,92 66,92" fill="#252e56"/>
+  <polygon points="66,92 128,128 66,164" fill="#6d7db6"/>
+  <polygon points="66,164 128,128 128,200" fill="#7d82d9"/>
+  <polygon points="190,92 190,164 128,200" fill="#252e56"/>
+  <polygon points="66,92 190,92 128,128" fill="#dfeaf0"/>
+  <polygon points="190,92 128,200 128,128" fill="#c2c4f0"/>
+</svg>

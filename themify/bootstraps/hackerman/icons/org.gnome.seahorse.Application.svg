@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Passwords and Keys</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#151828"/>
+      <stop offset="100%" stop-color="#0B0C16"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#82FB9C"/>
+      <stop offset="100%" stop-color="#4fe88f"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#2d3450" stroke-width="3"/>
+  <circle cx="128" cy="128" r="74" fill="#1f253a" stroke="#6a6e95" stroke-width="10"/>
+  <circle cx="128" cy="128" r="56" fill="#0B0C16" stroke="url(#ring)" stroke-width="10"/>
+  <circle cx="128" cy="128" r="40" fill="#ddf7ff"/>
+  <path d="M 122 102 L 134 102 L 134 122 L 130 128 L 134 134 L 134 154 L 122 154 Z" fill="#080910"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c3836"/>
+      <stop offset="100%" stop-color="#282828"/>
+    </linearGradient>
+    <linearGradient id="hill-main" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a9b665"/>
+      <stop offset="100%" stop-color="#89b482"/>
+    </linearGradient>
+    <linearGradient id="hill-front" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#89b482"/>
+      <stop offset="100%" stop-color="#7daea3"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#504945" stroke-width="3"/>
+  <path d="M 54 166 C 64 128, 76 106, 90 106 C 104 106, 112 138, 126 138 C 142 138, 156 76, 174 76 C 188 76, 198 112, 202 166 C 204 188, 190 198, 168 198 L 88 198 C 66 198, 50 186, 54 166 Z" fill="url(#hill-main)"/>
+  <path d="M 54 174 C 76 154, 102 162, 126 158 C 154 152, 178 134, 202 152 L 202 166 C 204 188, 190 198, 168 198 L 88 198 C 66 198, 52 188, 54 174 Z" fill="url(#hill-front)" opacity="0.55"/>
+  <path d="M 88 118 C 98 118, 108 148, 126 148 C 146 148, 160 90, 174 90" fill="none" stroke="#d4be98" stroke-width="10" stroke-linecap="round" opacity="0.35"/>
+</svg>

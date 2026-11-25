@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>GParted</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1e2e"/>
+      <stop offset="100%" stop-color="#161622"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#45475a" stroke-width="3"/>
+  <rect x="64" y="48" width="128" height="160" rx="18" fill="#313244" stroke="#585b70" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="128" cy="116" r="48" fill="#161622"/>
+  <path d="M128 116 L96 86 A44 44 0 1 1 159 147 Z" fill="#a6e3a1"/>
+  <path d="M128 116 L159 147 A44 44 0 0 1 128 160 Z" fill="#f38ba8"/>
+  <path d="M128 116 L128 160 A44 44 0 0 1 84 116 Z" fill="#cdd6f4"/>
+  <path d="M128 116 L84 116 A44 44 0 0 1 96 86 Z" fill="#f6b6ab"/>
+  <circle cx="128" cy="116" r="15" fill="#bac2de"/>
+  <circle cx="128" cy="116" r="6" fill="#161622"/>
+  <line x1="84" y1="190" x2="152" y2="156" stroke="#89b4fa" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="84" cy="190" r="6" fill="#161622"/>
+</svg>

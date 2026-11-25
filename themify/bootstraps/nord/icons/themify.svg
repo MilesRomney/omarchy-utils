@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Themify</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4252"/>
+      <stop offset="100%" stop-color="#2e3440"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ebcb8b"/>
+      <stop offset="100%" stop-color="#d5967a"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#4c566a" stroke-width="3"/>
+  <rect x="56" y="56" width="144" height="144" rx="34" fill="url(#badge)"/>
+  <rect x="76" y="76" width="44" height="44" rx="12" fill="#222730"/>
+  <rect x="136" y="76" width="44" height="44" rx="12" fill="#6a4b3d"/>
+  <rect x="76" y="136" width="44" height="44" rx="12" fill="#6a4b3d"/>
+  <circle cx="158" cy="158" r="16" fill="none" stroke="#222730" stroke-width="12"/>
+</svg>

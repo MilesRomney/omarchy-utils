@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Notion AI</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f1f28"/>
+      <stop offset="100%" stop-color="#17171e"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#54546D" stroke-width="3"/>
+  <g>
+    <polygon points="62,74 176,58 196,72 82,88" fill="#c8c093" stroke="#17171e" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="62,74 82,88 82,198 62,182" fill="#54546D" stroke="#17171e" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="82,88 196,72 196,184 82,198" fill="#dcd7ba" stroke="#17171e" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M102 108 L124 105 L154 152 L154 109 L144 110 L144 101 L176 97 L176 106 L167 107 L167 171 L150 173 L117 123 L117 167 L127 166 L127 175 L96 179 L96 170 L105 169 L105 117 L96 118 L96 109 Z" fill="#17171e"/>
+  </g>
+</svg>

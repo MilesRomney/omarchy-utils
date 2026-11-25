@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Themify
+Comment=Restyle app icons to match the Omarchy theme
+Comment[da]=Tilpas appikoner til Omarchy-temaet
+Exec=themify open
+Icon=themify
+Terminal=false
+Categories=Utility;Settings;
+StartupWMClass=themify

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1e1e"/>
+      <stop offset="100%" stop-color="#121212"/>
+    </linearGradient>
+    <clipPath id="page-clip">
+      <path d="M 78 52 L 154 52 L 190 88 L 190 192 Q 190 204 178 204 L 78 204 Q 66 204 66 192 L 66 64 Q 66 52 78 52 Z"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#333333" stroke-width="3"/>
+  <g clip-path="url(#page-clip)">
+    <rect x="66" y="52" width="124" height="152" fill="#bebebe"/>
+    <rect x="66" y="52" width="124" height="68" fill="#D35F5F"/>
+    <path d="M 154 52 L 190 88 L 162 88 Q 154 88 154 80 Z" fill="#eaeaea"/>
+  </g>
+  <rect x="82" y="92" width="44" height="10" rx="5" fill="#eaeaea"/>
+  <rect x="82" y="132" width="92" height="10" rx="5" fill="#8a8a8d"/>
+  <rect x="74" y="156" width="46" height="30" rx="12" fill="#121212" fill-opacity="0.3" stroke="#121212" stroke-width="10" stroke-linejoin="round"/>
+  <rect x="136" y="156" width="46" height="30" rx="12" fill="#121212" fill-opacity="0.3" stroke="#121212" stroke-width="10" stroke-linejoin="round"/>
+  <line x1="120" y1="168" x2="136" y2="168" stroke="#121212" stroke-width="10" stroke-linecap="round"/>
+</svg>

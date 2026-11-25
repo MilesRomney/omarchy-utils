@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>BlueBubbles</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2525"/>
+      <stop offset="100%" stop-color="#211b1b"/>
+    </linearGradient>
+    <linearGradient id="bubble-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8a788"/>
+      <stop offset="100%" stop-color="#f38d70"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#403e41" stroke-width="3"/>
+  <path d="M128 58 C84 58 50 87 50 124 C50 144 60 162 77 174 C75 186 67 196 58 202 C74 201 90 194 101 186 C110 189 119 190 128 190 C172 190 206 161 206 124 C206 87 172 58 128 58 Z" fill="url(#bubble-fill)"/>
+  <circle cx="94" cy="124" r="14" fill="#e6d9db"/>
+  <circle cx="128" cy="124" r="14" fill="#e6d9db"/>
+  <circle cx="162" cy="124" r="14" fill="#e6d9db"/>
+</svg>

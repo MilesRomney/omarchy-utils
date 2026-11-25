@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Kindle</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#142620"/>
+      <stop offset="100%" stop-color="#0f1e19"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="56%" cy="62%" r="65%">
+      <stop offset="0%" stop-color="#dfede5"/>
+      <stop offset="45%" stop-color="#8bcbb1"/>
+      <stop offset="100%" stop-color="#2b5147"/>
+    </radialGradient>
+    <clipPath id="scene-clip">
+      <rect x="52" y="52" width="152" height="152" rx="28"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#2b5147" stroke-width="3"/>
+  <g clip-path="url(#scene-clip)">
+    <rect x="52" y="52" width="152" height="152" fill="url(#glow)"/>
+    <circle cx="72" cy="74" r="3" fill="#f0faf4" opacity="0.9"/>
+    <circle cx="152" cy="70" r="2.5" fill="#f0faf4" opacity="0.85"/>
+    <circle cx="182" cy="84" r="3" fill="#f0faf4" opacity="0.9"/>
+    <circle cx="166" cy="96" r="2" fill="#f0faf4" opacity="0.7"/>
+    <circle cx="88" cy="64" r="2" fill="#f0faf4" opacity="0.75"/>
+    <path d="M 48 182 Q 92 164 138 180 Q 176 192 208 184 L 208 208 L 48 208 Z" fill="#0f1e19"/>
+    <circle cx="116" cy="86" r="18" fill="#0f1e19"/>
+    <path d="M 98 102 C 84 114 78 140 84 166 L 116 172 L 138 156 L 154 184 L 168 184 L 146 138 L 122 144 L 118 124 L 146 116 L 154 106 L 142 104 L 122 114 Z" fill="#0f1e19"/>
+    <polygon points="150,114 166,92 174,96 158,118" fill="#0f1e19"/>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222222"/>
+      <stop offset="100%" stop-color="#191919"/>
+    </linearGradient>
+    <clipPath id="page">
+      <path d="M 80 48 L 154 48 L 188 82 L 188 194 A 14 14 0 0 1 174 208 L 80 208 A 14 14 0 0 1 66 194 L 66 62 A 14 14 0 0 1 80 48 Z"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#383838" stroke-width="3"/>
+  <g clip-path="url(#page)">
+    <rect x="66" y="48" width="122" height="160" fill="#c2c2b0"/>
+    <rect x="66" y="48" width="122" height="62" fill="#bb7744"/>
+    <line x1="82" y1="88" x2="128" y2="88" stroke="#c2c2b0" stroke-width="10" stroke-linecap="round"/>
+    <line x1="82" y1="130" x2="170" y2="130" stroke="#8a8a7e" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 154 48 L 154 74 A 8 8 0 0 0 162 82 L 188 82 Z" fill="#8a8a7e"/>
+  </g>
+  <rect x="70" y="152" width="46" height="32" rx="12" fill="#78824b" opacity="0.35"/>
+  <rect x="140" y="152" width="46" height="32" rx="12" fill="#78824b" opacity="0.35"/>
+  <rect x="70" y="152" width="46" height="32" rx="12" fill="none" stroke="#222222" stroke-width="10"/>
+  <rect x="140" y="152" width="46" height="32" rx="12" fill="none" stroke="#222222" stroke-width="10"/>
+  <line x1="116" y1="164" x2="140" y2="164" stroke="#222222" stroke-width="10" stroke-linecap="round"/>
+</svg>

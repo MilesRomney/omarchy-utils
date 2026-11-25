@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4252"/>
+      <stop offset="100%" stop-color="#2e3440"/>
+    </linearGradient>
+    <linearGradient id="teamsGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#81a1c1"/>
+      <stop offset="100%" stop-color="#b48ead"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#4c566a" stroke-width="3"/>
+  <rect x="52" y="54" width="116" height="116" rx="22" fill="url(#teamsGrad)"/>
+  <path d="M 78 82 L 142 82 L 142 98 L 119 98 L 119 148 L 101 148 L 101 98 L 78 98 Z" fill="#d8dee9"/>
+  <path d="M 164 94 C 146 94 138 108 138 126 C 138 140 124 156 126 178 C 128 194 142 204 164 204 C 186 204 200 194 202 178 C 204 156 190 140 190 126 C 190 108 182 94 164 94 Z" fill="#191c23" stroke="#d8dee9" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M 164 94 C 146 94 138 108 138 126 C 138 140 124 156 126 178 C 128 194 142 204 164 204 C 186 204 200 194 202 178 C 204 156 190 140 190 126 C 190 108 182 94 164 94 Z" fill="#191c23"/>
+  <ellipse cx="164" cy="166" rx="22" ry="28" fill="#d8dee9"/>
+  <circle cx="155" cy="116" r="5" fill="#d8dee9"/>
+  <circle cx="173" cy="116" r="5" fill="#d8dee9"/>
+  <circle cx="156" cy="116" r="2.2" fill="#191c23"/>
+  <circle cx="172" cy="116" r="2.2" fill="#191c23"/>
+  <path d="M 152 126 C 158 122 170 122 176 126 C 172 134 156 134 152 126 Z" fill="#ebcb8b"/>
+  <ellipse cx="144" cy="196" rx="16" ry="9" fill="#ebcb8b"/>
+  <ellipse cx="184" cy="196" rx="16" ry="9" fill="#ebcb8b"/>
+</svg>

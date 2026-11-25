@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1e2e"/>
+      <stop offset="100%" stop-color="#161622"/>
+    </linearGradient>
+    <linearGradient id="doc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6b6ab"/>
+      <stop offset="100%" stop-color="#f38ba8"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#45475a" stroke-width="3"/>
+  <path d="M74 52 L144 52 L192 100 L192 190 C192 198 186 204 178 204 L74 204 C66 204 60 198 60 190 L60 66 C60 58 66 52 74 52 Z" fill="url(#doc)"/>
+  <path d="M158 52 L180 52 C187 52 192 57 192 64 L192 86 Z" fill="#f38ba8"/>
+  <rect x="76" y="106" width="100" height="12" rx="6" fill="#161622"/>
+  <rect x="88" y="126" width="76" height="10" rx="5" fill="#161622" opacity="0.8"/>
+  <circle cx="81" cy="154" r="5" fill="#161622"/>
+  <rect x="92" y="149" width="28" height="10" rx="5" fill="#161622"/>
+  <circle cx="81" cy="174" r="5" fill="#161622"/>
+  <rect x="92" y="169" width="28" height="10" rx="5" fill="#161622"/>
+  <rect x="128" y="144" width="48" height="40" rx="8" fill="#f9e2af"/>
+  <polyline points="136,174 147,160 156,166 168,153" fill="none" stroke="#161622" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

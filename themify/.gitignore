@@ -1,0 +1,8 @@
+/build/
+/work/
+/pkgbuild/pkg/
+/pkgbuild/src/
+*.pkg.tar.*
+
+__pycache__/
+*.pyc

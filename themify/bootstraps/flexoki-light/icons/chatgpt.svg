@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Codex</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFCF0"/>
+      <stop offset="100%" stop-color="#f2efe4"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#CECDC3" stroke-width="3"/>
+  <polygon points="128,104 149,116 149,140 128,152 107,140 107,116" fill="#205EA6" opacity="0.18"/>
+  <g fill="none" stroke="#100F0F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M107,116 L107,80 A26,26 0 0,1 155,66 L168,74"/>
+    <path d="M128,104 L159,86 A26,26 0 0,1 196,120 L196,136"/>
+    <path d="M149,116 L180,134 A26,26 0 0,1 168,182 L154,190"/>
+    <path d="M149,140 L149,176 A26,26 0 0,1 101,190 L88,182"/>
+    <path d="M128,152 L97,170 A26,26 0 0,1 60,136 L60,120"/>
+    <path d="M107,140 L76,122 A26,26 0 0,1 88,74 L102,66"/>
+  </g>
+  <polygon points="128,108 145,118 145,138 128,148 111,138 111,118" fill="none" stroke="#205EA6" stroke-width="10" stroke-linejoin="round"/>
+</svg>

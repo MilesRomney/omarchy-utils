@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f5f5f5"/>
+    </linearGradient>
+    <linearGradient id="mane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6e6e6e"/>
+      <stop offset="100%" stop-color="#3a3a3a"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#c0c0c0" stroke-width="3"/>
+  <circle cx="88" cy="84" r="18" fill="#3a3a3a"/>
+  <circle cx="168" cy="84" r="18" fill="#3a3a3a"/>
+  <path d="M128 58 L178 76 L194 128 L176 180 L128 202 L80 180 L62 128 L78 76 Z" fill="url(#mane)"/>
+  <path d="M128 84 L162 100 L164 142 L128 174 L92 142 L94 100 Z" fill="#f5f5f5"/>
+  <polygon points="116,100 140,100 134,136 122,136" fill="#c0c0c0"/>
+  <circle cx="109" cy="120" r="6" fill="#1a1a1a"/>
+  <circle cx="147" cy="120" r="6" fill="#1a1a1a"/>
+  <polygon points="116,138 140,138 128,152" fill="#1a1a1a"/>
+  <path d="M114 160 Q128 168 142 160" fill="none" stroke="#3a3a3a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

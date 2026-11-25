@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>ButterDocs</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222222"/>
+      <stop offset="100%" stop-color="#191919"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#383838" stroke-width="3"/>
+  <polygon points="62,102 142,64 196,94 116,134" fill="#c9a554" stroke="#c9a554" stroke-width="10" stroke-linejoin="round"/>
+  <polygon points="62,102 116,134 116,192 62,160" fill="#b36d43" stroke="#b36d43" stroke-width="10" stroke-linejoin="round"/>
+  <polygon points="116,134 196,94 196,152 116,192" fill="#8d6242" stroke="#8d6242" stroke-width="10" stroke-linejoin="round"/>
+  <polygon points="78,112 138,124 116,158" fill="#8a8a7e" stroke="#8a8a7e" stroke-width="6" stroke-linejoin="round"/>
+</svg>

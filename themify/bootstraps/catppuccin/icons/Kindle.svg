@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1e2e"/>
+      <stop offset="100%" stop-color="#161622"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#89b4fa"/>
+      <stop offset="100%" stop-color="#94e2d5"/>
+    </linearGradient>
+    <clipPath id="skyClip">
+      <rect x="52" y="52" width="152" height="152" rx="30"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#45475a" stroke-width="3"/>
+  <g clip-path="url(#skyClip)">
+    <rect x="52" y="52" width="152" height="152" rx="30" fill="url(#sky)"/>
+    <circle cx="76" cy="74" r="3" fill="#cdd6f4" opacity="0.9"/>
+    <circle cx="152" cy="70" r="3.5" fill="#f9e2af"/>
+    <circle cx="180" cy="86" r="2.5" fill="#cdd6f4" opacity="0.85"/>
+    <circle cx="168" cy="110" r="2.5" fill="#f9e2af" opacity="0.9"/>
+    <circle cx="68" cy="100" r="2.5" fill="#cdd6f4" opacity="0.8"/>
+    <path d="M52 178 Q98 164 142 178 T204 180 L204 204 L52 204 Z" fill="#161622"/>
+    <circle cx="106" cy="88" r="18" fill="#161622"/>
+    <path d="M88 106 C76 112 72 132 76 154 L88 176 L114 172 L134 156 L146 178 L162 178 L142 138 C138 130 128 130 120 134 L106 142 L104 114 Z" fill="#161622"/>
+    <path d="M108 114 L126 132 L144 122" fill="none" stroke="#161622" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="140,126 156,102 166,104 150,130" fill="#161622"/>
+    <polygon points="144,122 156,105 160,106 148,124" fill="#f9e2af"/>
+  </g>
+</svg>

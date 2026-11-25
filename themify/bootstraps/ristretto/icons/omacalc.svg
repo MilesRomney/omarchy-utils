@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Omacalc</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2525"/>
+      <stop offset="100%" stop-color="#211b1b"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#403e41" stroke-width="3"/>
+  <g>
+    <rect x="70" y="50" width="116" height="156" rx="22" fill="#e6d9db"/>
+    <rect x="86" y="66" width="84" height="32" rx="8" fill="#211b1b"/>
+    <circle cx="96" cy="122" r="10" fill="#2c2525"/>
+    <circle cx="128" cy="122" r="10" fill="#2c2525"/>
+    <circle cx="160" cy="122" r="10" fill="#2c2525"/>
+    <circle cx="96" cy="152" r="10" fill="#2c2525"/>
+    <circle cx="128" cy="152" r="10" fill="#2c2525"/>
+    <circle cx="160" cy="152" r="10" fill="#2c2525"/>
+    <circle cx="96" cy="182" r="10" fill="#2c2525"/>
+    <rect x="118" y="172" width="52" height="20" rx="10" fill="#f38d70"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Synergy</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4252"/>
+      <stop offset="100%" stop-color="#2e3440"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#4c566a" stroke-width="3"/>
+  <g fill="none" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 66 128 A 62 62 0 0 1 128 66" stroke="#81a1c1"/>
+    <path d="M 128 190 A 62 62 0 0 1 66 128" stroke="#a3be8c"/>
+    <path d="M 190 128 A 62 62 0 0 1 128 190" stroke="#88c0d0"/>
+    <path d="M 128 66 A 62 62 0 0 1 190 128" stroke="#8fbcbb"/>
+    <path d="M 97 74.3 A 62 62 0 0 1 128 66" stroke="#81a1c1"/>
+  </g>
+</svg>

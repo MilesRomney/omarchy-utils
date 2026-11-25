@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4252"/>
+      <stop offset="100%" stop-color="#2e3440"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#88c0d0"/>
+      <stop offset="100%" stop-color="#81a1c1"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#4c566a" stroke-width="3"/>
+  <g>
+    <polygon points="128,48 197,88 197,168 128,208 59,168 59,88" fill="#191c23" stroke="#191c23" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M 67 156 L 67 93 L 98 75 L 104 86 L 79 100 L 79 156 Z" fill="#bf616a"/>
+    <path d="M 105 71 L 128 58 L 158 75 L 151 86 L 128 73 L 111 82 Z" fill="#a3be8c"/>
+    <path d="M 165 79 L 189 93 L 189 156 L 177 156 L 177 100 L 158 90 Z" fill="#ebcb8b"/>
+    <path d="M 186 164 L 134 194 L 134 180 L 174 157 Z" fill="#a3be8c"/>
+    <path d="M 70 164 L 122 194 L 122 180 L 82 157 Z" fill="#a3be8c"/>
+    <polygon points="128,82 168,105 168,151 128,174 88,151 88,105" fill="url(#core)" stroke="url(#core)" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M 103 108 L 122 125 L 103 142" fill="none" stroke="#191c23" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="131" y1="144" x2="153" y2="144" stroke="#191c23" stroke-width="11" stroke-linecap="round"/>
+  </g>
+</svg>

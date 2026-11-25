@@ -372,6 +372,7 @@ install_suspend() {
     cat > "$APPS_DIR/omarchy-suspend.desktop" << 'EOF'
 [Desktop Entry]
 Name=Suspend System
+GenericName=Sleep
 Comment=Suspend the system to sleep mode
 Exec=systemctl suspend
 Icon=system-suspend

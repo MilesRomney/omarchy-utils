@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>E-book editor</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1e1e"/>
+      <stop offset="100%" stop-color="#121212"/>
+    </linearGradient>
+    <linearGradient id="wrench" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFC107"/>
+      <stop offset="100%" stop-color="#e68e0d"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#333333" stroke-width="3"/>
+  <rect x="68" y="56" width="112" height="142" rx="14" fill="#333333"/>
+  <path d="M 82 56 L 92 56 L 92 198 L 82 198 C 74 198, 68 192, 68 184 L 68 70 C 68 62, 74 56, 82 56 Z" fill="#555555"/>
+  <rect x="86" y="182" width="86" height="10" rx="4" fill="#bebebe"/>
+  <path d="M 184 96 A 26 26 0 1 1 154 66 L 160 80 L 174 86 Z" fill="url(#wrench)"/>
+  <line x1="88" y1="176" x2="152" y2="112" stroke="url(#wrench)" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="88" cy="176" r="5" fill="#121212"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Perplexity</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2525"/>
+      <stop offset="100%" stop-color="#211b1b"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#403e41" stroke-width="3"/>
+  <g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="128,104 82,66 82,116 128,104" fill="#85dacc" opacity="0.22" stroke="none"/>
+    <polygon points="128,104 174,66 174,116 128,104" fill="#9bf1e1" opacity="0.22" stroke="none"/>
+    <polygon points="128,104 64,104 64,154 128,154" fill="#85dacc" opacity="0.16" stroke="none"/>
+    <polygon points="128,104 192,104 192,154 128,154" fill="#9bf1e1" opacity="0.16" stroke="none"/>
+    <line x1="128" y1="54" x2="128" y2="202" stroke="#e6d9db"/>
+    <polyline points="82,104 82,66 128,104 174,66 174,104" stroke="#85dacc"/>
+    <rect x="64" y="104" width="128" height="50" rx="4" stroke="#e6d9db"/>
+    <polyline points="82,154 82,190 128,154 174,190 174,154" stroke="#85dacc"/>
+    <line x1="64" y1="154" x2="128" y2="104" stroke="#f38d70"/>
+    <line x1="192" y1="154" x2="128" y2="104" stroke="#f38d70"/>
+  </g>
+</svg>

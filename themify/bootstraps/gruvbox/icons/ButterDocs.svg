@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c3836"/>
+      <stop offset="100%" stop-color="#282828"/>
+    </linearGradient>
+    <linearGradient id="butter-top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d8a657"/>
+      <stop offset="100%" stop-color="#e1875c"/>
+    </linearGradient>
+    <linearGradient id="butter-side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e1875c"/>
+      <stop offset="100%" stop-color="#70432e"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#504945" stroke-width="3"/>
+  <polygon points="58,108 136,68 198,98 120,138" fill="url(#butter-top)" stroke="#d8a657" stroke-width="10" stroke-linejoin="round"/>
+  <polygon points="58,108 120,138 120,190 58,160" fill="#d8a657" stroke="#d8a657" stroke-width="10" stroke-linejoin="round"/>
+  <polygon points="120,138 198,98 198,150 120,190" fill="url(#butter-side)" stroke="#e1875c" stroke-width="10" stroke-linejoin="round"/>
+  <polygon points="58,108 120,138 94,162" fill="#504945" stroke="#504945" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="94,162 120,138 120,190" fill="#bdae93" opacity="0.35"/>
+</svg>

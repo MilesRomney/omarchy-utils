@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Arc Studio</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222222"/>
+      <stop offset="100%" stop-color="#191919"/>
+    </linearGradient>
+    <clipPath id="arch-clip">
+      <path d="M 52 172 A 76 76 0 0 1 204 172 L 164 172 A 36 36 0 0 0 92 172 Z"/>
+    </clipPath>
+    <linearGradient id="arc-main" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#78824b"/>
+      <stop offset="60%" stop-color="#bb7744"/>
+      <stop offset="100%" stop-color="#8d6242"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#383838" stroke-width="3"/>
+  <g clip-path="url(#arch-clip)">
+    <rect x="48" y="88" width="160" height="88" fill="url(#arc-main)"/>
+    <circle cx="100" cy="176" r="70" fill="#5f875f" opacity="0.45"/>
+    <circle cx="154" cy="182" r="64" fill="#c9a554" opacity="0.35"/>
+    <circle cx="128" cy="172" r="46" fill="#c2c2b0" opacity="0.22"/>
+  </g>
+</svg>

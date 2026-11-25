@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>YouTube</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c0b0c"/>
+      <stop offset="100%" stop-color="#090809"/>
+    </linearGradient>
+    <linearGradient id="yt-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c38b7b"/>
+      <stop offset="100%" stop-color="#b59790"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#584e51" stroke-width="3"/>
+  <rect x="52" y="74" width="152" height="108" rx="30" fill="url(#yt-red)"/>
+  <polygon points="110,99 162,128 110,157" fill="#FAFCFB"/>
+</svg>

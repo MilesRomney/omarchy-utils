@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f1f28"/>
+      <stop offset="100%" stop-color="#17171e"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7fb4ca"/>
+      <stop offset="100%" stop-color="#223249"/>
+    </linearGradient>
+    <clipPath id="frame-clip">
+      <rect x="52" y="52" width="152" height="152" rx="30"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#54546D" stroke-width="3"/>
+  <g clip-path="url(#frame-clip)">
+    <rect x="52" y="52" width="152" height="152" fill="url(#sky)"/>
+    <circle cx="158" cy="96" r="22" fill="#dcd7ba"/>
+    <path d="M 48 164 C 76 116 102 104 126 132 C 146 154 166 152 208 124 L 208 210 L 48 210 Z" fill="#7e9cd8"/>
+    <path d="M 48 182 C 84 148 114 144 146 168 C 168 184 188 178 208 164 L 208 210 L 48 210 Z" fill="#223249" opacity="0.7"/>
+  </g>
+  <rect x="52" y="52" width="152" height="152" rx="30" fill="none" stroke="#dcd7ba" stroke-width="10" stroke-linejoin="round"/>
+</svg>

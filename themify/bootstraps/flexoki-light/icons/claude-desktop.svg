@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Claude</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFCF0"/>
+      <stop offset="100%" stop-color="#f2efe4"/>
+    </linearGradient>
+    <linearGradient id="burst" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d0772b"/>
+      <stop offset="100%" stop-color="#D14D41"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#CECDC3" stroke-width="3"/>
+  <g stroke="url(#burst)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="128" y1="128" x2="128" y2="54"/>
+    <line x1="128" y1="128" x2="168" y2="66"/>
+    <line x1="128" y1="128" x2="196" y2="96"/>
+    <line x1="128" y1="128" x2="202" y2="136"/>
+    <line x1="128" y1="128" x2="182" y2="176"/>
+    <line x1="128" y1="128" x2="146" y2="200"/>
+    <line x1="128" y1="128" x2="104" y2="198"/>
+    <line x1="128" y1="128" x2="70" y2="174"/>
+    <line x1="128" y1="128" x2="56" y2="132"/>
+    <line x1="128" y1="128" x2="66" y2="90"/>
+    <line x1="128" y1="128" x2="94" y2="62"/>
+  </g>
+  <circle cx="128" cy="128" r="24" fill="url(#burst)"/>
+  <circle cx="128" cy="128" r="9" fill="#FFFCF0" opacity="0.25"/>
+</svg>

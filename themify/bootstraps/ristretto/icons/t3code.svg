@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2525"/>
+      <stop offset="100%" stop-color="#211b1b"/>
+    </linearGradient>
+    <linearGradient id="fgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e6d9db"/>
+      <stop offset="100%" stop-color="#c3b7b8"/>
+    </linearGradient>
+    <linearGradient id="accGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8a788"/>
+      <stop offset="100%" stop-color="#f38d70"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#403e41" stroke-width="3"/>
+  <path d="M54 78 H126 V96 H100 V178 H80 V96 H54 Z" fill="url(#fgGrad)"/>
+  <path d="M136 78 H196 V94 L168 122 C187 124 200 136 200 153 C200 170 185 182 162 182 C148 182 136 177 128 170 L138 154 C145 160 153 164 162 164 C174 164 181 159 181 151 C181 142 173 136 158 136 H148 V122 L171 96 H136 Z" fill="url(#accGrad)"/>
+</svg>

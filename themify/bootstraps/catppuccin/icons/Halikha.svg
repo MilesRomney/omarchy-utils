@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Halikha</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1e2e"/>
+      <stop offset="100%" stop-color="#161622"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#89b4fa"/>
+      <stop offset="100%" stop-color="#f5c2e7"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#45475a" stroke-width="3"/>
+  <path d="M158 178 C176 164 196 144 192 132 C188 122 172 128 158 144 C138 168 114 198 92 192 C70 186 64 156 78 134 C90 116 118 116 122 134 C126 148 110 156 98 146 C84 134 74 96 84 72 C92 54 114 54 134 70 C158 90 166 126 146 154" fill="none" stroke="url(#ribbon)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

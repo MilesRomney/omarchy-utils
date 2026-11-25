@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Zen Browser</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFCF0"/>
+      <stop offset="100%" stop-color="#f2efe4"/>
+    </linearGradient>
+    <linearGradient id="accentRing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4385BE"/>
+      <stop offset="100%" stop-color="#205EA6"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#CECDC3" stroke-width="3"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="128" cy="128" r="70" stroke="url(#accentRing)" stroke-width="18"/>
+    <circle cx="128" cy="128" r="45" stroke="#100F0F" stroke-width="14"/>
+    <circle cx="128" cy="128" r="23" stroke="#205EA6" stroke-width="10"/>
+  </g>
+</svg>

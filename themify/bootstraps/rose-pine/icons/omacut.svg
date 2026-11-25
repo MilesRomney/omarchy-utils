@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Omacut</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#faf4ed"/>
+      <stop offset="100%" stop-color="#ede7e1"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#cecacd" stroke-width="3"/>
+  <rect x="48" y="88" width="160" height="80" rx="14" fill="#575279"/>
+  <g fill="#faf4ed" opacity="0.55">
+    <rect x="62" y="96" width="12" height="8" rx="3"/>
+    <rect x="110" y="96" width="12" height="8" rx="3"/>
+    <rect x="134" y="96" width="12" height="8" rx="3"/>
+    <rect x="182" y="96" width="12" height="8" rx="3"/>
+    <rect x="62" y="152" width="12" height="8" rx="3"/>
+    <rect x="110" y="152" width="12" height="8" rx="3"/>
+    <rect x="134" y="152" width="12" height="8" rx="3"/>
+    <rect x="182" y="152" width="12" height="8" rx="3"/>
+  </g>
+  <rect x="58" y="112" width="64" height="32" rx="6" fill="#56949f"/>
+  <rect x="134" y="112" width="64" height="32" rx="6" fill="#286983"/>
+  <rect x="86" y="72" width="14" height="112" rx="7" fill="#ea9d34"/>
+  <rect x="156" y="72" width="14" height="112" rx="7" fill="#ea9d34"/>
+</svg>

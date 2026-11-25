@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Typora</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c0b0c"/>
+      <stop offset="100%" stop-color="#090809"/>
+    </linearGradient>
+    <linearGradient id="sheet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2dddc"/>
+      <stop offset="100%" stop-color="#cfd3cd"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#584e51" stroke-width="3"/>
+  <rect x="60" y="60" width="128" height="140" rx="22" fill="#584e51" opacity="0.7" transform="rotate(-7 124 130)"/>
+  <rect x="66" y="56" width="128" height="144" rx="22" fill="url(#sheet)"/>
+  <line x1="88" y1="100" x2="172" y2="100" stroke="#b59790" stroke-width="10" stroke-linecap="round" opacity="0.3"/>
+  <line x1="88" y1="126" x2="172" y2="126" stroke="#b59790" stroke-width="10" stroke-linecap="round" opacity="0.3"/>
+  <line x1="88" y1="152" x2="172" y2="152" stroke="#b59790" stroke-width="10" stroke-linecap="round" opacity="0.3"/>
+  <path d="M 92 84 L 168 84 L 168 106 L 158 106 Q 156 96 146 96 L 138 96 L 138 162 Q 138 168 148 168 L 148 176 L 112 176 L 112 168 Q 122 168 122 162 L 122 96 L 114 96 Q 104 96 102 106 L 92 106 Z" fill="#090809"/>
+</svg>

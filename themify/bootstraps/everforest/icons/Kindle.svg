@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Kindle</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#343f44"/>
+      <stop offset="100%" stop-color="#2d353b"/>
+    </linearGradient>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7fbbb3" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#83c092" stop-opacity="0.2"/>
+    </linearGradient>
+    <clipPath id="sceneClip">
+      <rect x="52" y="52" width="152" height="152" rx="28"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#475258" stroke-width="3"/>
+  <g clip-path="url(#sceneClip)">
+    <rect x="52" y="52" width="152" height="152" fill="url(#nightSky)"/>
+    <circle cx="74" cy="74" r="3" fill="#d3c6aa" opacity="0.8"/>
+    <circle cx="178" cy="72" r="3.5" fill="#dbbc7f" opacity="0.9"/>
+    <circle cx="152" cy="84" r="2.5" fill="#d3c6aa" opacity="0.7"/>
+    <circle cx="188" cy="96" r="2.5" fill="#d3c6aa" opacity="0.65"/>
+    <path d="M 48 176 Q 100 162 152 178 Q 184 188 210 176 L 210 210 L 48 210 Z" fill="#21272c"/>
+    <circle cx="114" cy="86" r="16" fill="#21272c"/>
+    <path d="M 96 106 C 84 114 82 138 88 164 L 116 168 L 138 152 L 156 184 L 172 182 L 146 138 C 142 132 134 132 126 136 L 118 140 L 116 122 L 138 134 L 154 120 L 146 112 L 134 122 L 114 106 Z" fill="#21272c"/>
+    <path d="M 148 118 L 164 98 L 172 102 L 156 122 Z" fill="#dbbc7f"/>
+  </g>
+  <rect x="52" y="52" width="152" height="152" rx="28" fill="none" stroke="#7fbbb3" stroke-width="4" opacity="0.5"/>
+</svg>

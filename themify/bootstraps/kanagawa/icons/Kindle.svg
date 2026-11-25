@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f1f28"/>
+      <stop offset="100%" stop-color="#17171e"/>
+    </linearGradient>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#223249"/>
+      <stop offset="100%" stop-color="#7fb4ca"/>
+    </linearGradient>
+    <clipPath id="kindle-clip">
+      <rect x="52" y="52" width="152" height="152" rx="30"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#54546D" stroke-width="3"/>
+  <g clip-path="url(#kindle-clip)">
+    <rect x="52" y="52" width="152" height="152" fill="url(#night)"/>
+    <circle cx="78" cy="76" r="4" fill="#dcd7ba"/>
+    <circle cx="176" cy="72" r="4.5" fill="#e6c384"/>
+    <circle cx="156" cy="88" r="3" fill="#dcd7ba" opacity="0.85"/>
+    <circle cx="186" cy="100" r="3" fill="#dcd7ba" opacity="0.75"/>
+    <path d="M 48 178 C 88 162 146 168 208 186 L 208 210 L 48 210 Z" fill="#17171e"/>
+    <circle cx="106" cy="88" r="18" fill="#17171e"/>
+    <path d="M 92 108 C 76 114 70 132 74 156 L 84 176 L 118 168 L 138 152 L 154 178 L 170 176 L 150 136 C 144 126 132 126 120 132 L 110 112 Z" fill="#17171e"/>
+    <path d="M 106 122 L 128 134 L 150 118" fill="none" stroke="#17171e" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 148 118 L 164 100" fill="none" stroke="#dcd7ba" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <rect x="52" y="52" width="152" height="152" rx="30" fill="none" stroke="#7e9cd8" stroke-width="10" stroke-linejoin="round" opacity="0.85"/>
+</svg>

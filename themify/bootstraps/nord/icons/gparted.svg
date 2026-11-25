@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>GParted</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4252"/>
+      <stop offset="100%" stop-color="#2e3440"/>
+    </linearGradient>
+    <linearGradient id="drive" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8dee9"/>
+      <stop offset="100%" stop-color="#adb5c4"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#4c566a" stroke-width="3"/>
+  <rect x="64" y="48" width="128" height="160" rx="20" fill="url(#drive)"/>
+  <circle cx="128" cy="112" r="48" fill="#2e3440"/>
+  <path d="M128 112 L94 78 A48 48 0 0 1 162 146 Z" fill="#a3be8c"/>
+  <path d="M128 112 L80 112 A48 48 0 0 1 94 78 Z" fill="#d5967a"/>
+  <path d="M128 112 L128 160 A48 48 0 0 1 80 112 Z" fill="#81a1c1"/>
+  <path d="M128 112 L162 146 A48 48 0 0 1 128 160 Z" fill="#bf616a"/>
+  <circle cx="128" cy="112" r="16" fill="#d8dee9"/>
+  <circle cx="128" cy="112" r="6" fill="#2e3440"/>
+  <line x1="84" y1="186" x2="152" y2="154" stroke="#2e3440" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="84" cy="186" r="5" fill="#d8dee9"/>
+</svg>

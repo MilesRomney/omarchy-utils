@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Oracle VirtualBox</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff1f5"/>
+      <stop offset="100%" stop-color="#e3e4e8"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#ccd0da" stroke-width="3"/>
+  <path d="M58 64 L96 64 L112 118 L96 118 L84 80 L76 80 L102 172 L116 172 L126 134 L198 134 L198 176 C198 186 190 192 180 192 L100 192 C92 192 86 186 84 178 Z" fill="#179299"/>
+  <path d="M138 152 L178 152 L178 174 L132 174 Z" fill="#eff1f5"/>
+  <path d="M134 64 L182 64 C192 64 198 70 198 80 L198 118 L120 118 Z" fill="#d84e2b"/>
+  <path d="M148 82 L178 82 L178 100 L143 100 Z" fill="#eff1f5"/>
+</svg>

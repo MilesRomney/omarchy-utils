@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>THE FINALS</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c0b0c"/>
+      <stop offset="100%" stop-color="#090809"/>
+    </linearGradient>
+    <linearGradient id="finals-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c38b7b"/>
+      <stop offset="100%" stop-color="#b59790"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#584e51" stroke-width="3"/>
+  <path d="M 56 192 L 113 84 Q 128 58 143 84 L 200 192 L 167 192 L 128 118 L 120 132 L 155 192 L 123 192 L 106 161 L 89 192 Z" fill="url(#finals-red)"/>
+  <path d="M 128 118 L 167 192 L 200 192 L 143 84 Q 135 70 128 70 Z" fill="#e2dddc" opacity="0.18"/>
+</svg>

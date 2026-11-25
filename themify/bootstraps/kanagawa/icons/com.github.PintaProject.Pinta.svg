@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f1f28"/>
+      <stop offset="100%" stop-color="#17171e"/>
+    </linearGradient>
+    <linearGradient id="tube" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#dcd7ba"/>
+      <stop offset="100%" stop-color="#c8c093"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#54546D" stroke-width="3"/>
+  <g>
+    <path d="M178 58 L108 144 L94 132 L166 50 C172 44 184 52 178 58 Z" fill="#c17158"/>
+    <path d="M110 142 L94 162 L80 150 L96 130 Z" fill="#c8c093"/>
+    <path d="M92 160 C84 174 72 184 56 186 C64 170 70 156 82 148 Z" fill="#7fb4ca"/>
+    <rect x="136" y="70" width="38" height="24" rx="6" fill="#7e9cd8"/>
+    <path d="M132 94 H178 L184 182 H126 Z" fill="url(#tube)"/>
+    <path d="M129 124 H181 L182 148 H128 Z" fill="#7e9cd8"/>
+    <rect x="120" y="182" width="70" height="16" rx="6" fill="#c8c093"/>
+  </g>
+</svg>

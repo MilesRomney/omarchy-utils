@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>DaVinci Resolve</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131a3a"/>
+      <stop offset="100%" stop-color="#060B1E"/>
+    </linearGradient>
+    <linearGradient id="petalTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dfeaf0"/>
+      <stop offset="45%" stop-color="#a3bfd1"/>
+      <stop offset="100%" stop-color="#7d82d9"/>
+    </linearGradient>
+    <linearGradient id="petalRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#faaaa9"/>
+      <stop offset="45%" stop-color="#ED5B5A"/>
+      <stop offset="100%" stop-color="#eb8b54"/>
+    </linearGradient>
+    <linearGradient id="petalLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7dc9c"/>
+      <stop offset="50%" stop-color="#E9BB4F"/>
+      <stop offset="100%" stop-color="#92a593"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#6d7db6" stroke-opacity="0.45" stroke-width="3"/>
+  <path d="M 128 122 C 114 110 102 99 102 86 A 26 26 0 1 1 154 86 C 154 99 142 110 128 122 Z" fill="url(#petalTop)"/>
+  <path d="M 128 122 C 114 110 102 99 102 86 A 26 26 0 1 1 154 86 C 154 99 142 110 128 122 Z" fill="url(#petalRight)" transform="rotate(120 128 128)"/>
+  <path d="M 128 122 C 114 110 102 99 102 86 A 26 26 0 1 1 154 86 C 154 99 142 110 128 122 Z" fill="url(#petalLeft)" transform="rotate(240 128 128)"/>
+</svg>

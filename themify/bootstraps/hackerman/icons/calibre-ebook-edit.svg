@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>E-book editor</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#151828"/>
+      <stop offset="100%" stop-color="#0B0C16"/>
+    </linearGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#829dd4"/>
+      <stop offset="100%" stop-color="#2d3450"/>
+    </linearGradient>
+    <linearGradient id="wrench" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#82FB9C"/>
+      <stop offset="100%" stop-color="#4fe88f"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#2d3450" stroke-width="3"/>
+  <g transform="rotate(-10 128 128)">
+    <rect x="74" y="56" width="108" height="142" rx="12" fill="url(#cover)"/>
+    <rect x="74" y="56" width="22" height="142" rx="8" fill="#1f253a"/>
+    <path d="M96 184 L174 184 C178 184, 180 187, 180 190 C180 193, 178 196, 174 196 L96 196 Z" fill="#ddf7ff"/>
+  </g>
+  <path d="M168 82 C158 76, 144 78, 136 86 C128 94, 128 106, 132 114 L82 164 C76 170, 76 180, 82 186 C88 192, 98 192, 104 186 L154 136 C162 140, 174 140, 182 132 C190 124, 192 110, 186 100 L170 116 L156 112 L152 98 Z" fill="url(#wrench)" stroke="#0B0C16" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="93" cy="175" r="5" fill="#0B0C16"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fafafa"/>
+      <stop offset="100%" stop-color="#ececec"/>
+    </linearGradient>
+    <linearGradient id="edgeDeep" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#013a6f"/>
+      <stop offset="100%" stop-color="#3264eb"/>
+    </linearGradient>
+    <linearGradient id="edgeMid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#358fff"/>
+      <stop offset="100%" stop-color="#0c67de"/>
+    </linearGradient>
+    <linearGradient id="edgeCrest" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9f85e0"/>
+      <stop offset="100%" stop-color="#4a2fd0"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#d0d0d0" stroke-width="3"/>
+  <path d="M 190 162 C 174 188 144 204 112 200 C 76 196 52 164 52 128 C 52 108 62 90 78 78 C 72 104 82 134 106 148 C 132 162 166 164 190 162 Z" fill="url(#edgeDeep)"/>
+  <path d="M 104 148 C 80 132 74 100 94 76 C 114 54 152 52 178 72 C 154 64 128 74 116 94 C 104 114 114 140 138 148 C 126 152 114 152 104 148 Z" fill="url(#edgeMid)"/>
+  <path d="M 54 120 C 58 80 92 52 132 52 C 174 52 204 84 204 124 C 204 144 190 158 170 158 C 150 158 140 144 144 128 C 148 112 136 102 120 104 C 98 106 86 126 94 148 C 68 150 52 138 54 120 Z" fill="url(#edgeCrest)"/>
+</svg>
