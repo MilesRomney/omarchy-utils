@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fafafa"/>
+      <stop offset="100%" stop-color="#ececec"/>
+    </linearGradient>
+    <linearGradient id="calc-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5482ff"/>
+      <stop offset="100%" stop-color="#3264eb"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#d0d0d0" stroke-width="3"/>
+  <rect x="68" y="48" width="120" height="160" rx="22" fill="url(#calc-body)"/>
+  <rect x="84" y="64" width="88" height="34" rx="8" fill="#013a6f"/>
+  <circle cx="96" cy="120" r="10" fill="#fafafa"/>
+  <circle cx="128" cy="120" r="10" fill="#fafafa"/>
+  <circle cx="160" cy="120" r="10" fill="#fafafa"/>
+  <circle cx="96" cy="150" r="10" fill="#fafafa"/>
+  <circle cx="128" cy="150" r="10" fill="#fafafa"/>
+  <circle cx="160" cy="150" r="10" fill="#fafafa"/>
+  <circle cx="96" cy="180" r="10" fill="#fafafa"/>
+  <rect x="118" y="170" width="52" height="20" rx="10" fill="#fafafa"/>
+</svg>

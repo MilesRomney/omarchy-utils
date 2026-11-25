@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Halikha</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff1f5"/>
+      <stop offset="100%" stop-color="#e3e4e8"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e66f5"/>
+      <stop offset="100%" stop-color="#4c4f69"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#ccd0da" stroke-width="3"/>
+  <path d="M 154 166 C 174 148 190 132 184 118 C 178 106 160 116 144 136 C 124 162 104 188 82 174 C 62 162 66 130 88 122 C 106 116 122 128 118 142 C 114 154 96 150 90 134 C 80 108 82 72 102 68 C 124 64 152 94 154 128 C 155 144 146 154 136 158" fill="none" stroke="url(#mark)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

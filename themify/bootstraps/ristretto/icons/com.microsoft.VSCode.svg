@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2525"/>
+      <stop offset="100%" stop-color="#211b1b"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9bf1e1"/>
+      <stop offset="100%" stop-color="#85dacc"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#403e41" stroke-width="3"/>
+  <path d="M164 56 L66 148 C61 153 61 160 66 165 L76 174 C80 178 87 178 92 174 L190 96 Z" fill="#85dacc" opacity="0.72"/>
+  <path d="M164 200 L66 108 C61 103 61 96 66 91 L76 82 C80 78 87 78 92 82 L190 160 Z" fill="#85dacc"/>
+  <path d="M164 56 L192 69 C197 72 200 77 200 83 V173 C200 179 197 184 192 187 L164 200 C168 197 170 192 170 186 V70 C170 64 168 59 164 56 Z" fill="url(#barGrad)"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2525"/>
+      <stop offset="100%" stop-color="#211b1b"/>
+    </linearGradient>
+    <linearGradient id="tigerBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb9a77"/>
+      <stop offset="100%" stop-color="#f38d70"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#403e41" stroke-width="3"/>
+  <rect x="52" y="52" width="152" height="152" rx="28" fill="url(#tigerBg)"/>
+  <path d="M68 62 C88 60 108 60 132 62 C110 72 90 74 72 72 Z" fill="#181414"/>
+  <path d="M118 52 L106 86 L122 76 L132 52 Z" fill="#181414"/>
+  <path d="M148 54 C164 56 178 62 188 72 C172 68 158 66 144 68 Z" fill="#181414"/>
+  <path d="M74 114 C86 92 122 86 164 90 C178 92 186 100 182 110 C174 128 154 148 128 150 C96 152 74 134 74 114 Z" fill="#e6d9db"/>
+  <path d="M76 114 C94 102 128 98 164 102 C148 126 128 140 104 138 C86 136 78 126 76 114 Z" fill="#181414"/>
+  <ellipse cx="124" cy="118" rx="18" ry="15" fill="#adda78"/>
+  <circle cx="126" cy="118" r="8" fill="#181414"/>
+  <circle cx="131" cy="113" r="3.5" fill="#e6d9db"/>
+  <path d="M84 166 C112 186 154 186 178 158" fill="none" stroke="#181414" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

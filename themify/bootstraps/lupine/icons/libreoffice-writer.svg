@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>LibreOffice Writer</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fafafa"/>
+      <stop offset="100%" stop-color="#ececec"/>
+    </linearGradient>
+    <linearGradient id="doc-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3264eb"/>
+      <stop offset="100%" stop-color="#0c67de"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#d0d0d0" stroke-width="3"/>
+  <path d="M 80 50 L 142 50 L 190 98 L 190 192 C 190 200 184 206 176 206 L 80 206 C 72 206 66 200 66 192 L 66 64 C 66 56 72 50 80 50 Z" fill="url(#doc-blue)"/>
+  <path d="M 158 50 L 178 50 C 185 50 190 55 190 62 L 190 82 Z" fill="#5482ff"/>
+  <rect x="82" y="106" width="44" height="10" rx="5" fill="#fafafa"/>
+  <rect x="82" y="124" width="44" height="10" rx="5" fill="#fafafa" opacity="0.85"/>
+  <rect x="134" y="106" width="40" height="30" rx="5" fill="#fafafa"/>
+  <path d="M 139 131 L 149 117 L 157 126 L 163 120 L 170 131 Z" fill="#3264eb"/>
+  <circle cx="163" cy="114" r="3.5" fill="#5482ff"/>
+  <rect x="82" y="148" width="92" height="10" rx="5" fill="#fafafa" opacity="0.9"/>
+  <rect x="82" y="166" width="92" height="10" rx="5" fill="#fafafa" opacity="0.75"/>
+  <rect x="82" y="184" width="60" height="10" rx="5" fill="#fafafa" opacity="0.65"/>
+</svg>

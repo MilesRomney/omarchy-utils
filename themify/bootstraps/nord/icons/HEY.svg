@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4252"/>
+      <stop offset="100%" stop-color="#2e3440"/>
+    </linearGradient>
+    <linearGradient id="heyGrad" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#81a1c1"/>
+      <stop offset="52%" stop-color="#b48ead"/>
+      <stop offset="100%" stop-color="#d5967a"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#4c566a" stroke-width="3"/>
+  <circle cx="128" cy="128" r="76" fill="url(#heyGrad)" opacity="0.22"/>
+  <path d="M 134 196 C 102 198 76 176 74 144 C 73 134 80 132 86 140 L 100 158 M 96 154 L 82 114 C 79 104 88 99 94 108 L 114 142 M 112 138 L 96 86 C 93 76 104 72 109 82 L 130 132 M 129 128 L 122 72 C 121 60 133 58 138 69 L 154 128 C 158 144 156 168 148 172 C 141 175 138 158 144 134 C 150 110 166 98 176 104 C 186 110 184 138 174 166" fill="none" stroke="url(#heyGrad)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 134 196 C 102 198 76 176 74 144 C 73 134 80 132 86 140 L 100 158 M 96 154 L 82 114 C 79 104 88 99 94 108 L 114 142 M 112 138 L 96 86 C 93 76 104 72 109 82 L 130 132 M 129 128 L 122 72 C 121 60 133 58 138 69 L 154 128 C 158 144 156 168 148 172 C 141 175 138 158 144 134 C 150 110 166 98 176 104 C 186 110 184 138 174 166" fill="none" stroke="#d8dee9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
+</svg>

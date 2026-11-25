@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>calibre</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2525"/>
+      <stop offset="100%" stop-color="#211b1b"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#403e41" stroke-width="3"/>
+  <g>
+    <rect x="58" y="60" width="32" height="142" rx="6" fill="#7d4d3b"/>
+    <rect x="58" y="74" width="32" height="8" fill="#f9cc6c" opacity="0.85"/>
+    <rect x="58" y="180" width="32" height="8" fill="#f9cc6c" opacity="0.85"/>
+  </g>
+  <g>
+    <rect x="94" y="74" width="28" height="128" rx="5" fill="#85dacc"/>
+    <rect x="94" y="88" width="28" height="7" fill="#211b1b" opacity="0.35"/>
+    <rect x="94" y="182" width="28" height="7" fill="#211b1b" opacity="0.35"/>
+  </g>
+  <g transform="rotate(-10 144 132)">
+    <rect x="130" y="58" width="24" height="142" rx="5" fill="#f9cc6c"/>
+    <rect x="130" y="58" width="24" height="14" rx="3" fill="#7d4d3b"/>
+    <rect x="130" y="186" width="24" height="14" rx="3" fill="#7d4d3b"/>
+  </g>
+  <g transform="rotate(-10 176 156)">
+    <rect x="160" y="102" width="32" height="96" rx="5" fill="#f38d70"/>
+    <path d="M170 102 L182 102 L182 142 L176 135 L170 142 Z" fill="#211b1b"/>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Google Chrome</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#203b31"/>
+      <stop offset="100%" stop-color="#142620"/>
+    </linearGradient>
+    <clipPath id="wheel">
+      <circle cx="128" cy="128" r="74"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#2b5147" stroke-width="3"/>
+  <g clip-path="url(#wheel)">
+    <path d="M128 94 L212 94 L212 48 L56 48 L98 145 Z" fill="#d88d91"/>
+    <path d="M128 94 L212 94 L212 212 L116 212 L157 145 Z" fill="#c5cc91"/>
+    <path d="M98 145 L56 48 L48 212 L116 212 L157 145 Z" fill="#8bcbb1"/>
+  </g>
+  <circle cx="128" cy="128" r="34" fill="#dfede5"/>
+  <circle cx="128" cy="128" r="26" fill="#96b7d0"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Google Messages</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#203b31"/>
+      <stop offset="100%" stop-color="#142620"/>
+    </linearGradient>
+    <clipPath id="top-bubble">
+      <rect x="60" y="56" width="124" height="96" rx="48"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#2b5147" stroke-width="3"/>
+  <rect x="60" y="56" width="124" height="96" rx="48" fill="#8bcbb1"/>
+  <path d="M118 82 L148 82 C175 82 196 103 196 130 C196 157 175 178 148 178 L128 178 L128 198 C128 202 123 204 120 201 L95 178 C78 172 68 153 68 130 C68 103 91 82 118 82 Z" fill="#96b7d0"/>
+  <g clip-path="url(#top-bubble)">
+    <path d="M118 82 L148 82 C175 82 196 103 196 130 C196 157 175 178 148 178 L118 178 C91 178 68 157 68 130 C68 103 91 82 118 82 Z" fill="#b0cde3"/>
+  </g>
+</svg>

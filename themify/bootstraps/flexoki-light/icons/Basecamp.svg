@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFCF0"/>
+      <stop offset="100%" stop-color="#f2efe4"/>
+    </linearGradient>
+    <clipPath id="bc-clip">
+      <rect x="52" y="52" width="152" height="152" rx="36"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#CECDC3" stroke-width="3"/>
+  <g clip-path="url(#bc-clip)">
+    <rect x="52" y="52" width="152" height="152" fill="#4385BE" opacity="0.22"/>
+    <path d="M 46 154 C 66 116, 82 100, 98 118 C 114 136, 122 146, 136 130 C 154 108, 166 80, 182 84 C 194 87, 204 108, 210 124 L 210 208 L 46 208 Z" fill="#879A39"/>
+    <path d="M 96 118 C 112 138, 120 156, 138 140 C 154 126, 168 92, 180 86 C 170 112, 152 152, 128 162 C 110 168, 98 142, 96 118 Z" fill="#205EA6" opacity="0.28"/>
+  </g>
+</svg>

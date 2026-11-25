@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Discord</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131a3a"/>
+      <stop offset="100%" stop-color="#060B1E"/>
+    </linearGradient>
+    <linearGradient id="clyde" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c2c4f0"/>
+      <stop offset="100%" stop-color="#7d82d9"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#6d7db6" stroke-opacity="0.45" stroke-width="3"/>
+  <path d="M 176 74 C 165 69 154 66 142 64 L 138 73 C 131 72 125 72 118 73 L 114 64 C 102 66 91 69 80 74 C 58 106 52 138 55 170 C 69 180 83 186 98 190 L 106 177 C 100 175 95 173 90 170 L 93 167 C 115 177 141 177 163 167 L 166 170 C 161 173 156 175 150 177 L 158 190 C 173 186 187 180 201 170 C 204 134 195 103 176 74 Z" fill="url(#clyde)"/>
+  <ellipse cx="102" cy="134" rx="13" ry="15" fill="#060B1E"/>
+  <ellipse cx="154" cy="134" rx="13" ry="15" fill="#060B1E"/>
+</svg>

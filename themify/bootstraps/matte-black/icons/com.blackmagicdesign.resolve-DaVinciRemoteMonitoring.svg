@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1e1e"/>
+      <stop offset="100%" stop-color="#121212"/>
+    </linearGradient>
+    <clipPath id="screen-clip">
+      <rect x="64" y="108" width="128" height="88" rx="18"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#333333" stroke-width="3"/>
+  <path d="M 94 72 A 48 48 0 0 1 162 72" fill="none" stroke="#8a8a8d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 108 86 A 28 28 0 0 1 148 86" fill="none" stroke="#bebebe" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="96" r="6" fill="#eaeaea"/>
+  <g clip-path="url(#screen-clip)">
+    <rect x="64" y="108" width="128" height="88" fill="#0d0d0d"/>
+    <polygon points="128,196 54,108 88,108" fill="#D35F5F"/>
+    <polygon points="128,196 88,108 116,108" fill="#c63d3d"/>
+    <polygon points="128,196 116,108 140,108" fill="#e68e0d"/>
+    <polygon points="128,196 140,108 168,108" fill="#f59e0b"/>
+    <polygon points="128,196 168,108 202,108" fill="#FFC107"/>
+  </g>
+  <rect x="64" y="108" width="128" height="88" rx="18" fill="none" stroke="#bebebe" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

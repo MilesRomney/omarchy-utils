@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f1f28"/>
+      <stop offset="100%" stop-color="#17171e"/>
+    </linearGradient>
+    <clipPath id="screen">
+      <rect x="64" y="114" width="128" height="80" rx="14"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#54546D" stroke-width="3"/>
+  <path d="M 96 76 A 46 46 0 0 1 160 76" fill="none" stroke="#7fb4ca" stroke-width="10" stroke-linecap="round" opacity="0.65"/>
+  <path d="M 109 90 A 28 28 0 0 1 147 90" fill="none" stroke="#dcd7ba" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="128" cy="96" r="6" fill="#dcd7ba"/>
+  <rect x="64" y="114" width="128" height="80" rx="14" fill="#111116"/>
+  <g clip-path="url(#screen)">
+    <polygon points="128,200 54,110 92,110" fill="#c17158"/>
+    <polygon points="128,200 92,110 128,110" fill="#98bb6c"/>
+    <polygon points="128,200 128,110 164,110" fill="#7e9cd8"/>
+    <polygon points="128,200 164,110 202,110" fill="#957fb8"/>
+  </g>
+  <rect x="58" y="108" width="140" height="92" rx="20" fill="none" stroke="#dcd7ba" stroke-width="11" stroke-linejoin="round"/>
+</svg>

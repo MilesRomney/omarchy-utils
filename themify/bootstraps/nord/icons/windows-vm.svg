@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Windows</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4252"/>
+      <stop offset="100%" stop-color="#2e3440"/>
+    </linearGradient>
+    <linearGradient id="wGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8dee9"/>
+      <stop offset="100%" stop-color="#88c0d0"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#4c566a" stroke-width="3"/>
+  <path d="M64 78 L86 78 L104 148 L120 88 L136 88 L152 148 L170 78 L192 78 L164 178 L142 178 L128 124 L114 178 L92 178 Z" fill="url(#wGrad)"/>
+</svg>

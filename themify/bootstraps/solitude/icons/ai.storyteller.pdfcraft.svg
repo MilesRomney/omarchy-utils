@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>PdfCraft</title>
+  <defs>
+    <linearGradient id="plate-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#101315"/>
+      <stop offset="100%" stop-color="#0c0e10"/>
+    </linearGradient>
+    <linearGradient id="pc-mane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9fa5a9"/>
+      <stop offset="100%" stop-color="#5d6367"/>
+    </linearGradient>
+    <linearGradient id="pc-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9dbdc"/>
+      <stop offset="100%" stop-color="#cacccc"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate-bg)" stroke="#343d41" stroke-width="3"/>
+  <polygon points="128,50 168,62 192,98 196,144 176,184 128,206 80,184 60,144 64,98 88,62" fill="url(#pc-mane)"/>
+  <circle cx="88" cy="80" r="14" fill="#798186"/>
+  <circle cx="168" cy="80" r="14" fill="#798186"/>
+  <polygon points="128,74 162,92 166,136 146,168 128,176 110,168 90,136 94,92" fill="url(#pc-face)"/>
+  <polygon points="104,112 120,118 106,124" fill="#101315"/>
+  <polygon points="152,112 136,118 150,124" fill="#101315"/>
+  <polygon points="116,138 140,138 128,152" fill="#343d41"/>
+  <path d="M128,152 L128,164 M114,162 L128,166 L142,162" fill="none" stroke="#343d41" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

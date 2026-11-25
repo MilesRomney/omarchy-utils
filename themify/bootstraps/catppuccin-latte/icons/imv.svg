@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Image Viewer</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff1f5"/>
+      <stop offset="100%" stop-color="#e3e4e8"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dce0e8"/>
+      <stop offset="100%" stop-color="#ccd0da"/>
+    </linearGradient>
+    <linearGradient id="hills" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e66f5"/>
+      <stop offset="100%" stop-color="#179299"/>
+    </linearGradient>
+    <clipPath id="frameClip">
+      <rect x="52" y="56" width="152" height="144" rx="28"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#ccd0da" stroke-width="3"/>
+  <g clip-path="url(#frameClip)">
+    <rect x="52" y="56" width="152" height="144" fill="url(#sky)"/>
+    <circle cx="164" cy="96" r="20" fill="#1e66f5"/>
+    <path d="M 48 158 L 90 112 C 102 98 118 98 130 114 L 146 134 C 156 146 168 146 180 136 L 210 116 L 210 206 L 48 206 Z" fill="url(#hills)"/>
+  </g>
+</svg>

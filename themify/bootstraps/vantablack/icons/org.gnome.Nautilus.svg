@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090909"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="drawer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9b9b9b"/>
+      <stop offset="100%" stop-color="#8d8d8d"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#1a1a1a" stroke-width="3"/>
+  <g>
+    <rect x="64" y="48" width="128" height="160" rx="18" fill="#ececec"/>
+    <rect x="74" y="58" width="108" height="44" rx="8" fill="url(#drawer)"/>
+    <rect x="74" y="106" width="108" height="44" rx="8" fill="url(#drawer)"/>
+    <rect x="74" y="154" width="108" height="44" rx="8" fill="url(#drawer)"/>
+    <line x1="112" y1="80" x2="144" y2="80" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+    <line x1="112" y1="128" x2="144" y2="128" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+    <line x1="112" y1="176" x2="144" y2="176" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

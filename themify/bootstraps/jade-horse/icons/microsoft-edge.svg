@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Microsoft Edge</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#142620"/>
+      <stop offset="100%" stop-color="#0f1e19"/>
+    </linearGradient>
+    <linearGradient id="edge-top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#86c7c5"/>
+      <stop offset="55%" stop-color="#8bcbb1"/>
+      <stop offset="100%" stop-color="#a7dfc5"/>
+    </linearGradient>
+    <linearGradient id="edge-bottom" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#96b7d0"/>
+      <stop offset="100%" stop-color="#2b5147"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#2b5147" stroke-width="3"/>
+  <path d="M 192 166 A 74 74 0 1 1 196 98 C 204 122 192 146 168 148 C 148 150 132 138 128 122 C 122 142 136 168 164 168 C 176 168 185 167 192 166 Z" fill="url(#edge-bottom)"/>
+  <path d="M 56 116 A 74 74 0 0 1 200 112 C 204 134 190 154 166 156 C 146 158 128 144 128 124 C 128 106 144 96 158 102 C 144 82 114 80 96 96 C 82 108 78 128 84 146 C 68 140 58 128 56 116 Z" fill="url(#edge-top)"/>
+  <path d="M 102 106 C 86 122 86 152 104 170 C 124 190 162 194 192 172 C 166 184 134 176 122 154 C 112 136 114 118 126 106 C 118 102 108 102 102 106 Z" fill="#96b7d0" opacity="0.85"/>
+</svg>

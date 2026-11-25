@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>GNU Image Manipulation Program</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4252"/>
+      <stop offset="100%" stop-color="#2e3440"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6a4b3d"/>
+      <stop offset="100%" stop-color="#4c566a"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#4c566a" stroke-width="3"/>
+  <path d="M62 128 C64 114 78 106 94 104 C98 88 108 76 118 76 C126 76 134 86 144 90 C162 88 180 74 196 58 C200 84 198 116 184 142 C170 168 140 182 108 178 C78 174 58 152 62 128 Z" fill="url(#fur)"/>
+  <ellipse cx="66" cy="128" rx="16" ry="20" transform="rotate(-14 66 128)" fill="#191c23"/>
+  <circle cx="62" cy="120" r="5" fill="#d8dee9"/>
+  <circle cx="106" cy="124" r="18" fill="#d8dee9"/>
+  <circle cx="110" cy="124" r="9" fill="#191c23"/>
+  <circle cx="107" cy="120" r="3" fill="#d8dee9"/>
+  <circle cx="144" cy="124" r="22" fill="#d8dee9"/>
+  <circle cx="148" cy="124" r="11" fill="#191c23"/>
+  <circle cx="144" cy="119" r="3.5" fill="#d8dee9"/>
+  <path d="M110 158 C128 164 148 160 164 148" fill="none" stroke="#191c23" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="156" y1="156" x2="180" y2="170" stroke="#d5967a" stroke-width="12" stroke-linecap="round"/>
+  <line x1="176" y1="168" x2="184" y2="173" stroke="#81a1c1" stroke-width="12" stroke-linecap="round"/>
+  <path d="M184 170 C196 172 204 182 204 196 C192 194 182 186 180 176 Z" fill="#191c23"/>
+</svg>

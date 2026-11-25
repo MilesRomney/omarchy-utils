@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>OBS Studio</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131a3a"/>
+      <stop offset="100%" stop-color="#060B1E"/>
+    </linearGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dfeaf0"/>
+      <stop offset="100%" stop-color="#7d82d9"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#252e56" stroke-width="3"/>
+  <circle cx="128" cy="128" r="76" fill="#060B1E" stroke="#7d82d9" stroke-width="10"/>
+  <g fill="url(#blade)">
+    <path d="M128 118 C110 116 96 102 96 84 C96 71 104 60 116 55 C106 66 104 82 112 94 C118 103 128 107 138 106 C135 113 132 117 128 118 Z"/>
+    <path d="M128 118 C110 116 96 102 96 84 C96 71 104 60 116 55 C106 66 104 82 112 94 C118 103 128 107 138 106 C135 113 132 117 128 118 Z" transform="rotate(120 128 128)"/>
+    <path d="M128 118 C110 116 96 102 96 84 C96 71 104 60 116 55 C106 66 104 82 112 94 C118 103 128 107 138 106 C135 113 132 117 128 118 Z" transform="rotate(240 128 128)"/>
+  </g>
+  <circle cx="128" cy="128" r="14" fill="#c2c4f0"/>
+  <circle cx="128" cy="128" r="6" fill="#060B1E"/>
+</svg>

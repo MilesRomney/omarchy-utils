@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>E-book viewer</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2c2e"/>
+      <stop offset="100%" stop-color="#1c1c1e"/>
+    </linearGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffc27a"/>
+      <stop offset="100%" stop-color="#ff9f0a"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#3a3a3c" stroke-width="3"/>
+  <g transform="rotate(-10 120 124)">
+    <rect x="64" y="54" width="108" height="140" rx="12" fill="url(#cover)"/>
+    <path d="M76 54 H88 V194 H76 A12 12 0 0 1 64 182 V66 A12 12 0 0 1 76 54 Z" fill="#0e0e10"/>
+    <rect x="74" y="178" width="94" height="12" rx="6" fill="#f5f5f7"/>
+    <line x1="104" y1="86" x2="152" y2="86" stroke="#1c1c1e" stroke-width="10" stroke-linecap="round" opacity="0.25"/>
+    <line x1="104" y1="108" x2="140" y2="108" stroke="#1c1c1e" stroke-width="10" stroke-linecap="round" opacity="0.25"/>
+  </g>
+  <line x1="162" y1="162" x2="196" y2="196" stroke="#f5f5f7" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="142" cy="142" r="32" fill="#a6dcef" fill-opacity="0.35" stroke="#f5f5f7" stroke-width="10"/>
+  <path d="M126 132 A20 20 0 0 1 144 122" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+</svg>

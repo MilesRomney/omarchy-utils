@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>kitty</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fafafa"/>
+      <stop offset="100%" stop-color="#ececec"/>
+    </linearGradient>
+    <linearGradient id="cat-fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#026fde"/>
+      <stop offset="100%" stop-color="#013a6f"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#d0d0d0" stroke-width="3"/>
+  <path d="M 80 116 L 74 62 C 74 56 80 54 85 57 L 112 74 C 122 71 134 71 144 74 L 171 57 C 176 54 182 56 182 62 L 176 116 Z" fill="url(#cat-fur)"/>
+  <path d="M 52 94 L 84 98 L 82 104 L 52 100 Z" fill="#212121"/>
+  <path d="M 56 110 L 84 108 L 84 114 L 56 116 Z" fill="#212121"/>
+  <path d="M 204 94 L 172 98 L 174 104 L 204 100 Z" fill="#212121"/>
+  <path d="M 200 110 L 172 108 L 172 114 L 200 116 Z" fill="#212121"/>
+  <circle cx="107" cy="96" r="13" fill="#fafafa"/>
+  <circle cx="149" cy="96" r="13" fill="#fafafa"/>
+  <circle cx="107" cy="96" r="6" fill="#3264eb"/>
+  <circle cx="149" cy="96" r="6" fill="#3264eb"/>
+  <rect x="76" y="114" width="104" height="90" rx="14" fill="#212121"/>
+  <ellipse cx="78" cy="116" rx="16" ry="10" fill="#013a6f"/>
+  <ellipse cx="178" cy="116" rx="16" ry="10" fill="#013a6f"/>
+  <path d="M 96 138 L 120 158 L 96 178" fill="none" stroke="#fafafa" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="132" y1="178" x2="160" y2="178" stroke="#5482ff" stroke-width="11" stroke-linecap="round"/>
+</svg>

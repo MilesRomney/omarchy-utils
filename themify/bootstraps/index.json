@@ -1,0 +1,121 @@
+{
+  "format": 1,
+  "styleVersion": 1,
+  "themes": [
+    {
+      "theme": "catppuccin",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "catppuccin-latte",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "ethereal",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "everforest",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "flexoki-light",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "gruvbox",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "hackerman",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "jade-horse",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "kanagawa",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "last-horizon",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "lumon",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "lupine",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "matte-black",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "miasma",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "nord",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "retro-82",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "ristretto",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "rose-pine",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "solitude",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "starship",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "tokyo-night",
+      "icons": 129,
+      "generator": "Claude Code CLI"
+    },
+    {
+      "theme": "vantablack",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    },
+    {
+      "theme": "white",
+      "icons": 129,
+      "generator": "Antigravity CLI (agy)"
+    }
+  ]
+}

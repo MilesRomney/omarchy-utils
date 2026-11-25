@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Google Maps</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4252"/>
+      <stop offset="100%" stop-color="#2e3440"/>
+    </linearGradient>
+    <clipPath id="pin">
+      <path d="M128 50 C92 50 66 78 66 112 C66 146 102 174 120 202 C124 208 132 208 136 202 C154 174 190 146 190 112 C190 78 164 50 128 50 Z"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#4c566a" stroke-width="3"/>
+  <g clip-path="url(#pin)">
+    <rect x="56" y="44" width="144" height="170" fill="#a3be8c"/>
+    <polygon points="56,44 134,44 128,112 56,118" fill="#bf616a"/>
+    <polygon points="104,44 200,44 200,98 128,112" fill="#81a1c1"/>
+    <polygon points="56,112 128,112 96,176 56,176" fill="#ebcb8b"/>
+  </g>
+  <circle cx="128" cy="112" r="24" fill="#2e3440"/>
+</svg>

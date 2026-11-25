@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c3836"/>
+      <stop offset="100%" stop-color="#282828"/>
+    </linearGradient>
+    <linearGradient id="dial-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#282828"/>
+      <stop offset="100%" stop-color="#161616"/>
+    </linearGradient>
+    <linearGradient id="speed-wedge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a9b665" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#a9b665" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#504945" stroke-width="3"/>
+  <circle cx="128" cy="128" r="76" fill="url(#dial-bg)" stroke="#665c54" stroke-width="10"/>
+  <path d="M 128 128 L 162 66 A 70 70 0 0 1 196 112 Z" fill="url(#speed-wedge)"/>
+  <path d="M 82 174 A 64 64 0 1 1 188 106" fill="none" stroke="#7daea3" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 160 72 A 64 64 0 0 1 190 112" fill="none" stroke="#a9b665" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 190 138 A 64 64 0 0 1 174 174" fill="none" stroke="#ea6962" stroke-width="10" stroke-linecap="round"/>
+  <line x1="128" y1="128" x2="186" y2="112" stroke="#d8a657" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="128" cy="128" r="14" fill="#d4be98"/>
+  <circle cx="128" cy="128" r="6" fill="#1e1e1e"/>
+</svg>

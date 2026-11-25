@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Microsoft Edge</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2525"/>
+      <stop offset="100%" stop-color="#211b1b"/>
+    </linearGradient>
+    <linearGradient id="crest" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#85dacc"/>
+      <stop offset="100%" stop-color="#adda78"/>
+    </linearGradient>
+    <linearGradient id="swirl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb9a77"/>
+      <stop offset="100%" stop-color="#f38d70"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#403e41" stroke-width="3"/>
+  <path d="M 196 174 C 176 196 146 206 116 200 C 76 192 50 156 54 116 C 58 80 88 54 126 52 C 102 64 90 92 94 120 C 98 152 126 174 158 174 C 172 174 184 170 196 164 Z" fill="url(#swirl)"/>
+  <path d="M 56 116 C 62 76 96 50 136 52 C 178 54 206 88 204 128 C 202 152 184 166 160 162 C 142 159 134 146 138 134 C 144 120 156 112 152 98 C 146 80 120 76 102 88 C 82 102 72 124 72 146 C 58 138 54 128 56 116 Z" fill="url(#crest)"/>
+</svg>

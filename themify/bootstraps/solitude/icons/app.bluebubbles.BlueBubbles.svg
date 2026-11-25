@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#101315"/>
+      <stop offset="100%" stop-color="#0c0e10"/>
+    </linearGradient>
+    <linearGradient id="bubble" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a5aeb4"/>
+      <stop offset="100%" stop-color="#5d6367"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#4b4e55" stroke-width="3"/>
+  <path d="M 128 62 C 169 62 202 88 202 121 C 202 154 169 180 128 180 C 117 180 107 178 98 175 C 88 184 74 191 66 192 C 74 182 78 172 79 164 C 63 153 54 138 54 121 C 54 88 87 62 128 62 Z" fill="url(#bubble)"/>
+  <circle cx="92" cy="121" r="13" fill="#d9dbdc"/>
+  <circle cx="128" cy="121" r="13" fill="#d9dbdc"/>
+  <circle cx="164" cy="121" r="13" fill="#d9dbdc"/>
+</svg>

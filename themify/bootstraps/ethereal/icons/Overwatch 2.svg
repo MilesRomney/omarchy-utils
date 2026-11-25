@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Overwatch 2</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131a3a"/>
+      <stop offset="100%" stop-color="#060B1E"/>
+    </linearGradient>
+    <linearGradient id="owLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dfeaf0"/>
+      <stop offset="100%" stop-color="#c2c4f0"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#252e56" stroke-width="3"/>
+  <path d="M84 74 A70 70 0 0 1 172 74" fill="none" stroke="#eb8b54" stroke-width="18" stroke-linecap="butt"/>
+  <path d="M183 84 A70 70 0 1 1 73 84" fill="none" stroke="url(#owLight)" stroke-width="18" stroke-linecap="butt"/>
+  <polygon points="82,166 123,128 123,78 106,120 74,154" fill="url(#owLight)"/>
+  <polygon points="174,166 133,128 133,78 150,120 182,154" fill="url(#owLight)"/>
+</svg>

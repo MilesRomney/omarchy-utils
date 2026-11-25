@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>THE FINALS</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b2d40"/>
+      <stop offset="100%" stop-color="#16242d"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8bc9eb"/>
+      <stop offset="100%" stop-color="#4d86b0"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#304860" stroke-width="3"/>
+  <path d="M56 194 L112 76 C118 64 132 64 139 75 L202 194 L168 194 L125 112 L106 148 L148 194 L114 194 L92 162 L76 194 Z" fill="url(#accentGrad)"/>
+  <path d="M56 194 L112 76 C118 64 132 64 139 75 L154 103 L127 103 L88 194 Z" fill="#f2fcff"/>
+  <path d="M126 114 L168 194 L142 194 L113 139 Z" fill="#d6e2ee"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Pinta</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2c2e"/>
+      <stop offset="100%" stop-color="#1c1c1e"/>
+    </linearGradient>
+    <linearGradient id="tube" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fbfbfd"/>
+      <stop offset="100%" stop-color="#98989d"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#3a3a3c" stroke-width="3"/>
+  <g>
+    <path d="M174 56 L102 146 L116 158 L184 66 C188 60 180 51 174 56 Z" fill="#ff9f0a"/>
+    <path d="M102 146 L86 164 L100 176 L116 158 Z" fill="#98989d"/>
+    <path d="M86 164 C72 170 62 184 56 198 C74 198 92 192 100 176 Z" fill="#8fb8de"/>
+    <rect x="132" y="76" width="44" height="22" rx="6" fill="#8fb8de"/>
+    <path d="M138 98 L170 98 L184 114 L188 188 L120 188 L124 114 Z" fill="url(#tube)"/>
+    <path d="M123 128 L185 128 L186 152 L122 152 Z" fill="#8fb8de"/>
+    <rect x="114" y="186" width="80" height="16" rx="6" fill="#f5f5f7"/>
+  </g>
+</svg>

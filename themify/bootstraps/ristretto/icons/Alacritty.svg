@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Alacritty</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2525"/>
+      <stop offset="100%" stop-color="#211b1b"/>
+    </linearGradient>
+    <linearGradient id="alacritty-a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f38d70"/>
+      <stop offset="55%" stop-color="#fb9a77"/>
+      <stop offset="100%" stop-color="#f9cc6c"/>
+    </linearGradient>
+    <linearGradient id="alacritty-flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9bf1e1"/>
+      <stop offset="100%" stop-color="#85dacc"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#403e41" stroke-width="3"/>
+  <path d="M115 54 L141 54 L196 196 L168 196 L128 92 L88 196 L60 196 Z" fill="url(#alacritty-a)"/>
+  <path d="M128 118 L145 158 L128 206 L111 158 Z" fill="url(#alacritty-flame)"/>
+  <path d="M128 128 L138 158 L128 186 L118 158 Z" fill="#e6d9db" opacity="0.55"/>
+</svg>

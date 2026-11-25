@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c3836"/>
+      <stop offset="100%" stop-color="#282828"/>
+    </linearGradient>
+    <linearGradient id="arc-main" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#7daea3"/>
+      <stop offset="50%" stop-color="#d3869b"/>
+      <stop offset="100%" stop-color="#ea6962"/>
+    </linearGradient>
+    <linearGradient id="arc-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d3869b"/>
+      <stop offset="100%" stop-color="#e1875c"/>
+    </linearGradient>
+    <clipPath id="arch-clip">
+      <path d="M 52 168 A 76 76 0 0 1 204 168 L 166 168 A 38 38 0 0 0 90 168 Z"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#504945" stroke-width="3"/>
+  <g clip-path="url(#arch-clip)">
+    <rect x="48" y="88" width="160" height="84" fill="url(#arc-main)"/>
+    <circle cx="152" cy="176" r="76" fill="url(#arc-accent)" opacity="0.65"/>
+    <circle cx="96" cy="184" r="64" fill="#7daea3" opacity="0.45"/>
+    <circle cx="176" cy="168" r="46" fill="#d4be98" opacity="0.25"/>
+  </g>
+</svg>

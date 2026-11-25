@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>ArtCraft Launcher</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2525"/>
+      <stop offset="100%" stop-color="#211b1b"/>
+    </linearGradient>
+    <linearGradient id="artcraft-main" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8a788"/>
+      <stop offset="100%" stop-color="#f38d70"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#403e41" stroke-width="3"/>
+  <path d="M114 54 L154 54 L198 172 L180 202 L156 146 L82 200 L56 168 Z M133 88 L98 152 L148 124 Z" fill="url(#artcraft-main)" fill-rule="evenodd"/>
+  <path d="M154 54 L198 172 L180 202 L140 100 Z" fill="#f38d70" opacity="0.5"/>
+</svg>

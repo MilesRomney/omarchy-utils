@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131a3a"/>
+      <stop offset="100%" stop-color="#060B1E"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7d82d9"/>
+      <stop offset="100%" stop-color="#6d7db6"/>
+    </linearGradient>
+    <linearGradient id="cam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dfeaf0"/>
+      <stop offset="100%" stop-color="#c2c4f0"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#252e56" stroke-width="3"/>
+  <circle cx="128" cy="128" r="76" fill="url(#badge)"/>
+  <circle cx="128" cy="128" r="76" fill="none" stroke="#c2c4f0" stroke-width="3" opacity="0.35"/>
+  <path d="M 78 104 Q 78 100 82 100 L 130 100 Q 146 100 146 116 L 146 152 Q 146 156 142 156 L 94 156 Q 78 156 78 140 Z" fill="url(#cam)"/>
+  <path d="M 154 115 L 175 102 Q 178 100 178 104 L 178 152 Q 178 156 175 154 L 154 141 Z" fill="url(#cam)"/>
+</svg>

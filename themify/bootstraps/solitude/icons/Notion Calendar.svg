@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Notion Calendar</title>
+  <defs>
+    <linearGradient id="plate-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#101315"/>
+      <stop offset="100%" stop-color="#0c0e10"/>
+    </linearGradient>
+    <linearGradient id="nc-page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9dbdc"/>
+      <stop offset="100%" stop-color="#cacccc"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate-bg)" stroke="#343d41" stroke-width="3"/>
+  <g transform="rotate(-4 114 118)">
+    <rect x="56" y="54" width="114" height="122" rx="18" fill="#4b4e55"/>
+    <path d="M56 72 C56 62 64 54 74 54 L152 54 C162 54 170 62 170 72 L170 84 L56 84 Z" fill="#343d41"/>
+  </g>
+  <g transform="rotate(-3 140 136)">
+    <rect x="78" y="70" width="122" height="130" rx="18" fill="url(#nc-page)"/>
+    <path d="M78 88 C78 78 86 70 96 70 L182 70 C192 70 200 78 200 88 L200 104 L78 104 Z" fill="#798186"/>
+    <path d="M102 126 C106 120 113 117 122 117 C134 117 142 123 142 132 C142 139 138 144 131 146 C139 148 144 154 144 162 C144 173 134 180 120 180 C110 180 102 176 98 170 L108 162 C111 166 115 168 120 168 C126 168 130 165 130 160 C130 155 126 152 119 152 L113 152 L113 141 L119 141 C125 141 128 138 128 134 C128 130 125 128 120 128 C116 128 112 130 110 133 Z" fill="#101315"/>
+    <path d="M156 128 L169 118 L179 118 L179 179 L165 179 L165 134 L156 140 Z" fill="#101315"/>
+  </g>
+</svg>

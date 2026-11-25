@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Omasnap</title>
+  <defs>
+    <linearGradient id="plate-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#101315"/>
+      <stop offset="100%" stop-color="#0c0e10"/>
+    </linearGradient>
+    <linearGradient id="oma-tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#798186"/>
+      <stop offset="100%" stop-color="#5d6367"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate-bg)" stroke="#343d41" stroke-width="3"/>
+  <rect x="54" y="54" width="148" height="148" rx="34" fill="url(#oma-tile)"/>
+  <rect x="96" y="84" width="64" height="88" rx="32" fill="none" stroke="#d9dbdc" stroke-width="20"/>
+</svg>

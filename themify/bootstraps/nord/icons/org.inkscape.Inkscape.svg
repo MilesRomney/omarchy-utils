@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4252"/>
+      <stop offset="100%" stop-color="#2e3440"/>
+    </linearGradient>
+    <linearGradient id="inkBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222730"/>
+      <stop offset="100%" stop-color="#191c23"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#4c566a" stroke-width="3"/>
+  <path d="M 118 56 L 58 118 C 48 128 52 138 68 142 L 88 147 C 72 152 68 160 82 166 L 104 174 C 98 180 100 188 112 192 C 120 195 122 204 134 204 C 148 204 152 194 146 186 C 142 180 158 174 168 166 C 176 160 170 152 158 148 L 188 140 C 204 136 208 126 198 116 L 138 56 C 132 50 124 50 118 56 Z" fill="url(#inkBody)" stroke="#81a1c1" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 118 56 L 58 118 C 48 128 52 138 68 142 L 88 147 C 72 152 68 160 82 166 L 104 174 C 98 180 100 188 112 192 C 120 195 122 204 134 204 C 148 204 152 194 146 186 C 142 180 158 174 168 166 C 176 160 170 152 158 148 L 188 140 C 204 136 208 126 198 116 L 138 56 C 132 50 124 50 118 56 Z" fill="url(#inkBody)"/>
+  <path d="M 128 58 L 94 94 L 112 96 L 122 86 L 128 102 L 144 92 L 154 96 L 162 94 Z" fill="#d8dee9"/>
+  <path d="M 146 92 L 162 94 L 128 58 L 136 86 Z" fill="#88c0d0" opacity="0.7"/>
+  <ellipse cx="186" cy="176" rx="12" ry="7" fill="#81a1c1"/>
+  <ellipse cx="92" cy="188" rx="9" ry="5" fill="#81a1c1"/>
+  <circle cx="174" cy="194" r="6" fill="#88c0d0"/>
+</svg>

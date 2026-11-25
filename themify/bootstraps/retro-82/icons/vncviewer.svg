@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>TigerVNC</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a2540"/>
+      <stop offset="100%" stop-color="#031222"/>
+    </linearGradient>
+    <linearGradient id="tigerBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#faa968"/>
+      <stop offset="100%" stop-color="#e97b3c"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#2a6b78" stroke-width="3"/>
+  <rect x="54" y="54" width="148" height="148" rx="28" fill="url(#tigerBg)"/>
+  <path d="M68 62 L92 62 L82 92 Z" fill="#031222"/>
+  <path d="M118 54 L140 54 L124 84 Z" fill="#031222"/>
+  <path d="M74 118 C92 94 148 86 186 102 C178 134 152 152 114 148 C88 145 72 132 74 118 Z" fill="#f6dcac"/>
+  <path d="M74 118 C94 102 138 96 178 104" fill="none" stroke="#031222" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M76 124 C92 146 130 152 162 140" fill="none" stroke="#031222" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="124" cy="122" r="20" fill="#028391"/>
+  <circle cx="124" cy="122" r="13" fill="#8cbfb8"/>
+  <circle cx="124" cy="122" r="6" fill="#031222"/>
+  <path d="M84 166 C112 188 158 186 182 158" fill="none" stroke="#031222" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

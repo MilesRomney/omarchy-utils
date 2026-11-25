@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>DaVinci Control Panels Setup</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c0b0c"/>
+      <stop offset="100%" stop-color="#090809"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#584e51" stroke-width="3"/>
+  <rect x="54" y="48" width="148" height="160" rx="26" fill="#584e51" fill-opacity="0.22" stroke="#cfd3cd" stroke-width="10"/>
+  <g fill="none" stroke-width="12" stroke-linecap="round">
+    <path d="M128 74 A54 54 0 0 1 182 128" stroke="#c38b7b"/>
+    <path d="M182 128 A54 54 0 0 1 128 182" stroke="#a5a0b6"/>
+    <path d="M128 182 A54 54 0 0 1 74 128" stroke="#c4d8e2"/>
+    <path d="M74 128 A54 54 0 0 1 128 74" stroke="#87a9b0"/>
+  </g>
+  <circle cx="128" cy="128" r="36" fill="#584e51" fill-opacity="0.55"/>
+  <circle cx="128" cy="128" r="18" fill="#090809" stroke="#b59790" stroke-width="10"/>
+</svg>

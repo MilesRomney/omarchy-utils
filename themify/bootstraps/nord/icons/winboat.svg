@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>WinBoat</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4252"/>
+      <stop offset="100%" stop-color="#2e3440"/>
+    </linearGradient>
+    <linearGradient id="sail" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#88c0d0"/>
+      <stop offset="50%" stop-color="#81a1c1"/>
+      <stop offset="100%" stop-color="#b48ead"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#4c566a" stroke-width="3"/>
+  <g fill="url(#sail)">
+    <path d="M 80 62 C 80 57 84 54 89 55 L 128 62 L 128 104 L 80 104 Z"/>
+    <path d="M 138 64 L 170 70 C 174 71 176 74 176 78 L 176 104 L 138 104 Z"/>
+    <path d="M 80 114 L 128 114 L 128 152 L 89 159 C 84 160 80 157 80 152 Z"/>
+    <path d="M 138 114 L 176 114 L 176 138 C 176 142 174 145 170 146 L 138 151 Z"/>
+    <path d="M 74 172 L 188 152 C 192 151 195 155 193 159 L 178 184 L 84 184 Z"/>
+  </g>
+  <g fill="none" stroke="#88c0d0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 66 196 Q 81.5 186 97 196 T 128 196 T 159 196 T 190 196"/>
+  </g>
+</svg>

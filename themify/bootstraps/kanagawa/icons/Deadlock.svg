@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Deadlock</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f1f28"/>
+      <stop offset="100%" stop-color="#17171e"/>
+    </linearGradient>
+    <linearGradient id="medallion" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dcd7ba"/>
+      <stop offset="100%" stop-color="#c0a36e"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#54546D" stroke-width="3"/>
+  <circle cx="128" cy="128" r="74" fill="url(#medallion)"/>
+  <circle cx="128" cy="128" r="62" fill="none" stroke="#17171e" stroke-width="10"/>
+  <g stroke="#17171e" stroke-width="10" stroke-linecap="round">
+    <line x1="128" y1="54" x2="128" y2="202"/>
+    <line x1="54" y1="128" x2="202" y2="128"/>
+    <line x1="78" y1="78" x2="178" y2="178"/>
+    <line x1="178" y1="78" x2="78" y2="178"/>
+  </g>
+  <path d="M 74 128 Q 128 84 182 128 Q 128 172 74 128 Z" fill="#17171e"/>
+  <circle cx="128" cy="128" r="20" fill="#dcd7ba"/>
+  <circle cx="128" cy="128" r="10" fill="#17171e"/>
+</svg>

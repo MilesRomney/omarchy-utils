@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>LibreOffice Impress</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4252"/>
+      <stop offset="100%" stop-color="#2e3440"/>
+    </linearGradient>
+    <linearGradient id="docGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d5967a"/>
+      <stop offset="100%" stop-color="#bf616a"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#4c566a" stroke-width="3"/>
+  <path d="M 78 52 L 136 52 L 190 106 L 190 190 C 190 200 182 208 172 208 L 78 208 C 68 208 60 200 60 190 L 60 70 C 60 60 68 52 78 52 Z" fill="url(#docGrad)"/>
+  <path d="M 152 52 L 182 52 C 186 52 190 56 190 60 L 190 90 Z" fill="#bf616a"/>
+  <rect x="80" y="114" width="90" height="10" rx="5" fill="#d8dee9"/>
+  <rect x="92" y="132" width="66" height="8" rx="4" fill="#d8dee9" opacity="0.8"/>
+  <circle cx="84" cy="158" r="4" fill="#d8dee9"/>
+  <rect x="94" y="154" width="28" height="7" rx="3.5" fill="#d8dee9"/>
+  <circle cx="84" cy="172" r="4" fill="#d8dee9"/>
+  <rect x="94" y="168" width="28" height="7" rx="3.5" fill="#d8dee9"/>
+  <circle cx="84" cy="186" r="4" fill="#d8dee9"/>
+  <rect x="94" y="182" width="28" height="7" rx="3.5" fill="#d8dee9"/>
+  <rect x="130" y="152" width="42" height="38" rx="6" fill="#ebcb8b"/>
+  <polyline points="138,180 147,168 155,174 164,162" fill="none" stroke="#bf616a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

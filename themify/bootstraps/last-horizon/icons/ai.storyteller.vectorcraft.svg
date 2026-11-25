@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>VectorCraft</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c0b0c"/>
+      <stop offset="100%" stop-color="#090809"/>
+    </linearGradient>
+    <linearGradient id="dragon-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c38b7b"/>
+      <stop offset="100%" stop-color="#b59790"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#584e51" stroke-width="3"/>
+  <path d="M 148 64 L 178 52 L 160 76 L 184 82 L 164 98 L 182 114 L 166 126 L 182 146 L 166 156 L 198 144 L 188 184 L 160 198 L 144 198 Z" fill="#e2dddc" opacity="0.85"/>
+  <path d="M 118 68 Q 134 56 156 58 Q 146 72 152 86 Q 168 106 168 134 Q 168 168 152 198 L 96 198 Q 108 172 118 150 Q 126 130 118 112 Q 104 114 92 120 L 82 112 Q 70 116 64 106 Q 60 94 74 88 L 92 80 Q 102 70 118 68 Z" fill="url(#dragon-body)"/>
+  <path d="M 96 198 Q 112 174 122 152 Q 132 132 128 112" fill="none" stroke="#090809" stroke-width="10" stroke-linecap="round" opacity="0.35"/>
+  <circle cx="104" cy="92" r="6" fill="#090809"/>
+  <circle cx="102" cy="90" r="2.5" fill="#FAFCFB"/>
+</svg>

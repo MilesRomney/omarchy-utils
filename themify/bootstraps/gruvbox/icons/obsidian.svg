@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Obsidian</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c3836"/>
+      <stop offset="100%" stop-color="#282828"/>
+    </linearGradient>
+    <linearGradient id="gemLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d4be98"/>
+      <stop offset="100%" stop-color="#d3869b"/>
+    </linearGradient>
+    <linearGradient id="gemMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d3869b"/>
+      <stop offset="100%" stop-color="#7daea3"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#504945" stroke-width="3"/>
+  <polygon points="134,48 166,86 184,142 154,204 100,192 72,150 92,90" fill="#504945"/>
+  <polygon points="134,48 92,90 128,128 166,86" fill="url(#gemLight)"/>
+  <polygon points="166,86 128,128 184,142" fill="#d3869b"/>
+  <polygon points="92,90 72,150 100,192 128,128" fill="url(#gemMid)" opacity="0.85"/>
+  <polygon points="128,128 100,192 154,204" fill="#d3869b" opacity="0.55"/>
+  <polygon points="128,128 184,142 154,204" fill="#d3869b" opacity="0.75"/>
+</svg>

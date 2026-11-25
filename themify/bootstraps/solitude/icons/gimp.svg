@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>GNU Image Manipulation Program</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#101315"/>
+      <stop offset="100%" stop-color="#0c0e10"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#343d41" stroke-width="3"/>
+  <g>
+    <path d="M192 66 c-14 20 -36 32 -60 32 c-16 0 -30 -8 -40 -20 c-4 14 -6 28 -4 40 c-12 2 -22 8 -26 16 c4 32 34 52 72 52 c44 0 70 -30 70 -74 c0 -18 -4 -34 -12 -46 Z" fill="#798186"/>
+    <ellipse cx="64" cy="126" rx="16" ry="20" transform="rotate(-12 64 126)" fill="#0c0e10"/>
+    <circle cx="60" cy="118" r="5" fill="#d9dbdc"/>
+    <circle cx="104" cy="122" r="20" fill="#d9dbdc"/>
+    <circle cx="108" cy="124" r="10" fill="#0c0e10"/>
+    <circle cx="105" cy="119" r="3.5" fill="#d9dbdc"/>
+    <circle cx="144" cy="120" r="22" fill="#d9dbdc"/>
+    <circle cx="148" cy="122" r="11" fill="#0c0e10"/>
+    <circle cx="144" cy="117" r="4" fill="#d9dbdc"/>
+    <path d="M116 166 q26 6 44 -10" fill="none" stroke="#0c0e10" stroke-width="10" stroke-linecap="round"/>
+    <line x1="158" y1="164" x2="182" y2="178" stroke="#de6145" stroke-width="12" stroke-linecap="round"/>
+    <path d="M180 176 l10 6 c8 4 12 12 10 20 c-10 0 -18 -4 -22 -12 l-4 -8 Z" fill="#0c0e10"/>
+  </g>
+</svg>

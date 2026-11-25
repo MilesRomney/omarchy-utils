@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fafafa"/>
+      <stop offset="100%" stop-color="#ececec"/>
+    </linearGradient>
+    <linearGradient id="nv-left" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3986ff"/>
+      <stop offset="100%" stop-color="#0c67de"/>
+    </linearGradient>
+    <linearGradient id="nv-right" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9f85e0"/>
+      <stop offset="100%" stop-color="#4a2fd0"/>
+    </linearGradient>
+    <linearGradient id="nv-diag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5482ff"/>
+      <stop offset="100%" stop-color="#4a2fd0"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#d0d0d0" stroke-width="3"/>
+  <g>
+    <polygon points="66,78 98,48 98,208 66,178" fill="url(#nv-left)"/>
+    <polygon points="158,48 190,78 190,178 158,208" fill="url(#nv-right)"/>
+    <polygon points="98,48 190,178 158,208 66,78" fill="url(#nv-diag)"/>
+    <polygon points="98,48 98,123 66,78" fill="#3264eb" opacity="0.35"/>
+    <polygon points="158,208 158,133 190,178" fill="#013a6f" opacity="0.22"/>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1e2e"/>
+      <stop offset="100%" stop-color="#161622"/>
+    </linearGradient>
+    <linearGradient id="peak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a6e3a1"/>
+      <stop offset="100%" stop-color="#94e2d5"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#89b4fa" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#89b4fa" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#45475a" stroke-width="3"/>
+  <rect x="48" y="48" width="160" height="160" rx="34" fill="url(#sky)"/>
+  <path d="M52 174 C52 150 68 106 88 106 C102 106 112 134 124 134 C138 134 152 72 170 72 C188 72 204 116 204 154 L204 174 C204 192 190 206 172 206 L84 206 C66 206 52 192 52 174 Z" fill="url(#peak)"/>
+  <path d="M88 118 C100 118 110 146 124 146 C140 146 154 88 170 88" fill="none" stroke="#1e1e2e" stroke-opacity="0.25" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

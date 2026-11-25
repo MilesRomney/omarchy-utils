@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>T3 Code</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFCF0"/>
+      <stop offset="100%" stop-color="#f2efe4"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#CECDC3" stroke-width="3"/>
+  <path d="M 56 84 H 124 M 90 84 V 176" fill="none" stroke="#100F0F" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 142 84 H 184 C 198 84 200 106 186 118 L 166 128 C 196 130 204 156 192 170 C 182 180 158 180 140 172" fill="none" stroke="#205EA6" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

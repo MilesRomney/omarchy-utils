@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>PdfCraft</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c3836"/>
+      <stop offset="100%" stop-color="#282828"/>
+    </linearGradient>
+    <linearGradient id="mane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#89b482"/>
+      <stop offset="100%" stop-color="#7daea3"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#504945" stroke-width="3"/>
+  <polygon points="128,50 166,64 190,100 184,148 158,188 128,204 98,188 72,148 66,100 90,64" fill="url(#mane)"/>
+  <circle cx="88" cy="84" r="14" fill="#d8a657"/>
+  <circle cx="168" cy="84" r="14" fill="#d8a657"/>
+  <polygon points="128,68 164,86 168,132 148,172 128,182 108,172 88,132 92,86" fill="#d4be98"/>
+  <polygon points="128,68 164,86 154,124 128,116 102,124 92,86" fill="#d8a657" opacity="0.45"/>
+  <circle cx="108" cy="116" r="7" fill="#282828"/>
+  <circle cx="148" cy="116" r="7" fill="#282828"/>
+  <polygon points="116,136 140,136 128,150" fill="#282828"/>
+  <path d="M128 150 V164 M114 164 Q128 172 142 164" fill="none" stroke="#282828" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

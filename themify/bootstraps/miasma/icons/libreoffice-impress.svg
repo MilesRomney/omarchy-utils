@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2c2c"/>
+      <stop offset="100%" stop-color="#222222"/>
+    </linearGradient>
+    <linearGradient id="docFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bb7744"/>
+      <stop offset="100%" stop-color="#8d6242"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#383838" stroke-width="3"/>
+  <path d="M 76 52 L 144 52 L 194 102 L 194 190 C 194 200 186 208 176 208 L 76 208 C 66 208 58 200 58 190 L 58 70 C 58 60 66 52 76 52 Z" fill="url(#docFill)"/>
+  <path d="M 160 52 L 184 52 C 190 52 194 56 194 62 L 194 86 Z" fill="#b36d43"/>
+  <rect x="80" y="114" width="92" height="10" rx="5" fill="#c2c2b0"/>
+  <rect x="94" y="132" width="64" height="8" rx="4" fill="#c2c2b0" opacity="0.75"/>
+  <circle cx="84" cy="156" r="5" fill="#c2c2b0"/>
+  <rect x="96" y="152" width="28" height="8" rx="4" fill="#c2c2b0"/>
+  <circle cx="84" cy="174" r="5" fill="#c2c2b0"/>
+  <rect x="96" y="170" width="28" height="8" rx="4" fill="#c2c2b0" opacity="0.85"/>
+  <rect x="134" y="150" width="42" height="34" rx="6" fill="#c9a554"/>
+  <polyline points="142,174 150,164 158,169 168,158" fill="none" stroke="#463121" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

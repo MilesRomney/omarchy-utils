@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Inkscape</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a2540"/>
+      <stop offset="100%" stop-color="#05182e"/>
+    </linearGradient>
+    <linearGradient id="ink-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#028391"/>
+      <stop offset="100%" stop-color="#134e5a"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#2a6b78" stroke-width="3"/>
+  <path d="M 128 52 L 194 118 C 202 126 196 138 184 140 L 160 144 C 150 146 154 156 164 162 C 172 166 170 176 156 178 C 144 180 144 198 128 198 C 112 198 112 180 100 176 C 84 172 78 164 88 156 C 98 148 92 142 74 140 C 60 138 54 126 62 118 Z" fill="url(#ink-body)"/>
+  <path d="M 128 60 L 154 90 L 142 96 L 132 86 L 122 100 L 112 90 L 100 94 Z" fill="#f6dcac"/>
+  <path d="M 128 60 L 146 82 L 134 86 L 122 98 L 112 88 Z" fill="#faa968" opacity="0.5"/>
+  <ellipse cx="182" cy="170" rx="11" ry="7" fill="#faa968"/>
+  <circle cx="168" cy="188" r="6" fill="#e97b3c"/>
+  <ellipse cx="78" cy="182" rx="9" ry="5" fill="#8cbfb8"/>
+</svg>

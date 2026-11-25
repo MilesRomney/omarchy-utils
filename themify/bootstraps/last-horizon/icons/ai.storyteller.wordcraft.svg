@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>WordCraft</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c0b0c"/>
+      <stop offset="100%" stop-color="#090809"/>
+    </linearGradient>
+    <linearGradient id="doc-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2dddc"/>
+      <stop offset="100%" stop-color="#cfd3cd"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#584e51" stroke-width="3"/>
+  <g transform="rotate(-5 122 128)">
+    <path d="M 76 62 L 142 62 L 170 90 L 170 194 L 76 194 Z" fill="url(#doc-fill)" stroke="#a5a0b6" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M 142 62 L 142 90 L 170 90 Z" fill="#a5a0b6"/>
+    <line x1="96" y1="112" x2="148" y2="112" stroke="#584e51" stroke-width="10" stroke-linecap="round"/>
+    <line x1="96" y1="136" x2="148" y2="136" stroke="#584e51" stroke-width="10" stroke-linecap="round"/>
+    <line x1="96" y1="160" x2="132" y2="160" stroke="#584e51" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <path d="M 188 134 L 202 148 L 154 196 L 134 202 L 140 182 Z" fill="#b59790" stroke="#090809" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M 188 134 L 202 148 L 154 196 L 134 202 L 140 182 Z" fill="#b59790"/>
+  <polygon points="140,182 154,196 134,202" fill="#FAFCFB"/>
+</svg>

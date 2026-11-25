@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#101315"/>
+      <stop offset="100%" stop-color="#0c0e10"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#4b4e55" stroke-width="3"/>
+  <rect x="60" y="62" width="32" height="134" rx="5" fill="#343d41"/>
+  <rect x="60" y="76" width="32" height="8" fill="#798186"/>
+  <rect x="60" y="174" width="32" height="8" fill="#798186"/>
+  <rect x="96" y="76" width="28" height="120" rx="5" fill="#798186"/>
+  <rect x="96" y="92" width="28" height="8" fill="#a5aeb4"/>
+  <rect x="96" y="174" width="28" height="8" fill="#a5aeb4"/>
+  <g transform="rotate(-8 142 194)">
+    <rect x="130" y="62" width="22" height="134" rx="4" fill="#c9c2b4"/>
+    <rect x="130" y="72" width="22" height="8" fill="#4b4e55"/>
+    <rect x="130" y="178" width="22" height="8" fill="#4b4e55"/>
+  </g>
+  <g transform="rotate(-10 176 194)">
+    <rect x="162" y="102" width="30" height="94" rx="5" fill="#a5aeb4"/>
+    <polygon points="172,102 184,102 184,148 178,140 172,148" fill="#5d6367"/>
+  </g>
+</svg>

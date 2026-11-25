@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Disks</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFCF0"/>
+      <stop offset="100%" stop-color="#f2efe4"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#CECDC3" stroke-width="3"/>
+  <rect x="66" y="48" width="124" height="160" rx="20" fill="#e5e2d8" stroke="#878580" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="128" cy="112" r="42" fill="#FFFCF0" stroke="#205EA6" stroke-width="10"/>
+  <circle cx="128" cy="112" r="14" fill="#403E3C"/>
+  <circle cx="128" cy="112" r="5" fill="#FFFCF0"/>
+  <path d="M88,186 L152,148" stroke="#100F0F" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="186" r="8" fill="#205EA6"/>
+</svg>

@@ -1,0 +1,31 @@
+pkgname=themify
+pkgver=0.2.0
+pkgrel=3
+pkgdesc='Restyle app icons to match the Omarchy theme, drawn by your default AI'
+arch=('x86_64' 'aarch64')
+license=('MIT')
+options=('!debug')
+depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'qt6-wayland' 'python')
+makedepends=('gcc' 'make')
+optdepends=('qt6-imageformats: send a thumbnail of webp wallpapers as a mood reference')
+source=()
+sha256sums=()
+
+build() {
+  cd "$startdir/.."
+  ./bin/build
+}
+
+package() {
+  cd "$startdir/.."
+  install -Dm755 build/themify "$pkgdir/usr/bin/themify"
+  install -d "$pkgdir/usr/share/themify"
+  cp -a bootstraps "$pkgdir/usr/share/themify/bootstraps"
+  find "$pkgdir/usr/share/themify/bootstraps" -type d -exec chmod 755 {} +
+  find "$pkgdir/usr/share/themify/bootstraps" -type f -exec chmod 644 {} +
+  install -Dm755 bin/install-menu.py "$pkgdir/usr/share/themify/install-menu.py"
+  install -Dm755 hooks/80-themify "$pkgdir/usr/share/themify/hooks/80-themify"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$startdir/themify.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/themify.svg"
+  install -Dm644 "$startdir/themify.desktop" "$pkgdir/usr/share/applications/themify.desktop"
+}

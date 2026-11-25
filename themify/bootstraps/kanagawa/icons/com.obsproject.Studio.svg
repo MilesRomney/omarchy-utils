@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>OBS Studio</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f1f28"/>
+      <stop offset="100%" stop-color="#17171e"/>
+    </linearGradient>
+    <linearGradient id="disc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#223249"/>
+      <stop offset="100%" stop-color="#111116"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#54546D" stroke-width="3"/>
+  <circle cx="128" cy="128" r="76" fill="url(#disc)" stroke="#dcd7ba" stroke-width="6"/>
+  <g fill="#dcd7ba">
+    <path d="M128 118 C111 118 98 105 98 88 C98 73 107 60 120 54 C99 58 84 77 84 99 C84 118 96 132 114 134 C121 135 126 127 128 118 Z" transform="rotate(0 128 128)"/>
+    <path d="M128 118 C111 118 98 105 98 88 C98 73 107 60 120 54 C99 58 84 77 84 99 C84 118 96 132 114 134 C121 135 126 127 128 118 Z" transform="rotate(120 128 128)"/>
+    <path d="M128 118 C111 118 98 105 98 88 C98 73 107 60 120 54 C99 58 84 77 84 99 C84 118 96 132 114 134 C121 135 126 127 128 118 Z" transform="rotate(240 128 128)"/>
+    <circle cx="128" cy="128" r="10"/>
+  </g>
+</svg>

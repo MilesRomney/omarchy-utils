@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2525"/>
+      <stop offset="100%" stop-color="#211b1b"/>
+    </linearGradient>
+    <linearGradient id="petalLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e6d9db"/>
+      <stop offset="100%" stop-color="#c3b7b8"/>
+    </linearGradient>
+    <linearGradient id="petalMid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c3b7b8"/>
+      <stop offset="100%" stop-color="#72696a"/>
+    </linearGradient>
+    <linearGradient id="redBadge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff8297"/>
+      <stop offset="100%" stop-color="#fd6883"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#403e41" stroke-width="3"/>
+  <g transform="translate(120,120)">
+    <path d="M0 -6 C-16 -24 -24 -44 -20 -58 C-16 -68 16 -68 20 -58 C24 -44 16 -24 0 -6 Z" fill="url(#petalLight)"/>
+    <path d="M0 -6 C-16 -24 -24 -44 -20 -58 C-16 -68 16 -68 20 -58 C24 -44 16 -24 0 -6 Z" fill="url(#petalMid)" transform="rotate(120)"/>
+    <path d="M0 -6 C-16 -24 -24 -44 -20 -58 C-16 -68 16 -68 20 -58 C24 -44 16 -24 0 -6 Z" fill="url(#petalMid)" transform="rotate(240)"/>
+  </g>
+  <circle cx="172" cy="172" r="36" fill="url(#redBadge)"/>
+  <rect x="150" y="165" width="44" height="14" rx="7" fill="#e6d9db"/>
+</svg>

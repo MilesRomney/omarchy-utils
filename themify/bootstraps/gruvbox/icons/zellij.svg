@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c3836"/>
+      <stop offset="100%" stop-color="#282828"/>
+    </linearGradient>
+    <clipPath id="hex-clip">
+      <polygon points="128,56 190.4,92 190.4,164 128,200 65.6,164 65.6,92"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate-bg)" stroke="#504945" stroke-width="3"/>
+  <polygon points="128,54 192.1,91 192.1,165 128,202 63.9,165 63.9,91" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="10" stroke-linejoin="round"/>
+  <g clip-path="url(#hex-clip)">
+    <polygon points="56,74 106,74 106,160 56,160" fill="#ea6962"/>
+    <polygon points="106,48 164,48 164,108 106,108" fill="#a9b665"/>
+    <polygon points="154,74 200,74 200,164 154,164" fill="#d8a657"/>
+    <polygon points="56,154 200,154 200,208 56,208" fill="#a9b665"/>
+    <g stroke="#1e1e1e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="106" y1="62" x2="112" y2="92"/>
+      <line x1="128" y1="52" x2="128" y2="82"/>
+      <line x1="162" y1="70" x2="152" y2="96"/>
+      <line x1="194" y1="112" x2="168" y2="120"/>
+      <line x1="194" y1="140" x2="168" y2="136"/>
+      <line x1="194" y1="162" x2="164" y2="152"/>
+      <line x1="142" y1="196" x2="136" y2="168"/>
+      <line x1="104" y1="190" x2="110" y2="164"/>
+      <line x1="62" y1="162" x2="90" y2="150"/>
+    </g>
+  </g>
+  <polygon points="128,82 167.8,105 167.8,151 128,174 88.2,151 88.2,105" fill="#7daea3" stroke="#1e1e1e" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M104 110 L124 128 L104 146" fill="none" stroke="#1e1e1e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="132" y1="146" x2="152" y2="146" stroke="#1e1e1e" stroke-width="10" stroke-linecap="round"/>
+</svg>

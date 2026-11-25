@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Notion AI</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#151828"/>
+      <stop offset="100%" stop-color="#0B0C16"/>
+    </linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f253a"/>
+      <stop offset="100%" stop-color="#151828"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#2d3450" stroke-width="3"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="62,74 84,88 84,198 62,178" fill="#287b51"/>
+    <polygon points="62,74 168,58 194,74 84,88" fill="#4fe88f" opacity="0.35"/>
+    <polygon points="84,88 194,74 194,188 84,198" fill="url(#front)"/>
+    <path d="M 62 74 L 168 58 L 194 74 L 194 188 L 84 198 L 62 178 Z" fill="none" stroke="#82FB9C" stroke-width="10"/>
+    <path d="M 62 74 L 84 88 L 194 74 M 84 88 L 84 198" fill="none" stroke="#82FB9C" stroke-width="10"/>
+    <path d="M 106 168 L 106 112 L 116 111 L 154 152 L 154 108 M 100 112 L 118 110 M 146 108 L 164 106 M 100 168 L 118 166" fill="none" stroke="#ddf7ff" stroke-width="12"/>
+  </g>
+</svg>

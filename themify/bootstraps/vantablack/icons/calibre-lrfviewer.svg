@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>LRF viewer</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090909"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cecece"/>
+      <stop offset="100%" stop-color="#7a7a7a"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#1a1a1a" stroke-width="3"/>
+  <g transform="rotate(-12 124 128)">
+    <rect x="68" y="58" width="112" height="140" rx="10" fill="url(#cover)"/>
+    <rect x="68" y="58" width="24" height="140" rx="6" fill="#1a1a1a"/>
+    <rect x="78" y="184" width="98" height="10" rx="4" fill="#ececec"/>
+  </g>
+  <line x1="166" y1="166" x2="196" y2="196" stroke="#ececec" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="144" cy="144" r="30" fill="#090909" fill-opacity="0.65" stroke="#ffffff" stroke-width="10"/>
+  <path d="M132 134 C136 128 144 126 150 128" fill="none" stroke="#ececec" stroke-width="6" stroke-linecap="round"/>
+</svg>

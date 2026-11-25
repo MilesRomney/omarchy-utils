@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Firefox</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#203b31"/>
+      <stop offset="100%" stop-color="#142620"/>
+    </linearGradient>
+    <linearGradient id="globe" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cfbce0"/>
+      <stop offset="55%" stop-color="#b7a1c8"/>
+      <stop offset="100%" stop-color="#96b7d0"/>
+    </linearGradient>
+    <linearGradient id="fox" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d2ab8d"/>
+      <stop offset="55%" stop-color="#d88d91"/>
+      <stop offset="100%" stop-color="#d2ab8d"/>
+    </linearGradient>
+    <linearGradient id="tail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dce1ac"/>
+      <stop offset="65%" stop-color="#c5cc91"/>
+      <stop offset="100%" stop-color="#d2ab8d"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#2b5147" stroke-width="3"/>
+  <circle cx="130" cy="130" r="40" fill="url(#globe)"/>
+  <path d="M138 56 C168 68 194 94 196 130 C198 168 168 202 126 202 C82 202 54 170 54 128 C54 102 66 80 82 68 C78 82 82 94 92 98 C98 86 106 80 112 78 C108 90 112 102 124 108 C114 114 104 118 96 122 C96 148 114 166 136 166 C158 166 172 148 172 128 C172 110 160 94 146 88 C154 78 148 64 138 56 Z" fill="url(#fox)"/>
+  <path d="M140 54 C164 70 182 94 186 122 C188 146 174 172 150 184 C164 168 170 148 168 128 C166 106 152 92 138 86 C146 74 144 62 140 54 Z" fill="url(#tail)"/>
+  <path d="M84 96 C92 94 102 98 112 106 C104 112 94 114 86 112 C80 108 80 100 84 96 Z" fill="#dce1ac"/>
+  <circle cx="130" cy="130" r="40" fill="none" stroke="#8bcbb1" stroke-width="3" stroke-opacity="0.45"/>
+</svg>

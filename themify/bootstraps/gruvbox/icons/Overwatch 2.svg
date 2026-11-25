@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Overwatch 2</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c3836"/>
+      <stop offset="100%" stop-color="#282828"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#504945" stroke-width="3"/>
+  <circle cx="128" cy="128" r="76" fill="#1e1e1e"/>
+  <path d="M84 78 A66 66 0 0 1 172 78" fill="none" stroke="#e1875c" stroke-width="16" stroke-linecap="butt"/>
+  <path d="M180 88 A66 66 0 1 1 76 88" fill="none" stroke="#d4be98" stroke-width="16" stroke-linecap="butt"/>
+  <path d="M86 164 L118 130 L122 86 L122 146 L96 172 Z" fill="#d4be98"/>
+  <path d="M170 164 L138 130 L134 86 L134 146 L160 172 Z" fill="#d4be98"/>
+</svg>

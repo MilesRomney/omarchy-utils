@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Basecamp</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#343f44"/>
+      <stop offset="100%" stop-color="#21272c"/>
+    </linearGradient>
+    <linearGradient id="hillMain" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#a7c080"/>
+      <stop offset="100%" stop-color="#83c092"/>
+    </linearGradient>
+    <linearGradient id="hillShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3d484d"/>
+      <stop offset="100%" stop-color="#2d353b"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#475258" stroke-width="3"/>
+  <path d="M 52 162 C 58 130, 74 102, 88 102 C 102 102, 108 132, 122 132 C 138 132, 156 76, 174 76 C 190 76, 200 104, 204 132 L 204 170 C 204 188, 190 202, 172 202 L 84 202 C 66 202, 52 188, 52 170 Z" fill="url(#hillMain)"/>
+  <path d="M 88 102 C 102 102, 108 132, 122 132 C 138 132, 156 76, 174 76 C 162 110, 144 156, 122 156 C 104 156, 98 124, 88 102 Z" fill="url(#hillShade)" opacity="0.45"/>
+  <path d="M 56 172 C 72 156, 96 168, 124 166 C 154 164, 178 144, 200 156 L 200 170 C 200 186, 188 198, 172 198 L 84 198 C 68 198, 56 186, 56 172 Z" fill="#7fbbb3" opacity="0.22"/>
+</svg>

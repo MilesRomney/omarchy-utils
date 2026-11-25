@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Notion AI</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff1f5"/>
+      <stop offset="100%" stop-color="#e3e4e8"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#ccd0da" stroke-width="3"/>
+  <g>
+    <path d="M74 64 L166 56 L194 74 L194 186 L92 198 L62 176 L62 78 Z" fill="#4c4f69"/>
+    <path d="M76 70 L164 63 L184 76 L94 84 Z" fill="#dce0e8"/>
+    <path d="M68 82 L88 92 L88 188 L68 173 Z" fill="#5c5f77"/>
+    <path d="M96 90 L186 82 L186 180 L96 190 Z" fill="#eff1f5"/>
+    <path d="M110 110 L130 108 L158 150 L158 114 L148 115 L148 106 L176 104 L176 112 L168 113 L168 172 L152 174 L124 130 L124 166 L134 165 L134 174 L106 177 L106 168 L114 167 L114 118 L110 118 Z" fill="#4c4f69"/>
+    <path d="M188 50 L193 63 L206 68 L193 73 L188 86 L183 73 L170 68 L183 63 Z" fill="#1e66f5"/>
+  </g>
+</svg>

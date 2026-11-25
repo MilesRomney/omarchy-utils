@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Blackmagic RAW Speed Test</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222222"/>
+      <stop offset="100%" stop-color="#191919"/>
+    </linearGradient>
+    <linearGradient id="speed-wedge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#78824b" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#5f875f" stop-opacity="0.75"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#383838" stroke-width="3"/>
+  <circle cx="128" cy="128" r="74" fill="#121212" stroke="#666666" stroke-width="10"/>
+  <path d="M 128 128 L 128 66 A 62 62 0 0 1 188 112 Z" fill="url(#speed-wedge)"/>
+  <path d="M 188 112 A 62 62 0 0 1 168 176" fill="none" stroke="#bb7744" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 88 176 A 62 62 0 1 1 188 112" fill="none" stroke="#8a8a7e" stroke-width="10" stroke-linecap="round" opacity="0.35"/>
+  <line x1="128" y1="128" x2="178" y2="112" stroke="#c9a554" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="128" cy="128" r="14" fill="#222222" stroke="#c2c2b0" stroke-width="10"/>
+  <line x1="106" y1="176" x2="150" y2="176" stroke="#c2c2b0" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+</svg>

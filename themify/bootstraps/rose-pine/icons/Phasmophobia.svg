@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Phasmophobia</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#faf4ed"/>
+      <stop offset="100%" stop-color="#ede7e1"/>
+    </linearGradient>
+    <radialGradient id="eerie" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#6e6a86"/>
+      <stop offset="100%" stop-color="#575279"/>
+    </radialGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#cecacd" stroke-width="3"/>
+  <rect x="52" y="52" width="152" height="152" rx="28" fill="url(#eerie)" stroke="#56949f" stroke-width="10"/>
+  <path d="M98 80 C124 72 162 76 164 102 C166 126 140 140 108 140" fill="none" stroke="#faf4ed" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114 78 L118 184" fill="none" stroke="#faf4ed" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="154" cy="166" r="8" fill="#56949f"/>
+</svg>

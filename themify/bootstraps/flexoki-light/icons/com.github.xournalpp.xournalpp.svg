@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Xournal++</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFCF0"/>
+      <stop offset="100%" stop-color="#f2efe4"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#CECDC3" stroke-width="3"/>
+  <g stroke="#CECDC3" stroke-width="4" stroke-linecap="round" opacity="0.8">
+    <line x1="58" y1="84" x2="198" y2="84"/>
+    <line x1="58" y1="116" x2="198" y2="116"/>
+    <line x1="58" y1="148" x2="198" y2="148"/>
+    <line x1="58" y1="180" x2="198" y2="180"/>
+  </g>
+  <path d="M 74 102 C 88 92 98 98 108 122 L 122 158 C 130 176 142 178 154 166" fill="none" stroke="#100F0F" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 148 96 C 136 96 124 114 108 140 C 94 164 82 176 70 174" fill="none" stroke="#100F0F" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(174 112) rotate(24)">
+    <rect x="-11" y="-52" width="22" height="84" rx="4" fill="#d0772b"/>
+    <rect x="-11" y="-52" width="22" height="12" rx="3" fill="#403E3C"/>
+    <polygon points="-11,32 11,32 0,54" fill="#D0A215"/>
+    <polygon points="-4,46 4,46 0,54" fill="#100F0F"/>
+  </g>
+</svg>

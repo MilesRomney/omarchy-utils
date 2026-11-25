@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>PdfCraft</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131a3a"/>
+      <stop offset="100%" stop-color="#060B1E"/>
+    </linearGradient>
+    <linearGradient id="mane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a3bfd1"/>
+      <stop offset="100%" stop-color="#92a593"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#252e56" stroke-width="3"/>
+  <polygon points="128,48 168,60 198,94 202,144 176,192 128,208 80,192 54,144 58,94 88,60" fill="url(#mane)"/>
+  <circle cx="88" cy="84" r="16" fill="#ffcead"/>
+  <circle cx="168" cy="84" r="16" fill="#ffcead"/>
+  <polygon points="128,74 166,94 162,146 128,176 94,146 90,94" fill="#ffcead"/>
+  <polygon points="112,138 144,138 128,154" fill="#252e56"/>
+  <path d="M128 154 L128 166 M114 164 Q128 174 142 164" fill="none" stroke="#252e56" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="109" cy="118" r="7" fill="#060B1E"/>
+  <circle cx="147" cy="118" r="7" fill="#060B1E"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>GParted</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff1f5"/>
+      <stop offset="100%" stop-color="#e3e4e8"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#ccd0da" stroke-width="3"/>
+  <rect x="64" y="48" width="128" height="160" rx="18" fill="#ccd0da"/>
+  <circle cx="128" cy="116" r="50" fill="#4c4f69"/>
+  <path d="M128 116 L100 84 A42 42 0 0 1 158 146 Z" fill="#40a02b"/>
+  <path d="M128 116 L86 116 A42 42 0 0 1 100 84 Z" fill="#d84e2b"/>
+  <path d="M128 116 L158 146 A42 42 0 0 1 128 158 Z" fill="#d20f39"/>
+  <path d="M128 116 L128 158 A42 42 0 0 1 86 116 Z" fill="#eff1f5"/>
+  <circle cx="128" cy="116" r="14" fill="#ccd0da"/>
+  <circle cx="128" cy="116" r="6" fill="#4c4f69"/>
+  <path d="M84 186 L154 146 L94 196 A8 8 0 0 1 84 186 Z" fill="#1e66f5"/>
+  <circle cx="90" cy="190" r="6" fill="#eff1f5"/>
+</svg>

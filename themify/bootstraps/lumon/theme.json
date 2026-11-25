@@ -1,0 +1,654 @@
+{
+  "colors": "mode = \"dark\"\n\naccent = \"#8bc9eb\"\nselection = \"#243d56\"\nmuted = \"#304860\"\n\nbackground = \"#16242d\"\ndark_background = \"#101b21\"\ndarker_background = \"#0b1216\"\nlighter_background = \"#1b2d40\"\n\nforeground = \"#d6e2ee\"\ndark_foreground = \"#4d86b0\"\nlight_foreground = \"#d6e2ee\"\nbright_foreground = \"#f2fcff\"\n\nactive_border_color = \"#f2fcff\"\nactive_tab_background = \"#6fb8e3\"\n\nred = \"#4d86b0\"\nyellow = \"#6fa4c9\"\norange = \"#8bc9eb\"\ngreen = \"#5e95bc\"\ncyan = \"#b4e4f6\"\nblue = \"#6fb8e3\"\nmagenta = \"#8bc9eb\"\nbrown = \"#456475\"\n\nbright_red = \"#73a6cb\"\nbright_yellow = \"#9dcae5\"\nbright_green = \"#86b7d8\"\nbright_cyan = \"#d1eef8\"\nbright_blue = \"#f2fcff\"\nbright_magenta = \"#b1d8ee\"\n",
+  "format": 1,
+  "icons": [
+    {
+      "id": "1password",
+      "name": "1Password",
+      "originalIcon": "1password"
+    },
+    {
+      "id": "aether",
+      "name": "Aether",
+      "originalIcon": "aether"
+    },
+    {
+      "id": "ai.storyteller.artcraft-launcher",
+      "name": "ArtCraft Launcher",
+      "originalIcon": "ai.storyteller.artcraft-launcher"
+    },
+    {
+      "id": "ai.storyteller.deckcraft",
+      "name": "DeckCraft",
+      "originalIcon": "ai.storyteller.deckcraft"
+    },
+    {
+      "id": "ai.storyteller.gridcraft",
+      "name": "GridCraft",
+      "originalIcon": "ai.storyteller.gridcraft"
+    },
+    {
+      "id": "ai.storyteller.pdfcraft",
+      "name": "PdfCraft",
+      "originalIcon": "ai.storyteller.pdfcraft"
+    },
+    {
+      "id": "ai.storyteller.photocraft",
+      "name": "PhotoCraft",
+      "originalIcon": "ai.storyteller.photocraft"
+    },
+    {
+      "id": "ai.storyteller.soundcraft",
+      "name": "SoundCraft",
+      "originalIcon": "ai.storyteller.soundcraft"
+    },
+    {
+      "id": "ai.storyteller.vectorcraft",
+      "name": "VectorCraft",
+      "originalIcon": "ai.storyteller.vectorcraft"
+    },
+    {
+      "id": "ai.storyteller.wordcraft",
+      "name": "WordCraft",
+      "originalIcon": "ai.storyteller.wordcraft"
+    },
+    {
+      "id": "Alacritty",
+      "name": "Alacritty",
+      "originalIcon": "Alacritty"
+    },
+    {
+      "id": "Amazon Prime Video",
+      "name": "Amazon Prime Video",
+      "originalIcon": "amazon-prime-video"
+    },
+    {
+      "id": "app.bluebubbles.BlueBubbles",
+      "name": "BlueBubbles",
+      "originalIcon": "app.bluebubbles.BlueBubbles"
+    },
+    {
+      "id": "ArcStudio",
+      "name": "Arc Studio",
+      "originalIcon": "Arc Studio.png"
+    },
+    {
+      "id": "assistant",
+      "name": "Qt Assistant",
+      "originalIcon": "assistant"
+    },
+    {
+      "id": "Audible",
+      "name": "Audible",
+      "originalIcon": "Audible.png"
+    },
+    {
+      "id": "Basecamp",
+      "name": "Basecamp",
+      "originalIcon": "basecamp"
+    },
+    {
+      "id": "beekeeper-studio",
+      "name": "Beekeeper Studio",
+      "originalIcon": "beekeeper-studio"
+    },
+    {
+      "id": "brave-browser",
+      "name": "Brave",
+      "originalIcon": "brave-desktop"
+    },
+    {
+      "id": "ButterDocs",
+      "name": "ButterDocs",
+      "originalIcon": "ButterDocs.png"
+    },
+    {
+      "id": "calibre-ebook-edit",
+      "name": "E-book editor",
+      "originalIcon": "calibre-ebook-edit"
+    },
+    {
+      "id": "calibre-ebook-viewer",
+      "name": "E-book viewer",
+      "originalIcon": "calibre-viewer"
+    },
+    {
+      "id": "calibre-gui",
+      "name": "calibre",
+      "originalIcon": "calibre-gui"
+    },
+    {
+      "id": "calibre-lrfviewer",
+      "name": "LRF viewer",
+      "originalIcon": "calibre-viewer"
+    },
+    {
+      "id": "chatgpt",
+      "name": "Codex",
+      "originalIcon": "chatgpt"
+    },
+    {
+      "id": "chieffoundry",
+      "name": "Chief Foundry",
+      "originalIcon": "chieffoundry"
+    },
+    {
+      "id": "chromium",
+      "name": "Chromium",
+      "originalIcon": "chromium"
+    },
+    {
+      "id": "claude-desktop",
+      "name": "Claude",
+      "originalIcon": "claude-desktop"
+    },
+    {
+      "id": "cliamp",
+      "name": "cliamp",
+      "originalIcon": "cliamp"
+    },
+    {
+      "id": "ClickUp",
+      "name": "ClickUp",
+      "originalIcon": "ClickUp"
+    },
+    {
+      "id": "com.blackmagicdesign.rawplayer",
+      "name": "Blackmagic RAW Player",
+      "originalIcon": "blackmagicraw-player"
+    },
+    {
+      "id": "com.blackmagicdesign.rawspeedtest",
+      "name": "Blackmagic RAW Speed Test",
+      "originalIcon": "blackmagicraw-speedtest"
+    },
+    {
+      "id": "com.blackmagicdesign.resolve",
+      "name": "DaVinci Resolve",
+      "originalIcon": "DV_Resolve.png"
+    },
+    {
+      "id": "com.blackmagicdesign.resolve-CaptureLogs",
+      "name": "Capture Logs",
+      "originalIcon": "applications-system"
+    },
+    {
+      "id": "com.blackmagicdesign.resolve-DaVinciRemoteMonitoring",
+      "name": "DaVinci Remote Monitor",
+      "originalIcon": "Remote_Monitoring.png"
+    },
+    {
+      "id": "com.blackmagicdesign.resolve-Installer",
+      "name": "Uninstall DaVinci Resolve",
+      "originalIcon": "DV_Uninstall.png"
+    },
+    {
+      "id": "com.blackmagicdesign.resolve-Panels",
+      "name": "DaVinci Control Panels Setup",
+      "originalIcon": "DV_Panels.png"
+    },
+    {
+      "id": "com.github.PintaProject.Pinta",
+      "name": "Pinta",
+      "originalIcon": "com.github.PintaProject.Pinta"
+    },
+    {
+      "id": "com.github.xournalpp.xournalpp",
+      "name": "Xournal++",
+      "originalIcon": "com.github.xournalpp.xournalpp"
+    },
+    {
+      "id": "com.libretro.RetroArch",
+      "name": "RetroArch",
+      "originalIcon": "com.libretro.RetroArch"
+    },
+    {
+      "id": "com.microsoft.VSCode",
+      "name": "Visual Studio Code",
+      "originalIcon": "vscode"
+    },
+    {
+      "id": "com.moonlight_stream.Moonlight",
+      "name": "Moonlight",
+      "originalIcon": "moonlight"
+    },
+    {
+      "id": "com.obsproject.Studio",
+      "name": "OBS Studio",
+      "originalIcon": "com.obsproject.Studio"
+    },
+    {
+      "id": "com.symless.synergy",
+      "name": "Synergy",
+      "originalIcon": "com.symless.synergy"
+    },
+    {
+      "id": "control-bigbird",
+      "name": "Control BigBird",
+      "originalIcon": "preferences-desktop-remote-desktop"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "originalIcon": "co.anysphere.cursor"
+    },
+    {
+      "id": "Deadlock",
+      "name": "Deadlock",
+      "originalIcon": "steam_icon_1422450"
+    },
+    {
+      "id": "designer",
+      "name": "Qt Widgets Designer",
+      "originalIcon": "designer"
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "originalIcon": "omarchy-discord"
+    },
+    {
+      "id": "disktree",
+      "name": "disktree",
+      "originalIcon": "disktree"
+    },
+    {
+      "id": "Docker",
+      "name": "Docker",
+      "originalIcon": "docker"
+    },
+    {
+      "id": "emote",
+      "name": "Emote",
+      "originalIcon": "emote"
+    },
+    {
+      "id": "Figma",
+      "name": "Figma",
+      "originalIcon": "Figma.png"
+    },
+    {
+      "id": "firefox",
+      "name": "Firefox",
+      "originalIcon": "firefox"
+    },
+    {
+      "id": "fluid1.3",
+      "name": "FLUID",
+      "originalIcon": "fluid"
+    },
+    {
+      "id": "foot",
+      "name": "Foot",
+      "originalIcon": "foot"
+    },
+    {
+      "id": "gimp",
+      "name": "GNU Image Manipulation Program",
+      "originalIcon": "gimp"
+    },
+    {
+      "id": "GitHub",
+      "name": "GitHub",
+      "originalIcon": "GitHub.png"
+    },
+    {
+      "id": "gliff",
+      "name": "Gliff",
+      "originalIcon": "gliff"
+    },
+    {
+      "id": "Google Contacts",
+      "name": "Google Contacts",
+      "originalIcon": "google-contacts"
+    },
+    {
+      "id": "Google Maps",
+      "name": "Google Maps",
+      "originalIcon": "google-maps"
+    },
+    {
+      "id": "Google Messages",
+      "name": "Google Messages",
+      "originalIcon": "google-messages"
+    },
+    {
+      "id": "Google Photos",
+      "name": "Google Photos",
+      "originalIcon": "google-photos"
+    },
+    {
+      "id": "google-chrome",
+      "name": "Google Chrome",
+      "originalIcon": "google-chrome"
+    },
+    {
+      "id": "gparted",
+      "name": "GParted",
+      "originalIcon": "gparted"
+    },
+    {
+      "id": "Grok CLI",
+      "name": "Grok CLI",
+      "originalIcon": "Grok CLI.png"
+    },
+    {
+      "id": "Halikha",
+      "name": "Halikha",
+      "originalIcon": "Halikha.png"
+    },
+    {
+      "id": "HEY",
+      "name": "HEY",
+      "originalIcon": "hey"
+    },
+    {
+      "id": "hype",
+      "name": "Hype",
+      "originalIcon": "hype"
+    },
+    {
+      "id": "imv",
+      "name": "Image Viewer",
+      "originalIcon": "imv"
+    },
+    {
+      "id": "Kindle",
+      "name": "Kindle",
+      "originalIcon": "Kindle.png"
+    },
+    {
+      "id": "kitty",
+      "name": "kitty",
+      "originalIcon": "kitty"
+    },
+    {
+      "id": "libreoffice-calc",
+      "name": "LibreOffice Calc",
+      "originalIcon": "libreoffice-calc"
+    },
+    {
+      "id": "libreoffice-impress",
+      "name": "LibreOffice Impress",
+      "originalIcon": "libreoffice-impress"
+    },
+    {
+      "id": "libreoffice-writer",
+      "name": "LibreOffice Writer",
+      "originalIcon": "libreoffice-writer"
+    },
+    {
+      "id": "linguist",
+      "name": "Qt Linguist",
+      "originalIcon": "linguist"
+    },
+    {
+      "id": "localsend",
+      "name": "LocalSend",
+      "originalIcon": "localsend"
+    },
+    {
+      "id": "Marvel Rivals",
+      "name": "Marvel Rivals",
+      "originalIcon": "steam_icon_2767030"
+    },
+    {
+      "id": "microsoft-edge",
+      "name": "Microsoft Edge",
+      "originalIcon": "microsoft-edge"
+    },
+    {
+      "id": "monologue",
+      "name": "Monologue",
+      "originalIcon": "monologue"
+    },
+    {
+      "id": "mpv",
+      "name": "Media Player",
+      "originalIcon": "mpv"
+    },
+    {
+      "id": "net.davidotek.pupgui2",
+      "name": "ProtonUp-Qt",
+      "originalIcon": "net.davidotek.pupgui2"
+    },
+    {
+      "id": "Notion AI",
+      "name": "Notion AI",
+      "originalIcon": "Notion AI.png"
+    },
+    {
+      "id": "Notion Calendar",
+      "name": "Notion Calendar",
+      "originalIcon": "Notion Calendar.png"
+    },
+    {
+      "id": "Notion Mail",
+      "name": "Notion Mail",
+      "originalIcon": "Notion Mail.png"
+    },
+    {
+      "id": "nvim",
+      "name": "Neovim",
+      "originalIcon": "nvim"
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "originalIcon": "obsidian"
+    },
+    {
+      "id": "omacalc",
+      "name": "Omacalc",
+      "originalIcon": "omacalc"
+    },
+    {
+      "id": "omacut",
+      "name": "Omacut",
+      "originalIcon": "omacut"
+    },
+    {
+      "id": "omasnap",
+      "name": "Omasnap",
+      "originalIcon": "camera-photo"
+    },
+    {
+      "id": "omawrite",
+      "name": "Omawrite",
+      "originalIcon": "omawrite"
+    },
+    {
+      "id": "org.freedesktop.Piper",
+      "name": "Piper",
+      "originalIcon": "org.freedesktop.Piper"
+    },
+    {
+      "id": "org.gnome.DiskUtility",
+      "name": "Disks",
+      "originalIcon": "org.gnome.DiskUtility"
+    },
+    {
+      "id": "org.gnome.Evince",
+      "name": "Document Viewer",
+      "originalIcon": "org.gnome.Evince"
+    },
+    {
+      "id": "org.gnome.Nautilus",
+      "name": "Files",
+      "originalIcon": "org.gnome.Nautilus"
+    },
+    {
+      "id": "org.gnome.Papers",
+      "name": "Document Viewer",
+      "originalIcon": "org.gnome.Papers"
+    },
+    {
+      "id": "org.gnome.seahorse.Application",
+      "name": "Passwords and Keys",
+      "originalIcon": "org.gnome.seahorse.Application"
+    },
+    {
+      "id": "org.inkscape.Inkscape",
+      "name": "Inkscape",
+      "originalIcon": "org.inkscape.Inkscape"
+    },
+    {
+      "id": "org.kde.kdenlive",
+      "name": "Kdenlive",
+      "originalIcon": "kdenlive"
+    },
+    {
+      "id": "org.remmina.Remmina",
+      "name": "Remmina",
+      "originalIcon": "org.remmina.Remmina"
+    },
+    {
+      "id": "Overwatch 2",
+      "name": "Overwatch® 2",
+      "originalIcon": "steam_icon_2357570"
+    },
+    {
+      "id": "Paramount Plus",
+      "name": "Paramount Plus",
+      "originalIcon": "paramount-plus"
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "originalIcon": "perplexity"
+    },
+    {
+      "id": "Phasmophobia",
+      "name": "Phasmophobia",
+      "originalIcon": "steam_icon_739630"
+    },
+    {
+      "id": "qdbusviewer",
+      "name": "Qt D-Bus Viewer",
+      "originalIcon": "qdbusviewer"
+    },
+    {
+      "id": "Sea of Thieves",
+      "name": "Sea of Thieves",
+      "originalIcon": "steam_icon_1172620"
+    },
+    {
+      "id": "signal",
+      "name": "Signal",
+      "originalIcon": "signal-desktop"
+    },
+    {
+      "id": "signed",
+      "name": "Signed",
+      "originalIcon": "signed"
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "originalIcon": "slack"
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "originalIcon": "spotify-client"
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "originalIcon": "steam"
+    },
+    {
+      "id": "system-config-printer",
+      "name": "Print Settings",
+      "originalIcon": "printer"
+    },
+    {
+      "id": "t3code",
+      "name": "T3 Code",
+      "originalIcon": "t3code"
+    },
+    {
+      "id": "teams-for-linux",
+      "name": "Microsoft Teams for Linux",
+      "originalIcon": "teams-for-linux"
+    },
+    {
+      "id": "THE FINALS",
+      "name": "THE FINALS",
+      "originalIcon": "steam_icon_2073850"
+    },
+    {
+      "id": "themify",
+      "name": "Themify",
+      "originalIcon": "themify"
+    },
+    {
+      "id": "typora",
+      "name": "Typora",
+      "originalIcon": "typora"
+    },
+    {
+      "id": "Undertale",
+      "name": "Undertale",
+      "originalIcon": "steam_icon_391540"
+    },
+    {
+      "id": "vesktop",
+      "name": "Vesktop",
+      "originalIcon": "vesktop"
+    },
+    {
+      "id": "virtualbox",
+      "name": "Oracle VirtualBox",
+      "originalIcon": "virtualbox"
+    },
+    {
+      "id": "vncviewer",
+      "name": "TigerVNC",
+      "originalIcon": "tigervnc"
+    },
+    {
+      "id": "WhatsApp",
+      "name": "WhatsApp",
+      "originalIcon": "whatsapp"
+    },
+    {
+      "id": "winboat",
+      "name": "WinBoat",
+      "originalIcon": "winboat"
+    },
+    {
+      "id": "windows-vm",
+      "name": "Windows",
+      "originalIcon": "windows.png"
+    },
+    {
+      "id": "X",
+      "name": "X",
+      "originalIcon": "x"
+    },
+    {
+      "id": "YouTube",
+      "name": "YouTube",
+      "originalIcon": "youtube"
+    },
+    {
+      "id": "zellij",
+      "name": "Zellij",
+      "originalIcon": "zellij"
+    },
+    {
+      "id": "zen",
+      "name": "Zen Browser",
+      "originalIcon": "zen-browser"
+    },
+    {
+      "id": "Zoom",
+      "name": "Zoom Workplace",
+      "originalIcon": "Zoom"
+    }
+  ],
+  "styleVersion": 1,
+  "theme": "lumon",
+  "generator": "Antigravity CLI (agy)"
+}

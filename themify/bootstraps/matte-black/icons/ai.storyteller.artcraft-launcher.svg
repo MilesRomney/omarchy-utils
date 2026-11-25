@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1e1e"/>
+      <stop offset="100%" stop-color="#121212"/>
+    </linearGradient>
+    <linearGradient id="ribbon-main" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#e68e0d"/>
+    </linearGradient>
+    <linearGradient id="ribbon-cross" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e68e0d"/>
+      <stop offset="100%" stop-color="#FFC107"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#333333" stroke-width="3"/>
+  <path d="M116 58 L146 58 L194 176 L176 202 L148 136 L128 88 L90 154 L62 174 Z" fill="url(#ribbon-main)"/>
+  <path d="M62 174 L156 120 L168 148 L88 202 Z" fill="url(#ribbon-cross)"/>
+</svg>

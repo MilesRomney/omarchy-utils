@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Microsoft Teams for Linux</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fafafa"/>
+      <stop offset="100%" stop-color="#ececec"/>
+    </linearGradient>
+    <linearGradient id="teams-tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a2fd0"/>
+      <stop offset="100%" stop-color="#3264eb"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#d0d0d0" stroke-width="3"/>
+  <rect x="52" y="56" width="114" height="114" rx="22" fill="url(#teams-tile)"/>
+  <path d="M 78 82 L 140 82 L 140 98 L 118 98 L 118 148 L 100 148 L 100 98 L 78 98 Z" fill="#fafafa"/>
+  <path d="M 164 96 C 147 96 138 109 138 126 C 138 135 130 147 125 162 C 122 172 126 184 134 191 C 141 198 152 201 164 201 C 176 201 187 198 194 191 C 202 184 206 172 203 162 C 198 147 190 135 190 126 C 190 109 181 96 164 96 Z" fill="#fafafa"/>
+  <path d="M 164 102 C 151 102 144 113 144 127 C 144 137 136 148 131 162 C 128 171 132 181 139 187 C 146 193 155 195 164 195 C 173 195 182 193 189 187 C 196 181 200 171 197 162 C 192 148 184 137 184 127 C 184 113 177 102 164 102 Z" fill="#212121"/>
+  <ellipse cx="164" cy="164" rx="21" ry="26" fill="#fafafa"/>
+  <circle cx="157" cy="120" r="5" fill="#fafafa"/>
+  <circle cx="171" cy="120" r="5" fill="#fafafa"/>
+  <circle cx="158" cy="120" r="2.5" fill="#212121"/>
+  <circle cx="170" cy="120" r="2.5" fill="#212121"/>
+  <path d="M 152 130 C 158 126 170 126 176 130 C 172 138 156 138 152 130 Z" fill="#358fff"/>
+  <ellipse cx="144" cy="190" rx="15" ry="9" fill="#358fff"/>
+  <ellipse cx="184" cy="190" rx="15" ry="9" fill="#358fff"/>
+</svg>

@@ -1,0 +1,40 @@
+#!/bin/bash
+# Themify theme-set hook. Install with: omarchy hook install theme-set hooks/80-themify
+# $1 holds the slug of the theme that was just set.
+#
+# This only opens Themify's window, detached, and returns at once. The window
+# asks before anything is generated or applied; nothing reaches an AI from here.
+# If a Themify window is already open, the new launch hands it the request and
+# exits, so quick theme changes never stack windows.
+set -u
+
+theme="${1:-}"
+themify="$(command -v themify 2>/dev/null)" || exit 0
+
+state="${XDG_STATE_HOME:-$HOME/.local/state}/themify"
+log="$state/hook.log"
+mkdir -p "$state" || exit 0
+# The log is only for looking into a window that failed to appear.
+if [[ -f $log ]] && (($(stat -c %s "$log" 2>/dev/null || echo 0) > 262144)); then
+  tail -c 65536 "$log" >"$log.tmp" 2>/dev/null && mv "$log.tmp" "$log"
+fi
+printf '%s theme-set %s\n' "$(date -Is)" "$theme" >>"$log"
+
+if command -v systemd-run >/dev/null 2>&1; then
+  # The unit gets this session's display and PATH, since the user manager's own
+  # environment may lack them (claude is often installed under ~/.local).
+  env_args=()
+  for name in PATH WAYLAND_DISPLAY DISPLAY XDG_RUNTIME_DIR XDG_CURRENT_DESKTOP XDG_DATA_DIRS \
+    XDG_CONFIG_HOME XDG_STATE_HOME XDG_DATA_HOME HYPRLAND_INSTANCE_SIGNATURE QT_QPA_PLATFORM; do
+    [[ -n ${!name:-} ]] && env_args+=("--setenv=$name=${!name}")
+  done
+  unit="themify-theme-$(date +%s%N)-$$"
+  if systemd-run --user --collect --quiet --unit="$unit" "${env_args[@]}" \
+    --property=StandardOutput="append:$log" --property=StandardError="append:$log" \
+    -- "$themify" theme-change "$theme" 2>>"$log"; then
+    exit 0
+  fi
+fi
+
+setsid -f "$themify" theme-change "$theme" >>"$log" 2>&1 </dev/null || true
+exit 0

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>WhatsApp</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b2d40"/>
+      <stop offset="100%" stop-color="#16242d"/>
+    </linearGradient>
+    <linearGradient id="waBubble" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#86b7d8"/>
+      <stop offset="100%" stop-color="#5e95bc"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#304860" stroke-width="3"/>
+  <path d="M128 56 C88 56 56 88 56 128 C56 142 60 156 67 167 L56 200 L90 189 C101 196 114 200 128 200 C168 200 200 168 200 128 C200 88 168 56 128 56 Z" fill="url(#waBubble)" stroke="#f2fcff" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M104 94 C101 94 96 96 93 101 C89 107 88 117 95 129 C102 141 114 153 128 160 C140 166 150 165 156 161 C161 158 163 153 163 150 C163 148 162 146 159 144 L147 138 C144 137 142 137 140 139 L135 145 C133 147 131 147 128 146 C121 143 114 136 110 128 C109 125 109 123 111 121 L117 116 C119 114 119 112 118 109 L112 97 C110 94 107 94 104 94 Z" fill="#f2fcff"/>
+</svg>

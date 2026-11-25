@@ -1,0 +1,23 @@
+#!/bin/sh
+dir="$(dirname "$0")"
+prompt="$(cat)"
+n=$(( $(cat "$dir/calls" 2>/dev/null || echo 0) + 1 ))
+echo "$n" > "$dir/calls"
+printf '%s\n' "$@" > "$dir/args-$n"
+printf '%s' "$prompt" > "$dir/prompt-$n"
+pwd > "$dir/cwd-$n"
+[ -f "$dir/hook-$n" ] && . "$dir/hook-$n"
+if [ -f "$dir/response-$n" ]; then
+  cat "$dir/response-$n"
+  [ -f "$dir/exit-$n" ] && exit "$(cat "$dir/exit-$n")"
+  exit 0
+fi
+printf '{"type":"result","is_error":false,"result":"","structured_output":{"icons":['
+sep=""
+printf '%s\n' "$prompt" | sed -n 's/^[0-9]*\. id: \(.*\) | name: .*/\1/p' | {
+  while IFS= read -r id; do
+    printf '%s{"id":"%s","svg":"%s"}' "$sep" "$id" "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><rect x='16' y='16' width='224' height='224' rx='52' fill='#112233'/></svg>"
+    sep=","
+  done
+}
+printf ']}}'

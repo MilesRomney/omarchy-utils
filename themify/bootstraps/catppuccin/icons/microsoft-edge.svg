@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1e2e"/>
+      <stop offset="100%" stop-color="#161622"/>
+    </linearGradient>
+    <linearGradient id="waveTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#89b4fa"/>
+      <stop offset="55%" stop-color="#94e2d5"/>
+      <stop offset="100%" stop-color="#a6e3a1"/>
+    </linearGradient>
+    <linearGradient id="waveBottom" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#89b4fa"/>
+      <stop offset="100%" stop-color="#45475a"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#45475a" stroke-width="3"/>
+  <path d="M190 166 C176 190 150 202 122 200 C82 197 54 164 54 126 C54 102 68 82 90 74 C78 90 76 114 86 134 C98 156 126 168 156 162 C170 159 181 160 190 166 Z" fill="url(#waveBottom)"/>
+  <path d="M56 120 C56 80 88 52 130 52 C172 52 202 82 202 122 C202 146 184 162 160 162 C140 162 128 148 128 130 C128 120 132 114 140 112 C134 102 120 96 106 100 C88 105 78 122 82 140 C66 136 56 130 56 120 Z" fill="url(#waveTop)"/>
+  <circle cx="118" cy="126" r="22" fill="#1e1e2e"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1e1e"/>
+      <stop offset="100%" stop-color="#121212"/>
+    </linearGradient>
+    <linearGradient id="a-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c63d3d"/>
+      <stop offset="50%" stop-color="#e68e0d"/>
+      <stop offset="100%" stop-color="#FFC107"/>
+    </linearGradient>
+    <linearGradient id="shard-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaeaea"/>
+      <stop offset="100%" stop-color="#bebebe"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#333333" stroke-width="3"/>
+  <path d="M118 56 L138 56 L192 192 L166 192 L128 94 L90 192 L64 192 Z" fill="url(#a-grad)"/>
+  <path d="M128 118 L145 154 L128 202 L111 154 Z" fill="url(#shard-grad)"/>
+  <path d="M128 118 L145 154 L128 202 Z" fill="#eaeaea" opacity="0.5"/>
+</svg>

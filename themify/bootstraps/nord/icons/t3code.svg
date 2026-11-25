@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>T3 Code</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4252"/>
+      <stop offset="100%" stop-color="#2e3440"/>
+    </linearGradient>
+    <linearGradient id="tGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8dee9"/>
+      <stop offset="100%" stop-color="#adb5c4"/>
+    </linearGradient>
+    <linearGradient id="threeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#88c0d0"/>
+      <stop offset="100%" stop-color="#81a1c1"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#4c566a" stroke-width="3"/>
+  <path d="M54 78 H124 V98 H100 V180 H78 V98 H54 Z" fill="url(#tGrad)"/>
+  <path d="M134 78 H194 V96 L168 119 C185 121 198 133 198 150 C198 169 183 182 161 182 C146 182 134 176 126 167 L138 152 C144 159 152 163 161 163 C171 163 177 157 177 149 C177 140 170 135 157 135 H147 V119 L170 98 H134 Z" fill="url(#threeGrad)"/>
+</svg>

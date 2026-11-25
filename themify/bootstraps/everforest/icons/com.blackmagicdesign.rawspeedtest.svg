@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Blackmagic RAW Speed Test</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#343f44"/>
+      <stop offset="100%" stop-color="#21272c"/>
+    </linearGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a7c080" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#a7c080" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#475258" stroke-width="3"/>
+  <circle cx="128" cy="128" r="78" fill="#181d20" stroke="#475258" stroke-width="10"/>
+  <path d="M 128 128 L 128 60 A 68 68 0 0 1 193 108 Z" fill="url(#sweep)"/>
+  <path d="M 74 168 A 66 66 0 1 1 188 106" fill="none" stroke="#9da9a0" stroke-width="10" stroke-linecap="round" opacity="0.35"/>
+  <path d="M 128 62 A 66 66 0 0 1 191 108" fill="none" stroke="#a7c080" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 192 134 A 66 66 0 0 1 174 174" fill="none" stroke="#e67e80" stroke-width="10" stroke-linecap="round"/>
+  <line x1="128" y1="128" x2="180" y2="112" stroke="#dbbc7f" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="128" cy="128" r="14" fill="#d3c6aa"/>
+  <circle cx="128" cy="128" r="6" fill="#21272c"/>
+  <rect x="104" y="166" width="48" height="14" rx="7" fill="#d3c6aa" opacity="0.75"/>
+</svg>

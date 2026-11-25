@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Image Viewer</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1e2e"/>
+      <stop offset="100%" stop-color="#161622"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#89b4fa" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#313244"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <rect x="52" y="52" width="152" height="152" rx="28"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#45475a" stroke-width="3"/>
+  <g clip-path="url(#frame)">
+    <rect x="52" y="52" width="152" height="152" fill="url(#sky)"/>
+    <circle cx="162" cy="96" r="22" fill="#89b4fa"/>
+    <path d="M44 166 C74 128 96 106 116 112 C136 118 148 148 168 144 C184 140 198 128 212 120 L212 212 L44 212 Z" fill="#89b4fa" opacity="0.85"/>
+    <path d="M44 186 C80 164 114 150 144 162 C172 172 192 156 212 146 L212 212 L44 212 Z" fill="#94e2d5" opacity="0.45"/>
+  </g>
+  <rect x="52" y="52" width="152" height="152" rx="28" fill="none" stroke="#89b4fa" stroke-width="10" stroke-opacity="0.45"/>
+</svg>

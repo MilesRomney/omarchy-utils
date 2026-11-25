@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Cursor</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#151828"/>
+      <stop offset="100%" stop-color="#0B0C16"/>
+    </linearGradient>
+    <linearGradient id="lead" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ddf7ff"/>
+      <stop offset="100%" stop-color="#82FB9C"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#2d3450" stroke-width="3"/>
+  <polygon points="128,52 194,90 128,128 62,90" fill="#2d3450"/>
+  <polygon points="62,90 128,128 128,204 62,166" fill="#1f253a"/>
+  <polygon points="194,90 194,166 128,204 128,128" fill="#151828"/>
+  <polygon points="62,90 194,90 128,128" fill="url(#lead)"/>
+  <polygon points="194,90 128,204 128,128" fill="#4fe88f"/>
+  <polygon points="62,166 128,128 128,204" fill="#6a6e95" opacity="0.55"/>
+</svg>

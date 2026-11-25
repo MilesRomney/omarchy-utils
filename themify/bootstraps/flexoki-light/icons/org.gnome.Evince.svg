@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Document Viewer</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFCF0"/>
+      <stop offset="100%" stop-color="#f2efe4"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)" stroke="#CECDC3" stroke-width="3"/>
+  <rect x="66" y="48" width="124" height="156" rx="16" fill="#FFFCF0" stroke="#B7B5AC" stroke-width="10" stroke-linejoin="round"/>
+  <g stroke="#B7B5AC" stroke-width="10" stroke-linecap="round">
+    <line x1="86" y1="76" x2="132" y2="76"/>
+    <line x1="86" y1="98" x2="122" y2="98"/>
+    <line x1="86" y1="120" x2="122" y2="120"/>
+  </g>
+  <rect x="136" y="84" width="38" height="44" rx="8" fill="#D14D41"/>
+  <g fill="#4385BE" fill-opacity="0.2" stroke="#205EA6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="64" y="152" width="52" height="36" rx="14"/>
+    <rect x="140" y="152" width="52" height="36" rx="14"/>
+    <line x1="116" y1="168" x2="140" y2="168"/>
+  </g>
+</svg>

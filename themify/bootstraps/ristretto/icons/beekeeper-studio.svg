@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Beekeeper Studio</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2525"/>
+      <stop offset="100%" stop-color="#211b1b"/>
+    </linearGradient>
+    <linearGradient id="bee-hex" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcd675"/>
+      <stop offset="100%" stop-color="#f9cc6c"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#403e41" stroke-width="3"/>
+  <path d="M118 52 Q128 46 138 52 L192 83 Q202 89 202 101 L202 155 Q202 167 192 173 L138 204 Q128 210 118 204 L64 173 Q54 167 54 155 L54 101 Q54 89 64 83 Z" fill="url(#bee-hex)"/>
+  <path d="M98 76 L98 142 C98 164 116 178 134 178 C154 178 168 162 168 142 C168 122 154 108 134 108" fill="none" stroke="#211b1b" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="116" y1="108" x2="116" y2="122" stroke="#211b1b" stroke-width="10" stroke-linecap="round"/>
+</svg>
