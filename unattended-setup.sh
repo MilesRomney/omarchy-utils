@@ -319,6 +319,8 @@ hypr_resolve_lock_command() {
         printf '%s\n' "$HYPR_LOCK_CMD_OVERRIDE"
     elif command -v omarchy-system-lock >/dev/null 2>&1; then
         printf '%s\n' "omarchy-system-lock"
+    elif [[ -x "${OMARCHY_PATH:-/usr/share/omarchy}/bin/omarchy-system-lock" ]]; then
+        printf '%s\n' "${OMARCHY_PATH:-/usr/share/omarchy}/bin/omarchy-system-lock"
     elif command -v hyprlock >/dev/null 2>&1; then
         printf '%s\n' "hyprlock"
     else
@@ -435,7 +437,7 @@ hypr_add_autolock() {
         if grep -Eq "require[[:space:]]*\\([[:space:]]*['\"]default\\.hypr\\.omarchy['\"][[:space:]]*\\)" "$lua_config"; then
             had_omarchy=true
         fi
-        if grep -Eq "^[[:space:]]*require[[:space:]]*\\([[:space:]]*['\"]hypr\\.autostart['\"][[:space:]]*\\)[[:space:]]*$" "$lua_config"; then
+        if grep -Eq "^[[:space:]]*require[[:space:]]*\\([[:space:]]*['\"]hypr\\.autostart['\"][[:space:]]*\\)[[:space:]]*(--.*)?$" "$lua_config"; then
             target="$hypr_dir/autostart.lua"
             api_style=omarchy
         else
@@ -567,8 +569,12 @@ hypr_enable_natural_scroll() {
         return 1
     fi
 
-    if [[ -f "$lua_config" || -f "$hyprland_lua" ]]; then
-        target="$lua_config"
+    if [[ -f "$hyprland_lua" ]]; then
+        if grep -Eq "^[[:space:]]*require[[:space:]]*\\([[:space:]]*['\"]hypr\\.input['\"][[:space:]]*\\)[[:space:]]*(--.*)?$" "$hyprland_lua"; then
+            target="$lua_config"
+        else
+            target="$hyprland_lua"
+        fi
         style=lua
         start_marker="$HYPR_NATURAL_SCROLL_LUA_MARKER"
         end_marker="$HYPR_NATURAL_SCROLL_LUA_END_MARKER"
@@ -606,7 +612,7 @@ hypr_enable_natural_scroll() {
     {
         printf '%s\n' "$start_marker"
         if [[ "$style" == lua ]]; then
-            printf 'hl.config({ ["input.natural_scroll"] = true })\n'
+            printf 'hl.config({ input = { natural_scroll = true } })\n'
         else
             printf 'input {\n  natural_scroll = true\n}\n'
         fi
@@ -626,6 +632,18 @@ hypr_enable_natural_scroll() {
     fi
 
     echo "✓ Reversed mouse scroll wheel direction in $target"
+}
+
+setup_wifi_profile_uuid() {
+    local uuid profile_type
+    uuid=$(nmcli -g connection.uuid connection show "$1" 2>/dev/null) || return 1
+    if [[ -z "$uuid" || "$uuid" == *$'\n'* ]]; then
+        echo "Wi-Fi profile names must be unique; use its UUID when names repeat." >&2
+        return 1
+    fi
+    profile_type=$(nmcli -g connection.type connection show uuid "$uuid") || return 1
+    [[ "$profile_type" == "802-11-wireless" ]] || return 1
+    printf '%s\n' "$uuid"
 }
 
 configure_static_ip() {
@@ -755,11 +773,10 @@ if [[ "$CONFIGURE_NETWORK" =~ ^[Yy]$ ]]; then
         while true; do
             read -r -p "Wi-Fi profile name or UUID to configure: " NETWORK_PROFILE
             [[ -n "$NETWORK_PROFILE" ]] || continue
-            if NETWORK_PROFILE_UUID=$(nmcli -g connection.uuid connection show "$NETWORK_PROFILE" 2>/dev/null) \
-                && [[ "$(nmcli -g connection.type connection show uuid "$NETWORK_PROFILE_UUID")" == "802-11-wireless" ]]; then
+            if NETWORK_PROFILE_UUID=$(setup_wifi_profile_uuid "$NETWORK_PROFILE"); then
                 break
             fi
-            echo "Choose an existing Wi-Fi profile; connect to it once first if it is not saved."
+            echo "Choose an existing Wi-Fi profile. If names repeat, paste its UUID from the list above."
         done
         echo "Only this profile will receive the static IP. An inactive profile will stay disconnected."
     fi
@@ -1060,6 +1077,35 @@ else
     echo "Neovim configuration skipped."
 fi
 
+
+# >>> INITRAMFS FILE LIB >>>
+setup_add_initramfs_file() {
+    local config="$1" keyfile="$2" tmp_file
+    [[ -f "$config" ]] || { echo "ERROR: Missing mkinitcpio config: $config" >&2; return 1; }
+    cp -p -- "$config" "${config}.backup"
+    tmp_file=$(mktemp "$(dirname "$config")/.omarchyutils-initramfs.XXXXXX") || return 1
+    if ! awk '
+        $0 == "# >>> OMARCHYUTILS UNLOCK FILE >>>" { block = 1; next }
+        $0 == "# <<< OMARCHYUTILS UNLOCK FILE <<<" { block = 0; next }
+        !block { print }
+        END { if (block) exit 1 }
+    ' "$config" > "$tmp_file"; then
+        rm -f "$tmp_file"
+        echo "ERROR: Incomplete unlock-file block in $config" >&2
+        return 1
+    fi
+    {
+        printf '%s\n' '# >>> OMARCHYUTILS UNLOCK FILE >>>'
+        printf 'FILES+=(%q)\n' "$keyfile"
+        printf '%s\n' '# <<< OMARCHYUTILS UNLOCK FILE <<<'
+    } >> "$tmp_file"
+    if ! bash -n "$tmp_file" || ! chmod --reference="$config" "$tmp_file" || ! chown --reference="$config" "$tmp_file" || ! mv -- "$tmp_file" "$config"; then
+        rm -f "$tmp_file"
+        return 1
+    fi
+}
+# <<< INITRAMFS FILE LIB <<<
+
 # ============================================
 # SECTION 6: DISK AUTO-DECRYPTION
 # ============================================
@@ -1202,18 +1248,10 @@ if [[ "$CONFIGURE_LUKS" =~ ^[Yy]$ ]]; then
                 
                 echo ""
                 echo "[4/6] Adding keyfile to initramfs..."
-                # Update FILES array in mkinitcpio.conf without clobbering existing entries
-                if grep -q "^FILES=(" "$MKINITCPIO_CONF"; then
-                    if grep -Fq "$KEYFILE" "$MKINITCPIO_CONF"; then
-                        echo "✓ Keyfile already present in mkinitcpio FILES"
-                    else
-                        sed -i "s|^FILES=(\\(.*\\))|FILES=(\\1 $KEYFILE)|" "$MKINITCPIO_CONF"
-                        echo "✓ Added keyfile to existing mkinitcpio FILES"
-                    fi
-                else
-                    echo "FILES=($KEYFILE)" >> "$MKINITCPIO_CONF"
-                    echo "✓ Created mkinitcpio FILES with keyfile"
-                fi
+                # Omarchy 4.5 appends /etc/vconsole.conf with FILES+=().
+                # Preserve it and all earlier arrays through a managed append.
+                setup_add_initramfs_file "$MKINITCPIO_CONF" "$KEYFILE"
+                echo "✓ Added keyfile without replacing existing mkinitcpio FILES"
                 
                 echo ""
                 echo "[5/6] Updating kernel command line in Omarchy configuration..."
@@ -1231,12 +1269,12 @@ if [[ "$CONFIGURE_LUKS" =~ ^[Yy]$ ]]; then
                     #   KERNEL_CMDLINE[default]="..."
                     #   KERNEL_CMDLINE[default]+="..."
                     if grep -q 'KERNEL_CMDLINE\[default\].*cryptdevice=' "$LIMINE_CONFIG"; then
-                        sed -i -E '0,/KERNEL_CMDLINE\[default\].*cryptdevice=/{s|(KERNEL_CMDLINE\[default\]\+?=")([^"]*?)cryptdevice=|\1\2cryptkey=rootfs:'"$KEYFILE"' cryptdevice=|}' "$LIMINE_CONFIG"
+                        sed -i -E '0,/KERNEL_CMDLINE\[default\].*cryptdevice=/{s|(KERNEL_CMDLINE\[default\]\+?=")([^"]*)cryptdevice=|\1\2cryptkey=rootfs:'"$KEYFILE"' cryptdevice=|}' "$LIMINE_CONFIG"
                         echo "✓ Added cryptkey parameter to existing KERNEL_CMDLINE[default] entry"
                     else
                         # Fallback for newer layouts where cryptdevice may be elsewhere.
                         # Add a standalone default cmdline append line.
-                        echo "KERNEL_CMDLINE[default]+=\"cryptkey=rootfs:$KEYFILE\"" >> "$LIMINE_CONFIG"
+                        echo "KERNEL_CMDLINE[default]+=\" cryptkey=rootfs:$KEYFILE\"" >> "$LIMINE_CONFIG"
                         echo "✓ Added cryptkey parameter as a new KERNEL_CMDLINE[default]+ entry"
                     fi
                 fi
@@ -1824,19 +1862,19 @@ if [[ "$INSTALL_AI_PACKAGES" =~ ^[Yy]$ ]]; then
 
     if [[ "$CONFIRM_AI_PACKAGES" =~ ^[Yy]$ ]]; then
         echo "Installing packages (this may take a few minutes)..."
-        setup_install_packages \
+        if setup_install_packages \
             python-pip python-virtualenv python-pipx \
             base-devel \
             nvtop iotop htop \
             lm_sensors smartmontools \
-            rsync mosh
-
-        if [[ $? -eq 0 ]]; then
+            rsync mosh; then
             echo "✓ Packages installed"
         else
-            echo "⚠ Some packages may have failed; check output above"
+            echo "⚠ Package installation failed; Docker configuration was skipped."
+            INSTALL_AI_PACKAGES="N"
         fi
 
+        if [[ "$INSTALL_AI_PACKAGES" != "N" ]]; then
         # Verify docker is functional. Quattro leaves the user out of the docker
         # group on purpose (sudoless docker is root-equivalent); add it only if missing.
         echo ""
@@ -1875,6 +1913,8 @@ if [[ "$INSTALL_AI_PACKAGES" =~ ^[Yy]$ ]]; then
         echo "    smartctl -a /dev/nvme0       # SSD health"
         echo "  Resilient remote sessions:"
         echo "    mosh user@host               # SSH replacement that survives reconnects"
+        fi
+
     else
         echo "AI workstation packages skipped."
         INSTALL_AI_PACKAGES="N"
