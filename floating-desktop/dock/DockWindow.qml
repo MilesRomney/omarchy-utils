@@ -3,7 +3,6 @@ import QtQuick.Effects
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
-import Quickshell.Io
 import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
@@ -20,48 +19,11 @@ PanelWindow {
 
 
   property var dock: null
-  readonly property color dockFill: Util.alpha(Commons.Color.background, 0.50)
+  readonly property color dockFill: Util.alpha(Commons.Color.background, 0.95)
   readonly property int dockRadius: Style.cornerRadius
+  readonly property int dockTopRadius: dockRadius * 2
+  readonly property int dockBottomRadius: dock && !dock.squareBottomCorners ? dockRadius : 0
   readonly property int outerPadding: 10
-
-  // Follow the compositor's theme border, including gradients and width.
-  property var windowBorder: Border.flat(Commons.Color.accent, 2)
-  property real windowBorderWidth: 2
-  function refreshWindowBorder() {
-    borderColorProcess.running = true
-    borderWidthProcess.running = true
-  }
-  Process {
-    id: borderColorProcess
-    command: ["hyprctl", "-j", "getoption", "general:col.active_border"]
-    stdout: StdioCollector {
-      onStreamFinished: {
-        try {
-          var raw = JSON.parse(text).gradient
-          // hyprctl returns AARRGGBB; Border accepts Hyprland rgba(RRGGBBAA).
-          var value = raw.replace(/\b([0-9a-fA-F]{2})([0-9a-fA-F]{6})\b/g, "rgba($2$1)")
-          var resolved = Border.borderValue(value, Commons.Color.accent, 1)
-          window.windowBorder = { color: resolved.color, gradient: resolved.gradient }
-        } catch (e) { console.warn("Dock window border:", e) }
-      }
-    }
-  }
-  Process {
-    id: borderWidthProcess
-    command: ["hyprctl", "-j", "getoption", "general:border_size"]
-    stdout: StdioCollector {
-      onStreamFinished: {
-        try { window.windowBorderWidth = Math.max(0, JSON.parse(text).int) }
-        catch (e) { console.warn("Dock window border width:", e) }
-      }
-    }
-  }
-  Connections {
-    target: Hyprland
-    function onRawEvent(event) {
-      if (event && String(event.name) === "configreloaded") window.refreshWindowBorder()
-    }
-  }
 
   readonly property string position: dock ? dock.position : "bottom"
   readonly property bool vertical: dock ? dock.vertical : false
@@ -92,6 +54,7 @@ PanelWindow {
   readonly property bool contentShown: shown && !tucked
 
   readonly property int gap: Style.spacing.xs
+  readonly property int edgeInset: position === "bottom" ? 0 : gap
   readonly property int iconSize: Math.round(36 * Style.fontScale)
   // Each app has a square slot with its icon in the middle, and the slots run
   // straight to the edge of the dock.
@@ -182,10 +145,7 @@ PanelWindow {
     closeMenu()
     window.revealed = false
   }
-  Component.onCompleted: {
-    refreshWindowBorder()
-    if (dock) dock.readMode(workspaceId)
-  }
+  Component.onCompleted: if (dock) dock.readMode(workspaceId)
 
   function openMenu(item, slot) {
     window.settingsMenu = false
@@ -253,8 +213,8 @@ PanelWindow {
     right: window.position !== "left"
   }
 
-  implicitWidth: window.vertical ? window.gap + window.slotSize + window.outerPadding * 2 + window.popupRoom : 0
-  implicitHeight: window.vertical ? 0 : window.gap + window.slotSize + window.outerPadding * 2 + window.popupRoom
+  implicitWidth: window.vertical ? window.edgeInset + window.slotSize + window.outerPadding * 2 + window.popupRoom : 0
+  implicitHeight: window.vertical ? 0 : window.edgeInset + window.slotSize + window.outerPadding * 2 + window.popupRoom
 
   mask: Region {
     item: window.contentShown ? body : null
@@ -318,7 +278,7 @@ PanelWindow {
     // How far the dock is tucked past its edge. Auto-hide slides it, but only
     // while the dock is on screen: arriving on a floating workspace shows it
     // where it belongs at once.
-    property real tuck: window.tucked ? window.slotSize + window.outerPadding * 2 + window.gap : 0
+    property real tuck: window.tucked ? window.slotSize + window.outerPadding * 2 + window.edgeInset : 0
 
     // Tucking away is quicker than coming back. A gentler curve than
     // Style.easeOut, which crosses the short slide in a frame or two.
@@ -331,11 +291,11 @@ PanelWindow {
       }
     }
 
-    x: window.position === "left" ? window.gap - tuck
-      : window.position === "right" ? window.width - width - window.gap + tuck
+    x: window.position === "left" ? window.edgeInset - tuck
+      : window.position === "right" ? window.width - width - window.edgeInset + tuck
       : Math.round((window.width - width) / 2)
-    y: window.position === "top" ? window.gap - tuck
-      : window.position === "bottom" ? window.height - height - window.gap + tuck
+    y: window.position === "top" ? window.edgeInset - tuck
+      : window.position === "bottom" ? window.height - height - window.edgeInset + tuck
       : Math.round((window.height - height) / 2)
     // Switching between tiled and floating workspaces shows and hides the dock
     // at once, with nothing to watch in between. Hidden by opacity rather than
@@ -343,16 +303,15 @@ PanelWindow {
     // frame back instead of being uploaded again.
     opacity: window.shown ? 1 : 0
 
-    BorderSurface {
+    Rectangle {
       anchors.fill: parent
       color: window.dockFill
+      border.width: 0
       radius: window.dockRadius
-      borderSpec: ({
-        color: window.windowBorder.color,
-        gradient: window.windowBorder.gradient,
-        widths: ({ top: window.windowBorderWidth, right: window.windowBorderWidth,
-          bottom: window.windowBorderWidth, left: window.windowBorderWidth })
-      })
+      topLeftRadius: window.dockTopRadius
+      topRightRadius: window.dockTopRadius
+      bottomLeftRadius: window.dockBottomRadius
+      bottomRightRadius: window.dockBottomRadius
     }
 
     HoverHandler {

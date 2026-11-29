@@ -4,9 +4,12 @@ Run `../quattro-refinements.sh` as your normal user inside an Omarchy
 4.5 desktop session. It asks which refinements to apply, previews the result,
 and backs up changed files before reloading Hyprland/the shell.
 
-- Dock on floating workspaces: 50% theme background, 10px added edge padding,
-  effective window border color/width and current rounding. Standard icons use
-  the theme accent; active Themify artwork keeps its bespoke colors.
+- Dock on floating workspaces: 95% theme background, no border, and 10px added
+  inside padding. In the bottom position, the dock sits flush with the screen
+  edge. The top corners use twice the theme radius. Set
+  `dock.squareBottomCorners` to `false` in `~/.config/omarchy/shell.json` to
+  use that radius on the bottom corners too. Standard icons use the theme
+  accent, and Themify artwork keeps its own colors.
 - SUPER+TAB cycles the current workspace's windows in stable order.
 - SUPER+grave cycles windows of the same app across workspaces. These replace
   Omarchy's default next-workspace and Quake-console bindings.

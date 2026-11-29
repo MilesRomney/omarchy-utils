@@ -83,6 +83,7 @@ Item {
   readonly property string position: DockModel.normalizePosition(dockConfig.position)
   readonly property bool vertical: DockModel.isVertical(position)
   readonly property bool autohide: dockConfig.autohide === true
+  readonly property bool squareBottomCorners: dockConfig.squareBottomCorners !== false
 
   // The dock's order for the session, as desktop ids, set when the user moves
   // an app: a drag moves it, and keeping it in the dock puts it at the end. An
@@ -421,8 +422,8 @@ Item {
         var win = docks.instances[i]
         screens.push({ screen: win.screen.name, shown: win.shown,
           background: String(win.dockFill), backgroundAlpha: win.dockFill.a,
-          radius: win.dockRadius, padding: win.outerPadding, border: String(win.windowBorder.color),
-          borderWidth: win.windowBorderWidth })
+          radius: win.dockRadius, topRadius: win.dockTopRadius, bottomRadius: win.dockBottomRadius, padding: win.outerPadding,
+          border: "transparent", borderWidth: 0, edgeInset: win.edgeInset })
       }
       return JSON.stringify({ appLibraryReady: !!root.appLibrary,
         iconTheme: root.iconTheme, themedIconCount: Object.keys(root.themedIcons).length,

@@ -289,7 +289,8 @@ def reload_config(dock, lua, run=subprocess.run):
         if errors and errors not in ['ok','[]']:
             raise RuntimeError('Hyprland rejected the configuration: ' + errors)
     if dock:
-        run(['omarchy-shell','shell','rescanPlugins'],check=True,capture_output=True,text=True,timeout=15)
+        # A rescan can keep the previous dock QML components cached.
+        run(['omarchy','restart','shell'],check=True,capture_output=True,text=True,timeout=90)
 
 
 def apply(changes, home, state, dock, lua, run=subprocess.run):
@@ -396,7 +397,7 @@ def main():
     before={path:path.read_bytes() if path.exists() else None for path,_,_ in changes}
     print('\nFloating desktop refinements for Omarchy '+version)
     if dock:
-        print('  Dock: theme background at 50%, 10px outer padding, window border/radius, accent icons and Themify artwork')
+        print('  Dock: 95% background, no border, double-radius top corners, square bottom corners, and flush bottom placement')
         print('  Themify: install and open after the refinements finish')
     if bindings:
         print('  SUPER+TAB: current-workspace windows; SUPER+grave: same-app windows across workspaces')
@@ -420,7 +421,7 @@ def main():
         print('Dry run: nothing changed.');return
     if not changes or not (args.yes or ask('Apply these refinements and reload the affected desktop components?')):
         print('No changes made.');return
-    required=['hyprctl','luac'] + (['omarchy-shell'] if dock or dock_cycle else []) + (['uwsm-app'] if dock or session else [])
+    required=['hyprctl','luac'] + (['omarchy-shell'] if dock_cycle else []) + (['uwsm-app'] if dock or session else [])
     missing=[tool for tool in required if not shutil.which(tool)]
     if missing:
         raise ValueError('Missing required tools: '+', '.join(missing))
