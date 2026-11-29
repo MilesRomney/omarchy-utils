@@ -27,7 +27,8 @@ and backs up changed files before reloading Hyprland/the shell.
 - Optional Btop shortcut adds the system monitor to the Omarchy menu.
 - Optional Vesktop setup installs `vesktop-bin` through the AUR, gives its
   launcher the Discord artwork, and redirects existing Discord-family launchers
-  and direct Discord keybindings to Vesktop.
+  and direct Discord keybindings to Vesktop. The menu shows Discord without a
+  separate Vesktop entry.
 - Optional corner rounding defaults to 5px. Enter another radius or skip it.
 - The installer enables two-finger tap for right-click and extends mouse natural
   scrolling to the touchpad when mouse natural scrolling is enabled.

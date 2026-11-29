@@ -193,6 +193,8 @@ class DesktopRefinementsTests(unittest.TestCase):
             with patch.dict('os.environ', {'XDG_DATA_HOME': str(data), 'XDG_DATA_DIRS': str(system)}):
                 launchers = {path: content.decode() for path, content, _ in refine.vesktop_launchers(home)}
             self.assertIn('Icon=discord', launchers[apps/'vesktop.desktop'])
+            self.assertIn('NoDisplay=true', launchers[apps/'vesktop.desktop'])
+            self.assertNotIn('NoDisplay=true', launchers[discord])
             self.assertIn('Exec=vesktop %U', launchers[discord])
             self.assertIn('[Desktop Action example]\nExec=example', launchers[discord])
             changes = dict((path, content.decode()) for path, content, _ in refine.build_changes(

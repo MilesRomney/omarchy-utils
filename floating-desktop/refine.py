@@ -240,7 +240,7 @@ def vesktop_launchers(home):
                    'vesktop', 'dev.vencord.vesktop'}
     family = [entry for entry in entries if entry['id'].casefold() in identifiers]
     discord = [entry for entry in family if entry['id'].casefold() in {'discord', 'com.discordapp.discord'}]
-    vesktop = next((entry for entry in family if entry['id'].casefold() in {'vesktop', 'dev.vencord.vesktop'}), None)
+    vesktop = [entry for entry in family if entry['id'].casefold() in {'vesktop', 'dev.vencord.vesktop'}]
     if not vesktop:
         raise ValueError('Vesktop was installed but its desktop launcher could not be found')
 
@@ -264,13 +264,11 @@ def vesktop_launchers(home):
         art = ASSETS.parent/'themify/bootstraps/tokyo-night/icons/discord.png'
         changes.append((fallback,art.read_bytes(),0o644))
         icon = str(fallback)
+    discord_fields = {'Exec': 'vesktop %U', 'TryExec': 'vesktop', 'DBusActivatable': 'false',
+                      'StartupWMClass': vesktop[0]['class'] or 'vesktop'}
     for entry in family:
         header, extra = desktop_parts(entry)
-        if entry is vesktop:
-            fields = {'Icon': icon}
-        else:
-            fields = {'Exec': 'vesktop %U', 'TryExec': 'vesktop', 'DBusActivatable': 'false',
-                      'StartupWMClass': vesktop['class'] or 'vesktop'}
+        fields = {'Icon': icon, 'NoDisplay': 'true'} if entry in vesktop else discord_fields
         for key, value in fields.items():
             pattern = rf'(?m)^{key}[ \t]*=.*$'
             if re.search(pattern, header):
@@ -279,6 +277,12 @@ def vesktop_launchers(home):
                 header = header.rstrip('\n') + f'\n{key}={value}'
         target = data/'applications'/f"{entry['id']}.desktop"
         changes.append((target,(header + extra).rstrip('\n').encode() + b'\n',0o644))
+    if not discord:
+        target = data/'applications/Discord.desktop'
+        if not target.exists():
+            fields = {'Type': 'Application', 'Name': 'Discord', 'Icon': icon, 'Terminal': 'false', **discord_fields}
+            content = '[Desktop Entry]\n' + ''.join(f'{key}={value}\n' for key, value in fields.items())
+            changes.append((target,content.encode(),0o644))
     return changes
 
 
