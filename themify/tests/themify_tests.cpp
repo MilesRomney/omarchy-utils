@@ -1199,6 +1199,8 @@ print(Path(__file__).with_name('codex-response.json').read_text())
         QImage changed(64,64,QImage::Format_ARGB32); changed.fill(Qt::red);
         QVERIFY(changed.save(target.paths.pixmapDirs[0] + "/alpha.png"));
         target.paths.bootstrap = source.dir.path() + "/bundle";
+        const QString targetColors = target.paths.currentTheme + "/theme/colors.toml";
+        write(targetColors, read(targetColors) + "\n# Extra Omarchy colors\nicon_mark = \"#aabbcc\"\nsplash_foreground = \"#ffffff\"\n");
         int imported = 0;
         QVERIFY2(importBootstrap(target.paths, readTheme(target.paths), &imported, &error), qPrintable(error));
         QCOMPARE(imported, 2);

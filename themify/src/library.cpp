@@ -24,11 +24,23 @@ ThemeInfo themeRecord(const QString &slug, const QByteArray &colors) {
     return t;
 }
 QString bundleDir(const Paths &p, const ThemeInfo &t) { return p.bootstrap.isEmpty() ? QString() : p.bootstrap + "/" + t.slug; }
+QByteArray bootstrapPalette(const QByteArray &colors) {
+    QByteArray palette;
+    for (const QByteArray &raw : colors.split('\n')) {
+        const QByteArray line = raw.trimmed();
+        // Omarchy can add shell icon-set and splash colors independently of
+        // the app palette used when the bootstrap drawings were generated.
+        if (line.isEmpty() || line.startsWith('#') || line.startsWith("icon_") || line.startsWith("splash_"))
+            continue;
+        palette += line + '\n';
+    }
+    return palette;
+}
 QJsonObject bundle(const Paths &p, const ThemeInfo &t) {
     if (p.bootstrap.isEmpty()) return {};
     const QJsonObject b = object(bundleDir(p, t) + "/theme.json");
     return b.value("theme").toString() == t.slug && b.value("styleVersion").toInt() == StyleVersion
-        && b.value("colors").toString().toUtf8() == t.colors ? b : QJsonObject();
+        && bootstrapPalette(b.value("colors").toString().toUtf8()) == bootstrapPalette(t.colors) ? b : QJsonObject();
 }
 App portableApp(const QJsonObject &record) {
     App app;
