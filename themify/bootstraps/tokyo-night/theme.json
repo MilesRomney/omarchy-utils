@@ -33,6 +33,11 @@
       "originalIcon": "basecamp"
     },
     {
+      "id": "btop",
+      "name": "Btop",
+      "originalIcon": "btop"
+    },
+    {
       "id": "ButterDocs",
       "name": "ButterDocs",
       "originalIcon": "ButterDocs.png"
@@ -343,6 +348,11 @@
       "originalIcon": "moonlight"
     },
     {
+      "id": "com.nvidia.geforcenow",
+      "name": "NVIDIA GeForce NOW",
+      "originalIcon": "com.nvidia.geforcenow"
+    },
+    {
       "id": "com.obsproject.Studio",
       "name": "OBS Studio",
       "originalIcon": "com.obsproject.Studio"
@@ -418,6 +428,11 @@
       "originalIcon": "gparted"
     },
     {
+      "id": "htop",
+      "name": "Htop",
+      "originalIcon": "htop"
+    },
+    {
       "id": "hype",
       "name": "Hype",
       "originalIcon": "hype"
@@ -481,6 +496,11 @@
       "id": "nvim",
       "name": "Neovim",
       "originalIcon": "nvim"
+    },
+    {
+      "id": "nvtop",
+      "name": "nvtop",
+      "originalIcon": "nvtop"
     },
     {
       "id": "obsidian",
@@ -613,11 +633,6 @@
       "originalIcon": "typora"
     },
     {
-      "id": "vesktop",
-      "name": "Vesktop",
-      "originalIcon": "vesktop"
-    },
-    {
       "id": "virtualbox",
       "name": "Oracle VirtualBox",
       "originalIcon": "virtualbox"
@@ -650,5 +665,5 @@
   ],
   "styleVersion": 1,
   "theme": "tokyo-night",
-  "generator": "Claude Code CLI"
+  "generator": "Claude Code CLI and Codex"
 }

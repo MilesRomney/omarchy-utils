@@ -69,6 +69,7 @@ Paths Paths::fromEnvironment() {
     }
     p.themeRoots = {p.omarchyConfig + "/themes", envOr("OMARCHY_PATH", "/usr/share/omarchy") + "/themes"};
     p.agy = qEnvironmentVariable("THEMIFY_AGY");
+    p.codex = qEnvironmentVariable("THEMIFY_CODEX");
     p.currentTheme = envOr("THEMIFY_THEME_DIR", state + "/omarchy/current");
     p.state = state + "/themify";
     p.data = data + "/themify";
@@ -115,8 +116,8 @@ QString providerChoice(const Paths &paths) {
 }
 
 bool setProviderChoice(const Paths &paths, const QString &choice, QString *error) {
-    if (paths.config.isEmpty() || !QStringList{"default", "claude", "agy"}.contains(choice)) {
-        *error = tr("Choose Omarchy default, Claude, or Antigravity.");
+    if (paths.config.isEmpty() || !QStringList{"default", "claude", "agy", "codex"}.contains(choice)) {
+        *error = tr("Choose Omarchy default, Claude, Antigravity, or Codex.");
         return false;
     }
     QJsonObject settings = readJson(paths.config + "/settings.json");
@@ -134,12 +135,14 @@ Provider readProvider(const Paths &paths) {
         provider.error = tr("Omarchy has no default AI set. Choose an AI in Themify.");
         return provider;
     }
-    if (provider.name != "claude" && provider.name != "agy") {
-        provider.error = tr("The AI \"%1\" is not supported. Choose Claude or Antigravity in Themify.").arg(provider.name);
+    if (!QStringList{"claude", "agy", "codex"}.contains(provider.name)) {
+        provider.error = tr("The AI \"%1\" is not supported. Choose Claude, Antigravity, or Codex in Themify.").arg(provider.name);
         return provider;
     }
     provider.supported = true;
-    provider.executable = provider.name == "agy" ? paths.agy : paths.claude;
+    if (provider.name == "agy") provider.executable = paths.agy;
+    else if (provider.name == "codex") provider.executable = paths.codex;
+    else provider.executable = paths.claude;
     if (provider.executable.isEmpty()) provider.executable = QStandardPaths::findExecutable(provider.name);
     if (provider.executable.isEmpty())
         provider.executable = QStandardPaths::findExecutable(provider.name,
@@ -420,7 +423,9 @@ Inventory inventory(const Paths &paths, const ThemeInfo &theme) {
     }
 
     for (const QString &id : std::as_const(order)) {
-        if (hiddenIds.contains(id)) continue;
+        // Omarchy hides the stock Btop launcher because it launches the TUI
+        // itself. Keep it eligible for Themify's bundled and targeted artwork.
+        if (hiddenIds.contains(id) && id != "btop") continue;
         const Found &f = found[id];
         const auto content = readFile(f.path);
         if (!content) {
@@ -488,22 +493,54 @@ Inventory inventory(const Paths &paths, const ThemeInfo &theme) {
 
 // --- Cache ------------------------------------------------------------------
 
+namespace {
+const QStringList DiscordIds{"discord", "vesktop", "webcord", "dev.vencord.vesktop",
+                             "io.github.spacingbat3.webcord", "com.discordapp.discord"};
+}
+
+QString artworkId(const QString &desktopId) {
+    return DiscordIds.contains(desktopId, Qt::CaseInsensitive) ? QStringLiteral("discord") : desktopId;
+}
+
 ThemeCache::ThemeCache(const Paths &paths, const ThemeInfo &theme)
     : m_directory(theme.cacheDir(paths)),
       m_themeRecord{{"theme", theme.slug}, {"cacheKey", theme.cacheKey}, {"styleVersion", StyleVersion},
                     {"colors", QString::fromUtf8(theme.colors)}} {}
 
-QString ThemeCache::iconPath(const QString &id) const {
-    const QString base = m_directory + "/" + id;
+QString ThemeCache::iconPathForKey(const QString &key) const {
+    const QString base = m_directory + "/" + key;
     const QString revision = readJson(base + ".json").value("renderHash").toString();
     static const QRegularExpression digest("^[a-f0-9]{16}$");
     return digest.match(revision).hasMatch() ? base + "-" + revision + ".png" : base + ".png";
 }
 
+QString ThemeCache::artworkKey(const QString &id) const {
+    if (artworkId(id) != "discord") return id;
+    const QDir directory(m_directory);
+    // New shared drawings take priority. For older per-client caches, take
+    // the last valid drawing so a recent regeneration still wins.
+    const QString canonical = QStringLiteral("discord");
+    const QString base = directory.filePath(canonical);
+    if (readJson(base + ".json").value("shared").toBool()
+        && !QImageReader(iconPathForKey(canonical)).read().isNull())
+        return canonical;
+    for (const QFileInfo &file : directory.entryInfoList({"*.json"}, QDir::Files, QDir::Time)) {
+        const QString key = file.completeBaseName();
+        if (artworkId(key) == canonical && !QImageReader(iconPathForKey(key)).read().isNull())
+            return key;
+    }
+    return canonical;
+}
+
+QString ThemeCache::iconPath(const QString &id) const {
+    return iconPathForKey(artworkKey(id));
+}
+
 bool ThemeCache::has(const App &app) const {
-    const QString base = m_directory + "/" + app.id;
-    return readJson(base + ".json").value("fingerprint").toString() == app.fingerprint
-        && !QImageReader(iconPath(app.id)).read().isNull();
+    const QString key = artworkKey(app.id);
+    const QJsonObject record = readJson(m_directory + "/" + key + ".json");
+    return !record.isEmpty() && (artworkId(app.id) == "discord" || record.value("fingerprint").toString() == app.fingerprint)
+        && !QImageReader(iconPathForKey(key)).read().isNull();
 }
 
 bool ThemeCache::store(const App &app, const QByteArray &svg, const QImage &image, QString *error) const {
@@ -514,12 +551,16 @@ bool ThemeCache::store(const App &app, const QByteArray &svg, const QImage &imag
         *error = tr("Could not encode the icon for %1").arg(app.name);
         return false;
     }
-    const QString base = m_directory + "/" + app.id;
+    const QString key = artworkId(app.id);
+    const QString base = m_directory + "/" + key;
     const QString revision = sha256(png).left(16);
-    const QByteArray record = QJsonDocument(QJsonObject{{"id", app.id}, {"name", app.name},
-                                                        {"fingerprint", app.fingerprint},
-                                                        {"renderHash", revision},
-                                                        {"originalIcon", app.iconValue}}).toJson();
+    QJsonObject metadata{{"id", key}, {"name", app.name}, {"fingerprint", app.fingerprint},
+                         {"renderHash", revision}, {"originalIcon", app.iconValue}};
+    if (key == "discord") {
+        metadata.insert("name", "Discord");
+        metadata.insert("shared", true);
+    }
+    const QByteArray record = QJsonDocument(metadata).toJson();
     if (!QFileInfo::exists(m_directory + "/theme.json")
         && !writeAtomic(m_directory + "/theme.json", QJsonDocument(m_themeRecord).toJson(), error))
         return false;
@@ -818,7 +859,8 @@ QByteArray activeBytes(const ThemeInfo &theme, const QJsonObject &icons) {
 
 } // namespace
 
-ActivationResult applyIcons(const Paths &paths, const QString &expectedCacheKey, bool allowPartial) {
+ActivationResult applyIcons(const Paths &paths, const QString &expectedCacheKey, bool allowPartial,
+                            const QString &desktopId) {
     ActivationResult result;
     const auto lock = acquireLock(paths, &result.error);
     if (!lock)
@@ -838,16 +880,27 @@ ActivationResult applyIcons(const Paths &paths, const QString &expectedCacheKey,
 
     const Inventory found = inventory(paths, theme);
     result.warnings = found.warnings;
+    if (!desktopId.isEmpty() && std::none_of(found.apps.begin(), found.apps.end(),
+            [&](const App &app) { return app.id == desktopId; })) {
+        result.error = tr("No installed launcher has the ID %1.").arg(desktopId);
+        return result;
+    }
     const ThemeCache cache(paths, theme);
     QHash<QString, Entry> manifest = readManifest(paths);
     const QHash<QString, Entry> previous = manifest;
     QList<FileChange> changes;
     QJsonObject icons;
+    if (!desktopId.isEmpty()) {
+        const auto active = readJson(paths.activeFile());
+        if (active.value("cacheKey").toString() == theme.cacheKey)
+            icons = active.value("icons").toObject();
+    }
     QSet<QString> handled;
 
     // Everything is read, checked, and backed up first; no launcher changes
     // until the whole plan is known to be writable.
     for (const App &app : found.apps) {
+        if (!desktopId.isEmpty() && app.id != desktopId) continue;
         if (!cache.has(app)) {
             ++result.missing;
             continue;
@@ -905,7 +958,8 @@ ActivationResult applyIcons(const Paths &paths, const QString &expectedCacheKey,
         ++result.applied;
     }
     if (result.applied == 0) {
-        result.error = tr("No icons are cached for %1 yet. Generate them first.").arg(theme.slug);
+        result.error = desktopId.isEmpty() ? tr("No icons are cached for %1 yet. Generate them first.").arg(theme.slug)
+            : tr("No icon for %1 is cached in %2 yet.").arg(desktopId, theme.slug);
         return result;
     }
     if (result.missing > 0 && !allowPartial) {
@@ -918,7 +972,7 @@ ActivationResult applyIcons(const Paths &paths, const QString &expectedCacheKey,
     // Overrides for apps that have no artwork in this theme, or are gone, go
     // back to their originals rather than keep another theme's icon.
     for (auto it = previous.begin(); it != previous.end(); ++it) {
-        if (handled.contains(it.key()))
+        if (!desktopId.isEmpty() || handled.contains(it.key()))
             continue;
         std::optional<FileChange> change;
         if (!planRestore(paths, it.key(), *it, &change, &result))

@@ -74,7 +74,7 @@ class Omarchy45Tests(unittest.TestCase):
                 hypr,target=self.natural(Path(temporary),main)
                 self.assertEqual(target.read_text(),main)
                 text=(hypr/'input.lua').read_text()
-                self.assertIn('hl.config({ input = { natural_scroll = true } })',text)
+                self.assertIn('natural_scroll = true, touchpad = { natural_scroll = true }',text)
                 self.assertEqual(text.count('-- Reverse mouse scroll wheel direction'),1)
                 subprocess.run(['luac','-p',str(hypr/'input.lua')],check=True)
 
@@ -88,7 +88,7 @@ class Omarchy45Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             hypr,target=self.natural(Path(temporary),'source = base.conf\n',True)
             self.assertFalse((hypr/'input.lua').exists())
-            self.assertIn('input {\n  natural_scroll = true\n}',target.read_text())
+            self.assertIn('input {\n  natural_scroll = true\n  touchpad {\n    natural_scroll = true\n  }\n}',target.read_text())
 
     def test_autostart_trailing_comment_preserves_entrypoint(self):
         with tempfile.TemporaryDirectory() as temporary:

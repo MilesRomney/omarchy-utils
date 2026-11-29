@@ -23,7 +23,7 @@ See [Themify](themify/README.md) for the library, AI setup, CLI, artwork, and re
 ## Floating desktop refinements
 
 ```bash
-./floating-desktop-refinements.sh
+./quattro-refinements.sh
 ```
 
 Optional dock styling, window-focus bindings, and a previewed/confirmed snapshot
@@ -53,7 +53,7 @@ Host-changing setup branches are exercised with temporary files and command stub
 
 ```bash
 bash -n unattended-setup.sh elephantize-omarchy-menu-favs.sh clear-bluetooth-cache.sh
-bash -n install-confirm-close-window.sh floating-desktop-refinements.sh install-themify.sh
+bash -n install-confirm-close-window.sh quattro-refinements.sh install-themify.sh
 bash tests/hypr-autolock-test.sh
 python tests/omarchy-45-test.py
 python tests/floating-desktop-test.py

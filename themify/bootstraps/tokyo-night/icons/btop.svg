@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#24283b"/>
+      <stop offset="1" stop-color="#1a1b26"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#414868" stroke-width="3"/>
+  <path fill="#7aa2f7" fill-rule="evenodd" d="M90 65H163V87H177V114H163V139H177V166H163V195H90Z M115 91V115H151V91Z M115 143V167H151V143Z"/>
+  <path fill="#f7768e" fill-rule="evenodd" d="M79 55H152V77H166V104H152V129H166V156H152V185H79Z M104 81V105H140V81Z M104 133V157H140V133Z"/>
+</svg>

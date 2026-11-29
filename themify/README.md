@@ -18,18 +18,18 @@ From the OmarchyUtils checkout, as your desktop user:
 
 Requires Arch/Omarchy, `base-devel`, `qt6-base`, `qt6-declarative`, `qt6-svg`,
 `qt6-wayland`, and Python 3. The installer uses `makepkg -fsi` and sudo for the
-package transaction. It installs the binary, desktop entry, icon, and artwork;
-adds a **Themify** menu entry while preserving existing JSONC and comments;
-and installs `80-themify` with `omarchy hook install`.
+package transaction. It installs the binary, desktop entry, icon, artwork, and
+theme hook. Omarchy finds Themify through the desktop entry. The installer
+removes the duplicate row added by older versions.
 
 After installing a built package separately, run `./install-themify.sh --integrate-only`
-to add the per-user menu entry and hook. `bin/install` is a shortcut to the root installer.
+to install the theme hook and remove the legacy menu row. `bin/install` is a shortcut to the root installer.
 
 ## AI
 
-Use the AI selector in the window to choose **Omarchy default**, **Claude**, or
-**Antigravity**. The selector controls future generations. This preference belongs to Themify; it does not change Omarchy's
-global default. Install and sign in to the corresponding `claude` or `agy` CLI first.
+Use the AI selector in the window to choose **Omarchy default**, **Claude**,
+**Antigravity**, or **Codex**. The selector sets Themify's provider for future
+generations. Install and sign in to the corresponding `claude`, `agy`, or `codex` CLI first.
 Themify retains that CLI/account's configured model; it does not use a separate API key.
 
 A confirmation identifies the theme, provider, and requested icon count before any
@@ -47,10 +47,10 @@ and active launcher paths intact.
 ![A selection from all 23 theme libraries](bootstraps/preview.png)
 
 `bootstraps/<theme>/theme.json` contains a palette, style version, and portable app
-metadata; `icons/` contains every SVG and PNG. All **23** themes available on the
-reference Omarchy 4.5 installation have **129 icons each**: **2,967 drawings** in
-both SVG and PNG. Tokyo Night preserves the original Claude drawings; the other
-22 libraries were generated with the Antigravity CLI (`agy`).
+metadata; `icons/` contains every SVG and PNG. The bundle includes **23** themes
+with **2,992 drawings**, including a Btop icon in every palette. Tokyo Night includes updated Discord, Htop, nvtop, and
+NVIDIA GeForce NOW artwork. Discord, WebCord, and Vesktop share the Discord
+drawing in each theme.
 
 | Theme libraries | | |
 | --- | --- | --- |
@@ -117,14 +117,16 @@ themify generate --yes --provider agy --theme catppuccin --json
 themify generate --yes --provider agy --theme catppuccin --id firefox --json
 themify generate --yes --limit 6 --apply --json
 themify apply --yes --partial --json
+themify apply --yes --id vesktop --json
 themify restore --yes --json
 themify bootstrap import --yes --theme tokyo-night --json
 themify bootstrap export --yes --theme tokyo-night --directory ./tokyo-night --json
 themify skill install
 ```
 
-`--id` regenerates that icon even if it is already cached. `--theme` is optional and
-defaults to the current desktop. `--provider default|claude|agy` overrides only this
+`generate --id` regenerates that icon even if it is already cached.
+`apply --id` changes only the specified launcher's icon. `--theme` is optional and
+defaults to the current desktop. `--provider default|claude|agy|codex` overrides only this
 command. `--apply` is allowed only for the current desktop palette. `status` and
 `inventory` are read-only. CLI-generated libraries become visible on the next refresh.
 

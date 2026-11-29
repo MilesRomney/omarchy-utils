@@ -158,6 +158,8 @@ bool parseProviderResponse(const QByteArray &output, const QStringList &expected
         return false;
     }
     QJsonValue structured = reply.value("structured_output");
+    if (reply.value("icons").isArray())
+        structured = reply;
     if (!structured.isObject() && reply.value("response").isString())
         structured = QJsonDocument::fromJson(reply.value("response").toString().toUtf8()).object();
     if (!structured.isObject() && reply.value("result").isString()) {
@@ -280,12 +282,19 @@ bool Generator::start(const QList<App> &apps, const ThemeInfo &theme, QString *e
         m_timeout.setInterval((provider.name == "agy" ? 10 : 5) * 60 * 1000);
     m_followDesktop = followDesktop;
     m_theme = theme;
-    m_apps = apps;
+    m_apps.clear();
+    QSet<QString> requestedArtwork;
+    for (const App &app : apps) {
+        const QString key = artworkId(app.id);
+        if (requestedArtwork.contains(key)) continue;
+        requestedArtwork.insert(key);
+        m_apps << app;
+    }
     m_next = m_batchNumber = 0;
     m_summary = Summary();
     m_summary.theme = theme.slug;
     m_summary.cacheKey = theme.cacheKey;
-    m_summary.requested = apps.size();
+    m_summary.requested = m_apps.size();
     m_summary.jobDir = m_paths.jobsDir() + "/" + QDateTime::currentDateTime().toString("yyyyMMdd-HHmmss-zzz") + "-"
                      + theme.slug;
 
@@ -368,6 +377,12 @@ void Generator::nextBatch() {
         prompt.replace("Then Read", "Then read");
         prompt.prepend("Use only file-reading tools to inspect the provided images. Do not write files, run commands, "
                        "use MCP, or browse. After inspecting the references, return the SVGs directly as structured output.\n\n");
+    } else if (m_providerName == "codex") {
+        prompt.replace(QStringLiteral("First use the Read tool on `%1` in the current directory.").arg(QFileInfo(sheet).fileName()),
+                       "Use the first attached image as the contact sheet.");
+        prompt.replace("Then Read `wallpaper.png`, the theme's wallpaper, for mood only.",
+                       "Use the second attached image, the theme's wallpaper, for mood only.");
+        prompt.prepend("Use the attached references directly. Return the SVGs as structured output without calling tools.\n\n");
     }
     if (!contactSheet(m_batch).save(sheet) || !writeAtomic(batchFile(".request.txt"), prompt.toUtf8(), &error)) {
         finish(Outcome::Failed, error.isEmpty() ? tr("Could not write %1").arg(sheet) : error);
@@ -375,7 +390,7 @@ void Generator::nextBatch() {
     }
 
     // The job directory is the working directory and the read boundary.
-    // Both CLIs receive argument vectors directly, without shell evaluation.
+    // Each CLI receives an argument vector directly, without shell evaluation.
     m_process.setWorkingDirectory(m_summary.jobDir);
     if (m_providerName == "agy") {
         // CLI settings are session-only; the account's configured model stays
@@ -389,6 +404,20 @@ void Generator::nextBatch() {
             {"toolPermission", "request-review"}}).toJson(QJsonDocument::Compact));
         m_process.start(m_executable, {"--print", prompt, "--output-format", "json", "--json-schema", ResponseSchema,
                                      "--disable-slash-commands", "--effort", "low", "--settings", settings, "--print-timeout", "10m"});
+    } else if (m_providerName == "codex") {
+        const QString schema = m_summary.jobDir + "/output-schema.json";
+        if (!writeAtomic(schema, ResponseSchema, &error)) {
+            finish(Outcome::Failed, error);
+            return;
+        }
+        QStringList args{"exec", "--ephemeral", "--skip-git-repo-check", "--ignore-user-config",
+                         "--sandbox", "read-only", "-c", "approval_policy=\"never\"", "--color", "never",
+                         "--output-schema", schema, "--image", sheet};
+        if (m_hasWallpaper)
+            args << "--image" << m_summary.jobDir + "/wallpaper.png";
+        args << "-";
+        m_process.start(m_executable, args);
+        m_process.write(prompt.toUtf8());
     } else {
         m_process.start(m_executable, providerArguments(m_summary.jobDir + "/mcp.json"));
         m_process.write(prompt.toUtf8());

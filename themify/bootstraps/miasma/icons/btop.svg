@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Btop</title>
+  <defs>
+    <linearGradient id="plate" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#222222"/>
+      <stop offset="100%" stop-color="#191919"/>
+    </linearGradient>
+    <linearGradient id="emblem" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#78824b"/>
+      <stop offset="42%" stop-color="#78824b"/>
+      <stop offset="100%" stop-color="#685742"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#383838" stroke-width="3"/>
+  <path fill="#383838" fill-rule="evenodd" transform="translate(10 10)" d="M76 51H158V81H174V112H158V144H174V173H158V195H76Z M103 80V109H145V80Z M103 139V168H145V139Z"/>
+  <path fill="url(#emblem)" fill-rule="evenodd" d="M76 51H158V81H174V112H158V144H174V173H158V195H76Z M103 80V109H145V80Z M103 139V168H145V139Z"/>
+</svg>

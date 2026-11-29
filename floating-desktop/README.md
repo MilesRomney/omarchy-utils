@@ -1,6 +1,6 @@
 # Floating desktop refinements
 
-Run `../floating-desktop-refinements.sh` as your normal user inside an Omarchy
+Run `../quattro-refinements.sh` as your normal user inside an Omarchy
 4.5 desktop session. It asks which refinements to apply, previews the result,
 and backs up changed files before reloading Hyprland/the shell.
 
@@ -10,21 +10,39 @@ and backs up changed files before reloading Hyprland/the shell.
 - SUPER+TAB cycles the current workspace's windows in stable order.
 - SUPER+grave cycles windows of the same app across workspaces. These replace
   Omarchy's default next-workspace and Quake-console bindings.
+- Double-click a floating window's Omarchy title bar to fit the usable monitor
+  area. Double-click again to restore its previous position and size.
+- The focus and title-bar option also uses heavier caption symbols when an
+  active monitor is below 1.6×. Hyprbars shares one button set across displays,
+  so mixed-scale setups use the heavier symbols everywhere.
+- Optional display scaling uses ALT+CTRL+SHIFT with minus or plus to scale the
+  focused monitor through Omarchy. SUPER+K lists
+  these chords when enabled and always lists CTRL+SHIFT with minus or plus
+  for window content scaling in apps that support those shortcuts.
+- The dock styling option also installs Themify and opens it afterward.
+- Optional CTRL+SHIFT+D cycles hidden, visible, and auto-hidden dock modes.
+- Optional Btop shortcut adds the system monitor to the Omarchy menu.
+- Optional Vesktop setup installs `vesktop-bin` through the AUR, gives its
+  launcher the Discord artwork, and redirects existing Discord-family launchers
+  and direct Discord keybindings to Vesktop.
+- Optional corner rounding defaults to 5px. Enter another radius or skip it.
+- The installer enables two-finger tap for right-click and extends mouse natural
+  scrolling to the touchpad when mouse natural scrolling is enabled.
 - Optional login snapshot: reopen the currently running apps on their current
   workspaces, including special workspaces such as the scratchpad. Nothing is
   enabled until the snapshot is shown and confirmed.
 
 ```bash
-./floating-desktop-refinements.sh
-./floating-desktop-refinements.sh --dock --bindings --dry-run
-./floating-desktop-refinements.sh --capture-session --dry-run
+./quattro-refinements.sh
+./quattro-refinements.sh --dock --bindings --dry-run
+./quattro-refinements.sh --display-scale --dock-cycle --rounding 5 --dry-run
+./quattro-refinements.sh --capture-session --dry-run
 ```
 
-Explicit flags select only those features. `--yes` confirms the selected actions;
-login restore still requires `--capture-session`. The script requires the normal
+Explicit flags select the optional features. `--yes` confirms the selected actions,
+and login restore requires `--capture-session`. The script requires the normal
 Omarchy Lua entrypoint to load `hypr.bindings` and, for snapshots, `hypr.autostart`.
-It preserves that entrypoint and unrelated bindings, autostarts, dock pins and
-shell plugins. It never modifies `/usr/share/omarchy`.
+The title-bar and rounding overrides are added to the end of the user entrypoint.
 
 Snapshots store one app per class/workspace pair. Desktop launchers identify the
 apps, including browser web apps and Steam launchers; process command lines and

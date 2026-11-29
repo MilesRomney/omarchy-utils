@@ -12,28 +12,30 @@ class MenuTests(unittest.TestCase):
     def test_comments_urls_trailing_commas_and_idempotence(self):
         original = '''{ // Keep this comment
           "other": {"action":"open https://site/a//b", "label":"comma,}",},
+          "themify": ''' + json.dumps(menu.ENTRY) + ''',
           /* and this */
         }'''
         updated = menu.updated(original)
         parsed = json.loads(menu.jsonc(updated))
         self.assertEqual(parsed['other']['label'], 'comma,}')
-        self.assertEqual(parsed['themify'], menu.ENTRY)
+        self.assertNotIn('themify', parsed)
         self.assertIn('// Keep this comment', updated)
         self.assertEqual(menu.updated(updated), updated)
-    def test_replaces_only_the_existing_entry(self):
+    def test_preserves_custom_entry(self):
         old = '{"themify":{"label":"old"}, "keep":{"n":2}}'
         changed = menu.updated(old)
-        self.assertTrue(changed.endswith(', "keep":{"n":2}}'))
-        self.assertEqual(json.loads(changed)['themify'], menu.ENTRY)
+        self.assertEqual(changed, old)
     def test_empty_object_and_backup(self):
-        self.assertEqual(json.loads(menu.updated('{}'))['themify'], menu.ENTRY)
+        self.assertEqual(menu.updated('{}'), '{}')
+        entry = json.dumps({'themify': menu.ENTRY, 'keep': {}})
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'menu.jsonc'
-            path.write_text('{"keep":{}}\n')
+            path.write_text(entry)
             menu.install(path)
             backups = list(path.parent.glob('*.bak-themify-*'))
             self.assertEqual(len(backups), 1)
-            self.assertEqual(backups[0].read_text(), '{"keep":{}}\n')
+            self.assertEqual(backups[0].read_text(), entry)
+            self.assertEqual(json.loads(path.read_text()), {'keep': {}})
             menu.install(path)
             self.assertEqual(len(list(path.parent.glob('*.bak-themify-*'))), 1)
 

@@ -98,6 +98,11 @@
       "originalIcon": "brave-desktop"
     },
     {
+      "id": "btop",
+      "name": "Btop",
+      "originalIcon": "btop"
+    },
+    {
       "id": "ButterDocs",
       "name": "ButterDocs",
       "originalIcon": "ButterDocs.png"
@@ -650,5 +655,5 @@
   ],
   "styleVersion": 1,
   "theme": "gruvbox",
-  "generator": "Antigravity CLI (agy)"
+  "generator": "Antigravity CLI (agy) and Codex"
 }

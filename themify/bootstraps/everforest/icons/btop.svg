@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Btop</title>
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#2d353b"/>
+      <stop offset="1" stop-color="#21272c"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#475258" stroke-width="3"/>
+  <path fill="#e67e80" fill-rule="evenodd" d="M80 67h84v13h12v15h13v30h-13v23h13v31h-13v17h-12v12H80z M107 96h41v26h-41z M107 151h41v27h-41z"/>
+  <path fill="#7fbbb3" fill-rule="evenodd" d="M67 48h84v14h13v15h13v30h-13v24h13v30h-13v16h-13v14H67z M94 77h41v26H94z M94 132h41v27H94z"/>
+</svg>

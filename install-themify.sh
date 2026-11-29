@@ -28,5 +28,5 @@ else
   echo 'Omarchy command missing; menu saved, but theme hook was not installed.' >&2
 fi
 themify bootstrap import --yes --json
-echo 'Installed Themify. Open the Omarchy menu → Themify (or Super+Space → Themify).'
+echo 'Installed Themify. Search for Themify in the Omarchy menu or app launcher.'
 echo 'Bundled artwork is cached automatically. Themify asks before applying icons or calling an AI.'

@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'floating-desktop'))
@@ -148,6 +149,56 @@ class DesktopRefinementsTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):refine.apply(refine.build_changes(base,state,False,True),base,state,False,True,run)
             self.assertEqual((hypr/'bindings.lua').read_bytes(),original)
             self.assertFalse((hypr/'omarchyutils-window-cycle.lua').exists())
+
+    def test_window_scale_help_is_independent_of_display_scale_and_rounding(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            hypr = self.fixture(base)
+            state = base/'.local/state/omarchyutils'
+            for display_scale, rounding in [(False, None), (True, 5)]:
+                changes = {
+                    path: content.decode()
+                    for path, content, _ in refine.build_changes(
+                        base, state, False, False, display_scale=display_scale, rounding=rounding
+                    )
+                }
+                bindings = changes[hypr/'bindings.lua']
+                self.assertEqual(bindings.count('non_consuming = true'), 2)
+                self.assertIn('Increase window content scale', bindings)
+                self.assertIn('Decrease window content scale', bindings)
+                self.assertEqual('omarchy hyprland monitor scaling up' in bindings, display_scale)
+                main = changes[hypr/'hyprland.lua']
+                self.assertEqual('rounding = 5' in main, rounding == 5)
+                self.assertIn('tap_to_click = true, tap_button_map = "lrm"', main)
+                self.assertIn('if hl.get_config("input.natural_scroll") then', main)
+
+    def test_vesktop_keeps_launcher_ids_and_rewires_direct_discord_bindings(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            hypr = self.fixture(home)
+            data = home/'.local/share'
+            system = home/'system'
+            apps = data/'applications'
+            apps.mkdir(parents=True)
+            (system/'applications').mkdir(parents=True)
+            discord = apps/'Discord.desktop'
+            discord.write_text('[Desktop Entry]\nType=Application\nName=Discord\nExec=discord\nIcon=discord\n'
+                               '\n[Desktop Action example]\nExec=example\n')
+            (system/'applications/vesktop.desktop').write_text(
+                '[Desktop Entry]\nType=Application\nName=Vesktop\nExec=vesktop %U\nIcon=vesktop\n')
+            (hypr/'bindings.lua').write_text(
+                'o.bind("SUPER + D", "Discord", "discord")\n'
+                'o.bind("SUPER + E", "Discord", o.launch_webapp("https://discord.com/channels/@me"))\n'
+                'o.bind("SUPER + X", "discord", "example")\n')
+            with patch.dict('os.environ', {'XDG_DATA_HOME': str(data), 'XDG_DATA_DIRS': str(system)}):
+                launchers = {path: content.decode() for path, content, _ in refine.vesktop_launchers(home)}
+            self.assertIn('Icon=discord', launchers[apps/'vesktop.desktop'])
+            self.assertIn('Exec=vesktop %U', launchers[discord])
+            self.assertIn('[Desktop Action example]\nExec=example', launchers[discord])
+            changes = dict((path, content.decode()) for path, content, _ in refine.build_changes(
+                home, home/'.local/state', False, False, vesktop=True))
+            self.assertEqual(changes[hypr/'bindings.lua'].count('uwsm-app -- vesktop'), 2)
+            self.assertIn('o.bind("SUPER + X", "discord", "example")', changes[hypr/'bindings.lua'])
 
     def test_interrupted_reload_also_restores_config(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -96,7 +96,7 @@ int generate(const Paths &paths, bool json, int limit, bool apply, const QString
     const Status status = themeStatus(paths, slug);
     if (!status.theme.valid)
         return fail(tr("No current Omarchy theme was found."), json);
-    QList<App> pending = missingApps(paths, status.theme, libraryApps(paths, status.theme));
+    QList<App> pending = missingApps(paths, status.theme, libraryApps(paths, status.theme), true);
     if (!id.isEmpty()) {
         pending.clear();
         for (const App &app : libraryApps(paths, status.theme)) if (app.id == id) pending << app;
@@ -210,7 +210,7 @@ int runCli(const QStringList &arguments, const Paths &initialPaths) {
     const QString directory = takeOption("--directory");
     const QString choice = takeOption("--provider");
     if (!choice.isEmpty()) {
-        if (!QStringList{"default", "claude", "agy"}.contains(choice)) return fail("Unknown AI provider.", json), 2;
+        if (!QStringList{"default", "claude", "agy", "codex"}.contains(choice)) return fail("Unknown AI provider.", json), 2;
         paths.providerOverride = choice;
     }
     if (command == "bootstrap") {
@@ -284,7 +284,7 @@ int runCli(const QStringList &arguments, const Paths &initialPaths) {
     if (command == "generate")
         return generate(paths, json, limit, apply, slug, id);
     if (command == "apply") {
-        const ActivationResult result = applyIcons(paths, {}, partial);
+        const ActivationResult result = applyIcons(paths, {}, partial, id);
         return finishActivation(result, json, tr("%1 apps now use %2 icons.").arg(result.applied).arg(result.theme));
     }
     return finishActivation(restoreOriginals(paths), json,

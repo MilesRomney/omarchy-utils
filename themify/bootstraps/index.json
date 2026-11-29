@@ -4,118 +4,118 @@
   "themes": [
     {
       "theme": "catppuccin",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "catppuccin-latte",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "ethereal",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "everforest",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "flexoki-light",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "gruvbox",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "hackerman",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "jade-horse",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "kanagawa",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "last-horizon",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "lumon",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "lupine",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "matte-black",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "miasma",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "nord",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "retro-82",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "ristretto",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "rose-pine",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "solitude",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "starship",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "tokyo-night",
-      "icons": 129,
-      "generator": "Claude Code CLI"
+      "icons": 132,
+      "generator": "Claude Code CLI and Codex"
     },
     {
       "theme": "vantablack",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     },
     {
       "theme": "white",
-      "icons": 129,
-      "generator": "Antigravity CLI (agy)"
+      "icons": 130,
+      "generator": "Antigravity CLI (agy) and Codex"
     }
   ]
 }

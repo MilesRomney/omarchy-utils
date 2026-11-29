@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#2c2525"/>
+      <stop offset="1" stop-color="#211b1b"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#f38d70"/>
+      <stop offset="1" stop-color="#fd6883"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#plate)" stroke="#403e41" stroke-width="3"/>
+  <path fill="#181414" fill-rule="evenodd" d="M81 67H164V94H179V127H164V153H179V186H164V206H81Z M107 94V120H149V94Z M107 153V179H149V153Z"/>
+  <path fill="url(#mark)" fill-rule="evenodd" d="M73 54H156V84H170V114H156V144H170V174H156V195H73Z M100 84V114H141V84Z M100 144V165H141V144Z"/>
+  <path fill="#181414" opacity="0.19" d="M73 84H100V114H73Z M73 144H100V165H73Z M156 114H170V114H156Z M73 181H156V195H73Z"/>
+</svg>

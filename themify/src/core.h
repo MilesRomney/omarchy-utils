@@ -38,6 +38,7 @@ struct Paths {
     QString bootstrap;       // portable bundled artwork root
     QStringList themeRoots;
     QString agy;
+    QString codex;
     QString providerOverride; // per-command choice; never persisted
     QString claude;          // overrides the claude executable
     QString launcherHides;   // Omarchy's visible-app exclusions; empty in isolated fixtures
@@ -101,6 +102,7 @@ struct Inventory {
     QStringList warnings;
 };
 Inventory inventory(const Paths &paths, const ThemeInfo &theme);
+QString artworkId(const QString &desktopId);
 
 // Per-theme artwork. An icon counts as cached once its .json sidecar exists and
 // matches the app's fingerprint; the sidecar is written last, so a crash
@@ -110,11 +112,13 @@ public:
     ThemeCache(const Paths &paths, const ThemeInfo &theme);
 
     QString directory() const { return m_directory; }
+    QString artworkKey(const QString &id) const;
     QString iconPath(const QString &id) const;
     bool has(const App &app) const;
     bool store(const App &app, const QByteArray &svg, const QImage &image, QString *error) const;
 
 private:
+    QString iconPathForKey(const QString &key) const;
     QString m_directory;
     QJsonObject m_themeRecord;
 };
@@ -155,7 +159,8 @@ struct ActivationResult {
 // user overrides in desktopDirs[0]. expectedCacheKey guards against the theme
 // having moved on since the caller looked; allowPartial permits activating
 // when some apps have no artwork yet.
-ActivationResult applyIcons(const Paths &paths, const QString &expectedCacheKey, bool allowPartial);
+ActivationResult applyIcons(const Paths &paths, const QString &expectedCacheKey, bool allowPartial,
+                            const QString &desktopId = {});
 ActivationResult restoreOriginals(const Paths &paths);
 
 struct Status {

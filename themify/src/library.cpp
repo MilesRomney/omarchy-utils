@@ -90,16 +90,19 @@ QList<ThemeInfo> availableThemes(const Paths &paths) {
 QList<App> libraryApps(const Paths &paths, const ThemeInfo &theme) {
     QList<App> apps = inventory(paths, theme).apps;
     QSet<QString> known;
-    for (const App &app : apps) known.insert(app.id);
+    for (const App &app : apps) known.insert(artworkId(app.id));
     const ThemeCache cache(paths, theme);
     for (const QString &file : QDir(cache.directory()).entryList({"*.json"}, QDir::Files, QDir::Name)) {
         if (file == "theme.json") continue;
         const QJsonObject record = object(cache.directory() + "/" + file);
         App app = portableApp(record);
         app.fingerprint = record.value("fingerprint").toString();
-        if (!safe(app.id) || file != app.id + ".json" || known.contains(app.id) || !cache.has(app)) continue;
+        if (!safe(app.id) || file != app.id + ".json" || known.contains(artworkId(app.id))
+            || cache.artworkKey(app.id) != app.id || !cache.has(app)) continue;
         // A cached drawing is a useful reference if the application is absent.
         app.iconFile = cache.iconPath(app.id);
+        app.id = artworkId(app.id);
+        if (app.id == "discord") app.name = "Discord";
         apps << app; known.insert(app.id);
     }
     std::sort(apps.begin(), apps.end(), [](const App &a, const App &b) {
@@ -108,10 +111,16 @@ QList<App> libraryApps(const Paths &paths, const ThemeInfo &theme) {
     });
     return apps;
 }
-QList<App> missingApps(const Paths &paths, const ThemeInfo &theme, const QList<App> &apps) {
+QList<App> missingApps(const Paths &paths, const ThemeInfo &theme, const QList<App> &apps, bool onePerArtwork) {
     QList<App> missing;
     const ThemeCache cache(paths, theme);
-    for (const App &app : apps) if (!cache.has(app)) missing << app;
+    QSet<QString> requested;
+    for (const App &app : apps) {
+        const QString key = artworkId(app.id);
+        if ((onePerArtwork && requested.contains(key)) || cache.has(app)) continue;
+        requested.insert(key);
+        missing << app;
+    }
     return missing;
 }
 bool importBootstrap(const Paths &paths, const ThemeInfo &theme, int *imported, QString *error) {
@@ -123,10 +132,22 @@ bool importBootstrap(const Paths &paths, const ThemeInfo &theme, int *imported, 
     QHash<QString, App> installed;
     for (const App &app : inventory(paths, theme).apps) installed.insert(app.id, app);
     const ThemeCache cache(paths, theme);
-    for (const auto &entry : b.value("icons").toArray()) {
+    const auto entries = b.value("icons").toArray();
+    const bool hasDiscord = std::any_of(entries.begin(), entries.end(), [](const QJsonValue &entry) {
+        return entry.toObject().value("id").toString() == "discord";
+    });
+    for (const auto &entry : entries) {
         const QJsonObject record = entry.toObject();
         App app = portableApp(record);
         if (!safe(app.id)) { *error = "Invalid bundled icon ID."; return false; }
+        if (artworkId(app.id) == "discord") {
+            if ((hasDiscord && app.id != "discord") || cache.has(app)) continue;
+            const QByteArray svg = readFile(bundleDir(paths, theme) + "/icons/" + app.id + ".svg").value_or(QByteArray());
+            const QImage image = renderSvg(svg, IconSize, error);
+            if (image.isNull() || !cache.store(app, svg, image, error)) return false;
+            ++*imported;
+            continue;
+        }
         if (installed.contains(app.id)) app = installed.value(app.id);
         // Never replace the user's own drawing, including an older revision.
         const QString sidecar = cache.directory() + "/" + app.id + ".json";
@@ -161,11 +182,13 @@ bool exportBootstrap(const Paths &paths, const ThemeInfo &theme, const QString &
         const QJsonObject record = object(cache.directory() + "/" + file);
         App app = portableApp(record);
         app.fingerprint = record.value("fingerprint").toString();
-        if (!safe(app.id) || file != app.id + ".json" || !cache.has(app)) continue;
+        if (!safe(app.id) || file != app.id + ".json" || cache.artworkKey(app.id) != app.id || !cache.has(app)) continue;
         const QByteArray svg = readFile(cache.directory() + "/" + app.id + ".svg").value_or(QByteArray());
         const QImage image = renderSvg(svg, IconSize, error);
         if (image.isNull()) return false;
         const auto png = readFile(cache.iconPath(app.id));
+        app.id = artworkId(app.id);
+        if (app.id == "discord") app.name = "Discord";
         if (!png || !writeAtomic(destination + "/icons/" + app.id + ".svg", svg, error)
             || !writeAtomic(destination + "/icons/" + app.id + ".png", *png, error)) return false;
         // No absolute paths or host-specific original fingerprints are shipped.

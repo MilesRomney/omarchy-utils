@@ -19,9 +19,9 @@ zero only on success. Discover the installed CLI with `themify --help`.
 | `themify status --json` | Current theme, resolved AI, cache counts and activation. Read-only. |
 | `themify inventory --json` | Installed apps, original references and cache state. Read-only. |
 | `themify library --json` | Available themes. Read-only. |
-| `themify generate --yes [--theme SLUG] [--provider default\|claude\|agy] [--limit N] [--apply] --json` | Generate missing artwork. |
+| `themify generate --yes [--theme SLUG] [--provider default\|claude\|agy\|codex] [--limit N] [--apply] --json` | Generate missing artwork. |
 | `themify generate --yes --theme SLUG --id APP --provider agy --json` | Regenerate one icon even when cached. |
-| `themify apply --yes [--partial] --json` | Use cached artwork for the current desktop theme. |
+| `themify apply --yes [--partial \| --id APP] --json` | Use cached artwork for the current desktop theme. |
 | `themify restore --yes --json` | Restore originals; keep artwork libraries. |
 | `themify bootstrap import --yes [--theme SLUG] --json` | Seed missing artwork from matching bundles without AI calls. |
 | `themify bootstrap export --yes --theme SLUG --directory PATH --json` | Export portable SVGs, PNGs and theme metadata. |
@@ -33,7 +33,7 @@ Proceed under existing authorization; request confirmation only when spending or
 activation has not already been authorized. `--yes` records that decision.
 
 Themify's saved AI choice is separate from Omarchy's global default. `--provider`
-overrides only one command; both providers retain their configured CLI model.
+overrides only one command. Themify uses the default model for each CLI invocation.
 `--theme` targets a library without switching the desktop. `--apply` is restricted
 to the current desktop palette. A failed regeneration preserves the old drawing.
 `--id` is a desktop ID without `.desktop`, which may contain spaces; pass it as one

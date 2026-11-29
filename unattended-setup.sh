@@ -21,7 +21,7 @@ echo ""
 echo "  1. Configure networking for a static IP, and set up SSH access"
 echo "  2. Install additional packages through the pacman package manager"
 echo "  3. Manage keybindings"
-echo "  4. Reverse mouse scroll wheel direction (natural scrolling)"
+echo "  4. Reverse mouse wheel and touchpad scroll direction (natural scrolling)"
 echo "  5. Configure Neovim arrow-key line wrapping"
 echo "  6. Configure disk auto-decryption on boot (with options for mitigating security risk)"
 echo "  7. Configure headless boot (boot to text console; GUI launches on demand)"
@@ -612,9 +612,9 @@ hypr_enable_natural_scroll() {
     {
         printf '%s\n' "$start_marker"
         if [[ "$style" == lua ]]; then
-            printf 'hl.config({ input = { natural_scroll = true } })\n'
+            printf 'hl.config({ input = { natural_scroll = true, touchpad = { natural_scroll = true } } })\n'
         else
-            printf 'input {\n  natural_scroll = true\n}\n'
+            printf 'input {\n  natural_scroll = true\n  touchpad {\n    natural_scroll = true\n  }\n}\n'
         fi
         printf '%s\n' "$end_marker"
     } >> "$tmp_file"
@@ -631,7 +631,7 @@ hypr_enable_natural_scroll() {
         return 1
     fi
 
-    echo "✓ Reversed mouse scroll wheel direction in $target"
+    echo "✓ Reversed mouse wheel and touchpad scroll direction in $target"
 }
 
 setup_wifi_profile_uuid() {
@@ -991,27 +991,25 @@ fi
 # ============================================
 
 echo ""
-read -p "Would you like to reverse the mouse scroll wheel direction (natural scrolling)? [y/N]: " REVERSE_SCROLL
+read -p "Would you like to reverse mouse wheel and touchpad scroll direction (natural scrolling)? [y/N]: " REVERSE_SCROLL
 REVERSE_SCROLL=${REVERSE_SCROLL:-N}
 
 if [[ "$REVERSE_SCROLL" =~ ^[Yy]$ ]]; then
     echo ""
     echo "=== Mouse Scroll Direction ==="
     echo ""
-    echo "This enables Hyprland natural scrolling for the mouse wheel, so the"
-    echo "content follows the wheel instead of the scrollbar (macOS-style)."
-    echo "Touchpad scrolling is left at Omarchy's default."
+    echo "This enables Hyprland natural scrolling for the mouse wheel and touchpad."
     echo ""
 
     USER_HOME=$(eval echo ~$PRIMARY_USER)
     if hypr_enable_natural_scroll "$USER_HOME" "$PRIMARY_USER"; then
-        echo "  Content will now move in the same direction as the scroll wheel."
+        echo "  Natural scrolling enabled for the mouse wheel and touchpad."
     else
-        echo "⚠ Mouse scroll direction was not changed."
+        echo "⚠ Scroll direction was not changed."
         REVERSE_SCROLL="N"
     fi
 else
-    echo "Mouse scroll direction left at the default."
+    echo "Scroll direction left at the default."
 fi
 
 # ============================================
@@ -1943,7 +1941,7 @@ if [[ "$SWAP_KEYS" =~ ^[Yy]$ ]]; then
     echo "  ✓ Keybindings swapped (SUPER ↔ ALT)"
 fi
 if [[ "$REVERSE_SCROLL" =~ ^[Yy]$ ]]; then
-    echo "  ✓ Mouse scroll wheel reversed (natural scrolling)"
+    echo "  ✓ Mouse wheel and touchpad scrolling reversed (natural scrolling)"
 fi
 if [[ "$CONFIGURE_NVIM" =~ ^[Yy]$ ]]; then
     echo "  ✓ Neovim arrow-key behavior configured"

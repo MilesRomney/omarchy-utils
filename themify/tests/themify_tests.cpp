@@ -197,16 +197,17 @@ private slots:
         Sandbox box;
         box.addApp("visible");
         box.addApp("hidden-by-omarchy");
+        box.addApp("btop");
         write(box.packaged("with-args"), Sandbox::entry("Launchable", "x",
             "TryExec=" + QCoreApplication::applicationFilePath().toUtf8() + " --some-argument\n"));
         write(box.packaged("missing-program"), Sandbox::entry("Missing", "x", "TryExec=themify-nonexistent-fixture-program\n"));
         box.paths.launcherHides = box.dir.path() + "/launcher.hides";
-        write(box.paths.launcherHides, "# Fixture exclusions\nhidden-by-omarchy.desktop\n");
+        write(box.paths.launcherHides, "# Fixture exclusions\nhidden-by-omarchy.desktop\nbtop\n");
         const auto found = inventory(box.paths, readTheme(box.paths));
         QStringList ids;
         for (const auto &app : found.apps) ids << app.id;
         ids.sort();
-        QCOMPARE(ids, QStringList({"visible", "with-args"}));
+        QCOMPARE(ids, QStringList({"btop", "visible", "with-args"}));
     }
 
     void desktopIconEditTouchesOnlyTheMainIconLine() {
@@ -747,10 +748,10 @@ private slots:
     void unsupportedDefaultAiIsReportedAndNothingRuns() {
         Sandbox box;
         box.addApp("alpha");
-        write(box.paths.omarchyConfig + "/defaults/agent", "codex\n");
+        write(box.paths.omarchyConfig + "/defaults/agent", "imaginary\n");
         Generator::Summary summary = box.generate();
         QCOMPARE(summary.outcome, Generator::Outcome::Failed);
-        QVERIFY2(summary.error.contains("codex"), qPrintable(summary.error));
+        QVERIFY2(summary.error.contains("imaginary"), qPrintable(summary.error));
         QVERIFY(!readProvider(box.paths).supported);
 
         QFile::remove(box.paths.omarchyConfig + "/defaults/agent");
@@ -1055,6 +1056,39 @@ print((root/'agy-response.json').read_text())
         QCOMPARE(read(box.paths.omarchyConfig + "/defaults/agent"), QByteArray("claude\n"));
     }
 
+    void codexUsesTheOmarchyDefaultAndAcceptsStructuredSvg() {
+        Sandbox box; box.addApp("alpha");
+        write(box.paths.omarchyConfig + "/defaults/agent", "codex\n");
+        box.paths.codex = box.fake + "/codex";
+        write(box.paths.codex, R"PY(#!/usr/bin/python3
+import json, sys
+from pathlib import Path
+args = sys.argv[1:]
+assert args[0] == 'exec' and args[-1] == '-'
+assert args[args.index('--sandbox') + 1] == 'read-only'
+assert json.loads(Path(args[args.index('--output-schema') + 1]).read_text())['required'] == ['icons']
+assert Path(args[args.index('--image') + 1]).read_bytes().startswith(b'\x89PNG')
+assert 'id: alpha' in sys.stdin.read()
+print(Path(__file__).with_name('codex-response.json').read_text())
+)PY");
+        QFile::setPermissions(box.paths.codex, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+        write(box.fake + "/codex-response.json", QJsonDocument(QJsonObject{{"icons", QJsonArray{icon("alpha")}}}).toJson());
+        QCOMPARE(readProvider(box.paths).name, QString("codex"));
+        Generator generator(box.paths);
+        bool finished = false;
+        Generator::Summary summary;
+        connect(&generator, &Generator::finished, [&](const Generator::Summary &value) {
+            summary = value;
+            finished = true;
+        });
+        QString error;
+        const auto theme = readTheme(box.paths);
+        QVERIFY(generator.start(inventory(box.paths, theme).apps, theme, &error));
+        QTRY_VERIFY_WITH_TIMEOUT(finished, 10000);
+        QVERIFY2(summary.ok(), qPrintable(summary.error));
+        QCOMPARE(summary.generated, 1);
+    }
+
     void antigravityRepliesRequireSuccessfulCompletion() {
         QHash<QString, QString> svgs; QString error;
         const QJsonObject body{{"icons", QJsonArray{icon("alpha")}}};
@@ -1066,6 +1100,87 @@ print((root/'agy-response.json').read_text())
         const QByteArray waiting = QJsonDocument(QJsonObject{{"status", "WAITING"}, {"structured_output", body}}).toJson();
         QVERIFY(!parseProviderResponse(waiting, {"alpha"}, &svgs, &error));
         QVERIFY(error.contains("WAITING"));
+    }
+
+    void discordClientsShareArtworkAndKeepTheirOwnLaunchers() {
+        Sandbox box;
+        const QStringList ids{"Discord", "WebCord", "vesktop", "dev.vencord.Vesktop"};
+        for (const QString &id : ids) box.addApp(id);
+        const ThemeInfo theme = readTheme(box.paths);
+        const ThemeCache cache(box.paths, theme);
+        const QString dir = cache.directory();
+        QString error;
+        const QImage png = renderSvg(GoodSvg, IconSize, &error);
+        QVERIFY2(!png.isNull(), qPrintable(error));
+        // Older caches can contain only a Vesktop drawing.
+        write(dir + "/vesktop.json", R"({"id":"vesktop","name":"Vesktop","fingerprint":"old"})");
+        write(dir + "/vesktop.svg", GoodSvg);
+        QVERIFY(png.save(dir + "/vesktop.png"));
+
+        QCOMPARE(readStatus(box.paths).cached(), ids.size());
+        QCOMPARE(libraryApps(box.paths, theme).size(), ids.size());
+        const auto firstApply = applyIcons(box.paths, theme.cacheKey, false);
+        QVERIFY2(firstApply.ok, qPrintable(firstApply.error));
+        QCOMPARE(firstApply.applied, ids.size());
+        for (const QString &id : ids)
+            QCOMPARE(desktopValue(read(box.user(id)), "Icon"), dir + "/vesktop.png");
+
+        const auto app = inventory(box.paths, theme).apps.first();
+        const QByteArray newSvg = QByteArray(GoodSvg).replace("#112233", "#998877");
+        QVERIFY(cache.store(app, newSvg, renderSvg(newSvg, IconSize, &error), &error));
+        const QString shared = cache.iconPath("WebCord");
+        QVERIFY(shared.startsWith(dir + "/discord-"));
+        QVERIFY(applyIcons(box.paths, theme.cacheKey, false).ok);
+        for (const QString &id : ids)
+            QCOMPARE(desktopValue(read(box.user(id)), "Icon"), shared);
+
+        const QString out = box.dir.path() + "/bundle/tokyo";
+        QVERIFY(exportBootstrap(box.paths, theme, out, &error));
+        QCOMPARE(read(out + "/icons/discord.svg"), newSvg);
+        QVERIFY(!QFileInfo::exists(out + "/icons/vesktop.svg"));
+        QVERIFY(restoreOriginals(box.paths).ok);
+        for (const QString &id : ids) QVERIFY(!QFileInfo::exists(box.user(id)));
+
+        Sandbox target;
+        target.addApp("io.github.spacingbat3.webcord");
+        target.paths.bootstrap = box.dir.path() + "/bundle";
+        int imported = 0;
+        QVERIFY(importBootstrap(target.paths, readTheme(target.paths), &imported, &error));
+        QCOMPARE(imported, 1);
+        QCOMPARE(readStatus(target.paths).cached(), 1);
+    }
+
+    void generatesOnceForSeveralDiscordClients() {
+        Sandbox box;
+        box.addApp("Discord");
+        box.addApp("vesktop");
+        box.addApp("WebCord");
+        const auto result = box.generate();
+        QVERIFY2(result.ok(), qPrintable(result.error));
+        QCOMPARE(result.requested, 1);
+        QCOMPARE(result.generated, 1);
+        QCOMPARE(readStatus(box.paths).cached(), 3);
+    }
+
+    void targetedApplyKeepsOtherLauncherIcons() {
+        Sandbox box;
+        box.addApp("Discord");
+        box.addApp("editor");
+        box.addApp("vesktop");
+        QVERIFY(box.generate().ok());
+        const ThemeInfo theme = readTheme(box.paths);
+        QVERIFY(applyIcons(box.paths, theme.cacheKey, false, "editor").ok);
+        const QByteArray editorLauncher = read(box.user("editor"));
+        const auto applied = applyIcons(box.paths, theme.cacheKey, false, "vesktop");
+        QVERIFY2(applied.ok, qPrintable(applied.error));
+        QCOMPARE(applied.applied, 1);
+        QCOMPARE(read(box.user("editor")), editorLauncher);
+        QVERIFY(!QFileInfo::exists(box.user("Discord")));
+        QVERIFY(QFileInfo::exists(box.user("vesktop")));
+        QCOMPARE(box.active().value("icons").toObject().size(), 2);
+        QVERIFY(restoreOriginals(box.paths).ok);
+        QVERIFY(!QFileInfo::exists(box.user("editor")));
+        QVERIFY(!QFileInfo::exists(box.user("vesktop")));
     }
 
     void portableBootstrapImportsWithoutAiAndPreservesCustomDrawings() {

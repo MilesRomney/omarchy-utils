@@ -34,12 +34,12 @@ const char *Usage =
     "  inventory --json          Every visible app and its original icon (read-only)\n"
     "  generate --yes [--limit N] [--apply] --json\n"
     "                            Generate missing icons with Omarchy's default AI\n"
-    "  apply --yes [--partial] --json\n"
+    "  apply --yes [--partial | --id APP] --json\n"
     "                            Use the cached icons for the current theme\n"
     "  restore --yes --json      Put the original icons back; caches are kept\n"
     "  bootstrap import|export --yes [--theme SLUG] [--directory PATH] --json\n"
     "  library --json            List available themes\n"
-    "  generate also accepts --theme SLUG --provider default|claude|agy --id APP\n"
+    "  generate also accepts --theme SLUG --provider default|claude|agy|codex --id APP\n"
     "  skill install             Install the bundled agent skill\n";
 
 // One window at a time: a second launch, such as the theme hook firing again

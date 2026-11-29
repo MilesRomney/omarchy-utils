@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Add Themify to Omarchy's JSONC menu without rewriting other entries/comments."""
+"""Remove the legacy Themify menu row now supplied by the desktop launcher."""
 import json
 import os
 from pathlib import Path
-import re
 import shutil
 import sys
 import tempfile
@@ -12,7 +11,7 @@ import time
 ENTRY = {"icon": "󰏘", "label": "Themify", "description": "Theme icon library", "action": "uwsm-app -- themify open"}
 
 
-def jsonc(text):
+def jsonc(text, strip_trailing=True):
     # Keep offsets intact, including inside strings that contain URLs or //.
     chars = list(text)
     i = 0
@@ -43,6 +42,8 @@ def jsonc(text):
             continue
         i += 1
     clean = ''.join(chars)
+    if not strip_trailing:
+        return clean
     quoted = False
     i = 0
     while i < len(chars):
@@ -69,17 +70,18 @@ def updated(text):
     data = json.loads(clean)
     if not isinstance(data, dict):
         raise ValueError('Omarchy menu extensions must be an object')
-    if data.get('themify') == ENTRY:
+    if data.get('themify') != ENTRY:
         return text
-    encoded = json.dumps(ENTRY, ensure_ascii=False, separators=(',', ':'))
     decoder = json.JSONDecoder()
-    start = clean.index('{') + 1
-    pos = start
+    separators = jsonc(text, strip_trailing=False)
+    pos = clean.index('{') + 1
+    previous_comma = None
     while pos < len(clean):
-        while pos < len(clean) and (clean[pos].isspace() or clean[pos] == ','):
+        while clean[pos].isspace():
             pos += 1
         if clean[pos] == '}':
             break
+        key_start = pos
         key, pos = decoder.raw_decode(clean, pos)
         while clean[pos].isspace():
             pos += 1
@@ -88,11 +90,22 @@ def updated(text):
         pos += 1
         while clean[pos].isspace():
             pos += 1
-        value_start = pos
         _, pos = decoder.raw_decode(clean, pos)
+        after_value = pos
+        while separators[pos].isspace():
+            pos += 1
         if key == 'themify':
-            return text[:value_start] + encoded + text[pos:]
-    return text[:start] + '\n  "themify":' + encoded + (',' if data else '') + '\n' + text[start:]
+            # Remove the separator independently so intervening comments survive.
+            if separators[pos] == ',':
+                return text[:key_start] + text[after_value:pos] + text[pos+1:]
+            before = text[:key_start]
+            if previous_comma is not None:
+                before = before[:previous_comma] + before[previous_comma+1:]
+            return before + text[after_value:]
+        if clean[pos] == ',':
+            previous_comma = pos
+            pos += 1
+    return text
 
 
 def install(path):
@@ -122,4 +135,4 @@ if __name__ == '__main__':
         install(root / 'omarchy/extensions/omarchy-menu.jsonc')
     except (OSError, ValueError) as error:
         sys.exit('Themify menu installation failed: ' + str(error))
-    print('Themify is available in the Omarchy menu.')
+    print('Themify is available through its desktop launcher.')

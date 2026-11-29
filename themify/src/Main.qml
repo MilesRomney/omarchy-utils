@@ -86,7 +86,8 @@ ApplicationWindow {
     readonly property var providerModel: [
         { text: qsTr("Omarchy default"), value: "default" },
         { text: "Claude", value: "claude" },
-        { text: "Antigravity", value: "agy" }
+        { text: "Antigravity", value: "agy" },
+        { text: "Codex", value: "codex" }
     ]
 
     readonly property int providerIndex: {
