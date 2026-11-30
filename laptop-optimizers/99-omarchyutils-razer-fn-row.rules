@@ -1,0 +1,23 @@
+# Razer Blade Stealth (late 2020), built-in keyboard only.
+# The keyboard emits ordinary F-key usages without Fn and consumer usages
+# with Fn. Swap the labelled audio, media and brightness pairs in evdev.
+SUBSYSTEM!="input", GOTO="omarchyutils_razer_fn_end"
+KERNEL!="event*", GOTO="omarchyutils_razer_fn_end"
+ACTION!="add|change", GOTO="omarchyutils_razer_fn_end"
+ATTRS{idVendor}=="1532", ATTRS{idProduct}=="0259", GOTO="omarchyutils_razer_fn_map"
+GOTO="omarchyutils_razer_fn_end"
+
+LABEL="omarchyutils_razer_fn_map"
+ATTR{device/phys}=="*/input[01]", \
+  ENV{KEYBOARD_KEY_7003a}="mute", ENV{KEYBOARD_KEY_7003b}="volumedown", ENV{KEYBOARD_KEY_7003c}="volumeup", \
+  ENV{KEYBOARD_KEY_7003e}="previoussong", ENV{KEYBOARD_KEY_7003f}="playpause", ENV{KEYBOARD_KEY_70040}="nextsong", \
+  ENV{KEYBOARD_KEY_70041}="brightnessdown", ENV{KEYBOARD_KEY_70042}="brightnessup", \
+  ENV{KEYBOARD_KEY_70043}="kbdillumdown", ENV{KEYBOARD_KEY_70044}="kbdillumup", RUN{builtin}+="keyboard"
+
+ATTR{device/phys}=="*/input1", \
+  ENV{KEYBOARD_KEY_c00e2}="f1", ENV{KEYBOARD_KEY_c00ea}="f2", ENV{KEYBOARD_KEY_c00e9}="f3", \
+  ENV{KEYBOARD_KEY_c00b6}="f5", ENV{KEYBOARD_KEY_c00cd}="f6", ENV{KEYBOARD_KEY_c00b5}="f7", \
+  ENV{KEYBOARD_KEY_c0070}="f8", ENV{KEYBOARD_KEY_c006f}="f9", \
+  ENV{KEYBOARD_KEY_c007a}="f10", ENV{KEYBOARD_KEY_c0079}="f11"
+
+LABEL="omarchyutils_razer_fn_end"
