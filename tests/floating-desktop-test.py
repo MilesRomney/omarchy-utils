@@ -172,6 +172,28 @@ class DesktopRefinementsTests(unittest.TestCase):
                 self.assertIn('tap_to_click = true, tap_button_map = "lrm"', main)
                 self.assertIn('if hl.get_config("input.natural_scroll") then', main)
 
+    def test_htop_and_btop_menu_changes_share_one_preserved_jsonc_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            self.fixture(home)
+            menu = home/'.config/omarchy/extensions/omarchy-menu.jsonc'
+            menu.parent.mkdir(parents=True)
+            menu.write_text('''{
+  // Preserve my menu entry
+  "btop": {"label": "BTOP", "action": "omarchy-launch-tui btop"},
+}
+''')
+            def changes():
+                return [content for path, content, _ in refine.build_changes(
+                    home, home/'.local/state', False, False, btop=True, htop=True) if path == menu]
+            content, = changes()
+            self.assertIn(b'// Preserve my menu entry', content)
+            self.assertIn(b'"label": "Btop"', content)
+            self.assertIn(b'"label": "Htop"', content)
+            self.assertIn(b'"action": "omarchy-launch-tui htop"', content)
+            menu.write_bytes(content)
+            self.assertEqual(changes(), [])
+
     def test_vesktop_keeps_launcher_ids_and_rewires_direct_discord_bindings(self):
         with tempfile.TemporaryDirectory() as temporary:
             home = Path(temporary)
