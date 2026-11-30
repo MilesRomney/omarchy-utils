@@ -10,6 +10,8 @@ and backs up changed files before reloading Hyprland/the shell.
   `dock.squareBottomCorners` to `false` in `~/.config/omarchy/shell.json` to
   use that radius on the bottom corners too. Standard icons use the theme
   accent, and Themify artwork keeps its own colors.
+- The dock shows running apps across regular workspaces plus minimized windows.
+  An accent dot under an icon indicates an open window.
 - SUPER+TAB cycles the current workspace's windows in stable order.
 - SUPER+grave cycles windows of the same app across workspaces. These replace
   Omarchy's default next-workspace and Quake-console bindings.

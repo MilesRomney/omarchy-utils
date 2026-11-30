@@ -544,6 +544,17 @@ PanelWindow {
       Behavior on scale { NumberAnimation { duration: Style.duration(120); easing.type: Easing.OutCubic } }
     }
 
+    Rectangle {
+      visible: appSlot.windowCount > 0
+      width: Math.max(4, Style.spacing.xxs)
+      height: width
+      radius: width / 2
+      color: Commons.Color.accent
+      x: Math.round((appSlot.width - width) / 2) + (window.vertical ? 0 : appSlot.displayedShift)
+      y: window.iconInset + window.iconSize + Math.round((window.iconInset - height) / 2)
+        + (window.vertical ? appSlot.displayedShift : 0)
+    }
+
     // With animations off it holds still rather than spinning through
     // zero-length steps.
     SequentialAnimation {

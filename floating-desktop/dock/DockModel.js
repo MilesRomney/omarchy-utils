@@ -30,14 +30,12 @@ function pinnedIds(dockConfig, defaultsConfig) {
   return ids
 }
 
-// Only app windows on regular workspaces belong in the dock. Helpers without a
-// visible desktop entry, such as the agent window, and anything parked on a
-// special workspace, such as the scratchpad, stay out of it. A minimized window
-// always belongs, entry or not, since the dock is the only way back to it.
+// Regular workspaces contribute running apps even without a launcher.
+// Minimized windows also belong here so they can be restored from the dock.
 function isDockWindow(window) {
   if (!window || !window.key) return false
   if (window.minimized === true) return true
-  return window.hasEntry === true && window.workspaceId >= 1
+  return window.workspaceId >= 1
 }
 
 // Minimizing moves a window to this special workspace, and the dock brings it
@@ -73,8 +71,7 @@ function claimingEntryId(appId, entries) {
 
 // Pinned apps come first, in pin order, whether or not they run. Running apps
 // that are not pinned follow in the order their first window appeared. Each
-// window is { key, hasEntry, workspaceId, ... } where key is the desktop id of
-// the entry that claims it.
+// A window's key is the desktop id that claims it, or its app id.
 function buildItems(pinned, windows) {
   var items = []
   var byKey = {}

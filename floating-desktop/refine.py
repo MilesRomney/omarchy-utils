@@ -370,7 +370,8 @@ def main():
     if not match or tuple(map(int,match.groups())) < (4,5):
         parser.error('This script requires the Omarchy 4.5 Lua/shell desktop')
     explicit=args.dock or args.bindings or args.capture_session or args.display_scale or args.dock_cycle or args.vesktop or args.btop or args.rounding is not None
-    dock=args.dock if explicit else (True if args.yes else ask('Apply the floating dock styling and install Themify for theme-specific app icons?',True))
+    dock=args.dock if explicit else (True if args.yes else ask(
+        'Apply dock styling, show running apps with indicators, and install Themify for theme-specific app icons?',True))
     bindings=args.bindings if explicit else (True if args.yes else ask('Apply SUPER+TAB and SUPER+grave focus bindings and fix title-bar double-click in Floating mode?',True))
     display_scale=args.display_scale if explicit else (True if args.yes else ask('Bind ALT+CTRL+SHIFT+[-/+] to decrease/increase display scale?',True))
     dock_cycle=args.dock_cycle if explicit else (True if args.yes else ask('Bind CTRL+SHIFT+D to cycling between hidden dock, visible dock, and auto-hidden dock?',True))
@@ -402,6 +403,7 @@ def main():
     print('\nFloating desktop refinements for Omarchy '+version)
     if dock:
         print('  Dock: 95% background, no border, double-radius top corners, square bottom corners, and flush bottom placement')
+        print('  Dock: show running apps across regular workspaces with an accent dot')
         print('  Themify: install and open after the refinements finish')
     if bindings:
         print('  SUPER+TAB: current-workspace windows; SUPER+grave: same-app windows across workspaces')

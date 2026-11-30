@@ -109,10 +109,19 @@ Item {
   }
 
   function entryForAppId(appId) {
-    var entry = DesktopEntries.heuristicLookup(appId)
-    if (entry) return entry
+    var entry = DesktopEntries.byId(appId) || DesktopEntries.heuristicLookup(appId)
+    if (entry && !entry.noDisplay) return entry
+    // A visible launcher can claim a window from a hidden backend launcher,
+    // such as Discord launching Vesktop.
+    var values = DesktopEntries.applications.values
+    var match = String(appId).toLowerCase()
+    for (var i = 0; i < values.length; i++) {
+      var candidate = values[i]
+      if (!candidate.noDisplay && String(candidate.startupClass || "").toLowerCase() === match)
+        return candidate
+    }
     var id = DockModel.claimingEntryId(appId, root.terminalEntries)
-    return id ? DesktopEntries.byId(id) : null
+    return id ? DesktopEntries.byId(id) : entry
   }
 
   // A pinned app that is not installed has nothing to launch, so it is left
@@ -126,17 +135,21 @@ Item {
     var windows = []
     var toplevels = Hyprland.toplevels.values
     for (var i = 0; i < toplevels.length; i++) {
-      var toplevel = toplevels[i].wayland
-      if (!toplevel || !toplevel.appId || toplevel.parent) continue
-      var entry = root.entryForAppId(toplevel.appId)
-      var workspace = toplevels[i].workspace
+      var client = toplevels[i]
+      var toplevel = client.wayland
+      var ipc = client.lastIpcObject || ({})
+      var appId = (toplevel && toplevel.appId) || ipc.class || ipc.initialClass
+      var workspace = client.workspace
+      var minimized = !!workspace && DockModel.isMinimizedWorkspace(workspace.name)
+      if (!appId || (toplevel && toplevel.parent) || (!minimized && (ipc.mapped === false || ipc.hidden === true))) continue
+      var entry = root.entryForAppId(appId)
       windows.push({
-        key: entry ? entry.id : toplevel.appId,
-        hasEntry: !!entry && !entry.noDisplay,
+        key: entry ? entry.id : appId,
         workspaceId: workspace ? workspace.id : -1,
-        minimized: !!workspace && DockModel.isMinimizedWorkspace(workspace.name),
-        address: toplevels[i].address,
-        toplevel: toplevel
+        minimized: minimized,
+        address: client.address,
+        toplevel: toplevel,
+        client: client
       })
     }
 
@@ -244,7 +257,8 @@ Item {
     var monitor = Hyprland.focusedMonitor
     var workspaceId = monitor && monitor.activeWorkspace ? monitor.activeWorkspace.id : -1
     var index = DockModel.pickWindow(item.windows.map(function(window) {
-      return { workspaceId: window.workspaceId, minimized: window.minimized, activated: window.toplevel.activated }
+      return { workspaceId: window.workspaceId, minimized: window.minimized,
+        activated: window.toplevel ? window.toplevel.activated : window.client === Hyprland.activeToplevel }
     }), workspaceId)
     root.bringForward(item.windows[index])
   }
@@ -254,7 +268,7 @@ Item {
   function bringForward(window) {
     var address = String(window.address || "")
     if (!address) {
-      window.toplevel.activate()
+      if (window.toplevel) window.toplevel.activate()
       return
     }
     if (address.indexOf("0x") !== 0) address = "0x" + address
@@ -281,7 +295,14 @@ Item {
   function quit(item) {
     if (!item) return
     var windows = item.windows.slice()
-    for (var i = 0; i < windows.length; i++) windows[i].toplevel.close()
+    for (var i = 0; i < windows.length; i++) {
+      var window = windows[i]
+      if (window.toplevel) window.toplevel.close()
+      else if (/^(?:0x)?[0-9a-f]+$/i.test(window.address)) {
+        var address = String(window.address).replace(/^0x/i, "")
+        Util.execDetached("hyprctl dispatch " + Util.shellQuote('hl.dsp.window.close({ window = "address:0x' + address + '" })'))
+      }
+    }
   }
 
   function openApps() {
@@ -429,7 +450,8 @@ Item {
         iconTheme: root.iconTheme, themedIconCount: Object.keys(root.themedIcons).length,
         appCount: root.appLibrary ? root.appLibrary.sortedEntries("").length : 0,
         gridAppCount: appGrid.apps.length, gridOpened: appGrid.opened,
-        autohide: root.autohide, pinned: root.pinnedKeys, screens: screens })
+        autohide: root.autohide, pinned: root.pinnedKeys, screens: screens,
+        items: root.items.map(function(item) { return { key: item.key, windows: item.windows.length } }) })
     }
   }
 
