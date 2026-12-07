@@ -232,6 +232,24 @@ class DesktopRefinementsTests(unittest.TestCase):
             with self.assertRaises(KeyboardInterrupt):refine.apply(refine.build_changes(base,state,False,True),base,state,False,True,run)
             self.assertEqual((hypr/'bindings.lua').read_bytes(),original)
 
+    def test_geometry_option_installs_loaded_helper_idempotently_and_rolls_back(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            home=Path(temporary);hypr=self.fixture(home);state=home/'.local/state/omarchyutils'
+            originals={p:p.read_bytes() for p in hypr.iterdir()}
+            def run(argv,**kwargs):return subprocess.CompletedProcess(argv,0,stdout='')
+            changes=refine.build_changes(home,state,False,False,remember_geometry=True)
+            helper=hypr/'omarchyutils-window-geometry.lua'
+            self.assertIn(helper,[p for p,_,_ in changes])
+            backup=refine.apply(changes,home,state,False,True,run)
+            require='require("hypr.omarchyutils-window-geometry").install()'
+            self.assertEqual((hypr/'bindings.lua').read_text().count(require),1)
+            self.assertNotIn(require,(hypr/'hyprland.lua').read_text())
+            for path,content,_ in refine.build_changes(home,state,False,False,remember_geometry=True):
+                self.assertEqual(path.read_bytes(),content)
+            refine.restore_backup(backup,home)
+            self.assertFalse(helper.exists())
+            for path,content in originals.items():self.assertEqual(path.read_bytes(),content)
+
     def test_custom_entrypoint_is_preserved_when_not_loading_modules(self):
         with tempfile.TemporaryDirectory() as temporary:
             base=Path(temporary);hypr=self.fixture(base)

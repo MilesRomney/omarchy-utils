@@ -124,7 +124,7 @@ def load_manifests(directory):
 
 
 def build_changes(home, state, dock, bindings, snapshot=None, *, display_scale=False, dock_cycle=False,
-                  rounding=None, vesktop=False, btop=False, htop=False):
+                  rounding=None, vesktop=False, btop=False, htop=False, remember_geometry=False):
     home, state = Path(home), Path(state)
     config = home/'.config'
     hypr = config/'hypr'
@@ -185,6 +185,14 @@ o.rebind("SUPER + TAB", "Cycle windows on current workspace", function() floatin
 o.rebind("SUPER + grave", "Cycle same-app windows across workspaces", function() floating_cycle.next(true) end)'''
         text = managed(text,block)
         main = managed(main,'require("hypr.omarchyutils-titlebar-fit").install()', 'TITLEBAR')
+    if remember_geometry:
+        changes.append((hypr/'omarchyutils-window-geometry.lua',(ASSETS/'window-geometry.lua').read_bytes(),0o644))
+        geometry_file = state/'floating-geometry/state.tsv'
+        if not geometry_file.exists():
+            changes.append((geometry_file,b'omarchyutils-floating-geometry-v1\n',0o600))
+        # Bindings load before the saved workspace modes. Install here so mode
+        # changes are intercepted before Omarchy's default cascade is applied.
+        text = managed(text,'require("hypr.omarchyutils-window-geometry").install()', 'GEOMETRY')
     if rounding is not None:
         main = managed(main,f'hl.config({{ decoration = {{ rounding = {rounding} }} }})', 'ROUNDING')
     main = managed(main,'''local touchpad = { tap_to_click = true, tap_button_map = "lrm" }
@@ -309,6 +317,9 @@ def apply(changes, home, state, dock, lua, run=subprocess.run):
     transaction = Transaction(home,state)
     try:
         for path, content, mode in changes:
+            if path == Path(state)/'floating-geometry/state.tsv':
+                path.parent.mkdir(parents=True,exist_ok=True,mode=0o700)
+                path.parent.chmod(0o700)
             transaction.write(path,content,mode)
         if lua:
             for path, _, _ in changes:
@@ -347,6 +358,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dock',action='store_true')
     parser.add_argument('--bindings',action='store_true')
+    parser.add_argument('--remember-geometry',action='store_true',help='Remember floating window positions and sizes across toggles, layout changes and app reopening')
     parser.add_argument('--display-scale','--display-zoom',action='store_true',help='Install display scaling shortcuts')
     parser.add_argument('--dock-cycle',action='store_true',help='Install the dock visibility shortcut')
     parser.add_argument('--vesktop',action='store_true',help='Install Vesktop and redirect Discord shortcuts')
@@ -378,10 +390,11 @@ def main():
     match=re.match(r'^(\d+)\.(\d+)',version)
     if not match or tuple(map(int,match.groups())) < (4,5):
         parser.error('This script requires the Omarchy 4.5 Lua/shell desktop')
-    explicit=args.dock or args.bindings or args.capture_session or args.display_scale or args.dock_cycle or args.vesktop or args.btop or args.htop or args.rounding is not None
+    explicit=args.dock or args.bindings or args.capture_session or args.display_scale or args.dock_cycle or args.vesktop or args.btop or args.htop or args.rounding is not None or args.remember_geometry
     dock=args.dock if explicit else (True if args.yes else ask(
         'Apply dock styling, show running apps with indicators, and install Themify for theme-specific app icons?',True))
     bindings=args.bindings if explicit else (True if args.yes else ask('Apply SUPER+TAB and SUPER+grave focus bindings and fix title-bar double-click in Floating mode?',True))
+    remember_geometry=args.remember_geometry if explicit else (True if args.yes else ask('Remember floating window positions and sizes across tiled/floating toggles, workspace-mode changes, and app reopening?',True))
     display_scale=args.display_scale if explicit else (True if args.yes else ask('Bind ALT+CTRL+SHIFT+[-/+] to decrease/increase display scale?',True))
     dock_cycle=args.dock_cycle if explicit else (True if args.yes else ask('Bind CTRL+SHIFT+D to cycling between hidden dock, visible dock, and auto-hidden dock?',True))
     vesktop=args.vesktop if explicit else (True if args.yes else ask('Install Vesktop (superior) Discord client via AUR, apply the Discord icon to it, and re-wire Discord shortcuts to it?',True))
@@ -408,7 +421,7 @@ def main():
         print('This restores apps and workspace placement, not documents, browser tabs, or terminal commands.')
         print('It replaces the older omarchy-restore-startup-apps entry if present; other autostarts stay in place.')
     changes=build_changes(home,state,dock,bindings,snapshot,display_scale=display_scale,dock_cycle=dock_cycle,
-                          rounding=rounding,vesktop=vesktop,btop=btop,htop=htop)
+                          rounding=rounding,vesktop=vesktop,btop=btop,htop=htop,remember_geometry=remember_geometry)
     before={path:path.read_bytes() if path.exists() else None for path,_,_ in changes}
     print('\nFloating desktop refinements for Omarchy '+version)
     if dock:
@@ -421,6 +434,8 @@ def main():
         print('  Floating title-bar buttons use heavier symbols when an active monitor is below 1.6× scale')
     if display_scale:
         print('  ALT+CTRL+SHIFT+[-/+]: decrease/increase focused monitor scale')
+    if remember_geometry:
+        print('  Remember floating position/size across individual toggles, workspace-mode changes and app reopening')
     if dock_cycle:
         print('  CTRL+SHIFT+D: cycle hidden, visible, and auto-hidden dock')
     if vesktop:
