@@ -17,6 +17,13 @@ and backs up changed files before reloading Hyprland/the shell.
   Omarchy's default next-workspace and Quake-console bindings.
 - Double-click a floating window's Omarchy title bar to fit the usable monitor
   area. Double-click again to restore its previous position and size.
+- Remember floating window position and size when a window is tiled then floated,
+  a workspace leaves and re-enters Floating mode, or an app is closed and reopened.
+  Windows from the same app reserve separate slots per workspace; reopening
+  prefers the same initial window title, then the most recently used free slot.
+  Saved rectangles are kept across config reloads and logins. If a monitor or its
+  scale changes, rectangles are clamped into the current monitor's usable area.
+  Fullscreen/maximized rectangles never replace the normal floating geometry.
 - The focus and title-bar option also uses heavier caption symbols when an
   active monitor is below 1.6×. Hyprbars shares one button set across displays,
   so mixed-scale setups use the heavier symbols everywhere.
@@ -45,12 +52,21 @@ and backs up changed files before reloading Hyprland/the shell.
 ./quattro-refinements.sh --dock --bindings --dry-run
 ./quattro-refinements.sh --display-scale --dock-cycle --rounding 5 --dry-run
 ./quattro-refinements.sh --capture-session --dry-run
+./quattro-refinements.sh --remember-geometry --yes
 ```
 
 Explicit flags select the optional features. `--yes` confirms the selected actions,
 and login restore requires `--capture-session`. The script requires the normal
 Omarchy Lua entrypoint to load `hypr.bindings` and, for snapshots, `hypr.autostart`.
 The title-bar and rounding overrides are added to the end of the user entrypoint.
+Geometry tracking loads from `hypr.bindings` before Omarchy restores workspace
+modes. It uses Hyprland's Lua callbacks and timers; no background service is needed.
+Its private data file is `$XDG_STATE_HOME/omarchyutils/floating-geometry/state.tsv`
+(normally `~/.local/state/omarchyutils/floating-geometry/state.tsv`). Removing that
+file while Hyprland is stopped resets the remembered rectangles. This option
+restores placement when apps open; the separate login snapshot option launches apps.
+
+Geometry checks: `lua tests/window-geometry-test.lua` from the repository root.
 
 Snapshots store one app per class/workspace pair. Desktop launchers identify the
 apps, including browser web apps and Steam launchers; process command lines and
