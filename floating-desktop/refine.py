@@ -23,6 +23,14 @@ END = '-- <<< OMARCHYUTILS FLOATING DESKTOP <<<'
 SWAP_KEYS_QUESTION = 'For MacOS converts, swap the ALT and SUPER keys, to maintain keyboard familiarity?'
 SUPER_K_QUESTION = ('For MacOS converts, re-map SUPER+K to alias CTRL+K to maintain keyboard familiarity? '
                     '(Keybindings Help will be re-mapped to ALT+SUPER+K, and Tmux Keybindings Help will be re-mapped to CTRL+ALT+SUPER+K.)')
+NVIM_WHICHWRAP = 'vim.opt.whichwrap:append("<,>,[,]")'
+NVIM_DOWN_KEYMAP = '''vim.keymap.set("n", "<Down>", function()
+  if vim.fn.line(".") == vim.fn.line("$") then
+    return "$"
+  end
+
+  return "j"
+end, { expr = true, desc = "Move down or to end of final line" })'''
 
 
 def atomic(path, content, mode=0o644):
@@ -127,8 +135,25 @@ def load_manifests(directory):
     return manifests
 
 
+def nvim_changes(home):
+    directory = Path(home)/'.config/nvim/lua/config'
+    changes = []
+    for name, header, marker, snippet in [
+        ('options.lua', '-- Options are automatically loaded before lazy.nvim startup\n-- Add any additional options here\n',
+         NVIM_WHICHWRAP, NVIM_WHICHWRAP),
+        ('keymaps.lua', '-- Keymaps are automatically loaded on the VeryLazy event\n-- Add any additional keymaps here\n',
+         'Move down or to end of final line', NVIM_DOWN_KEYMAP),
+    ]:
+        path = directory/name
+        text = path.read_text() if path.exists() else header
+        if marker not in text:
+            separator = '' if not text or text.endswith('\n') else '\n'
+            changes.append((path,(text+separator+snippet+'\n').encode(),0o644))
+    return changes
+
+
 def build_changes(home, state, dock, bindings, snapshot=None, *, display_scale=False, dock_cycle=False,
-                  rounding=None, vesktop=False, btop=False, htop=False, remember_geometry=False, macos_super_k=False):
+                  rounding=None, vesktop=False, btop=False, htop=False, remember_geometry=False, macos_super_k=False, nvim=False):
     home, state = Path(home), Path(state)
     config = home/'.config'
     hypr = config/'hypr'
@@ -138,6 +163,8 @@ def build_changes(home, state, dock, bindings, snapshot=None, *, display_scale=F
     if snapshot is not None and not re.search(r'(?m)^\s*require\s*\(?\s*["\']hypr\.autostart["\']',main):
         raise ValueError('hyprland.lua must load hypr.autostart; the entrypoint is left untouched')
     changes = []
+    if nvim:
+        changes.extend(nvim_changes(home))
     if btop or htop:
         target = config/'omarchy/extensions/omarchy-menu.jsonc'
         text = target.read_text() if target.exists() else '{}\n'
@@ -382,6 +409,7 @@ def main():
     parser.add_argument('--remember-geometry',action='store_true',help='Remember floating window positions and sizes across toggles, layout changes and app reopening')
     parser.add_argument('--swap-alt-super',action='store_true',help='Swap left/right ALT and SUPER through keyd, as in unattended-setup')
     parser.add_argument('--macos-super-k',action='store_true',help='Send Ctrl+K with SUPER+K and move keybinding help shortcuts')
+    parser.add_argument('--nvim',action='store_true',help='Configure Neovim arrow-key line wrapping, as in unattended-setup')
     parser.add_argument('--display-scale','--display-zoom',action='store_true',help='Install display scaling shortcuts')
     parser.add_argument('--dock-cycle',action='store_true',help='Install the dock visibility shortcut')
     parser.add_argument('--vesktop',action='store_true',help='Install Vesktop and redirect Discord shortcuts')
@@ -413,7 +441,7 @@ def main():
     match=re.match(r'^(\d+)\.(\d+)',version)
     if not match or tuple(map(int,match.groups())) < (4,5):
         parser.error('This script requires the Omarchy 4.5 Lua/shell desktop')
-    explicit=args.dock or args.bindings or args.capture_session or args.display_scale or args.dock_cycle or args.vesktop or args.btop or args.htop or args.rounding is not None or args.remember_geometry or args.swap_alt_super or args.macos_super_k
+    explicit=args.dock or args.bindings or args.capture_session or args.display_scale or args.dock_cycle or args.vesktop or args.btop or args.htop or args.rounding is not None or args.remember_geometry or args.swap_alt_super or args.macos_super_k or args.nvim
     dock=args.dock if explicit else (True if args.yes else ask(
         'Apply dock styling, show running apps with indicators, and install Themify for theme-specific app icons?',True))
     bindings=args.bindings if explicit else (True if args.yes else ask('Apply SUPER+TAB and SUPER+grave focus bindings and fix title-bar double-click in Floating mode?',True))
@@ -426,6 +454,7 @@ def main():
     btop=args.btop if explicit else (True if args.yes else ask('Add a menu shortcut for Btop?',True))
     htop=args.htop if explicit else (True if args.yes else ask('Add a menu shortcut for Htop and install it if needed?',True))
     rounding=args.rounding if explicit else (5 if args.yes else ask_rounding())
+    nvim=args.nvim if explicit else (True if args.yes else ask('Would you like to configure Neovim arrow-key line wrapping?',True))
     session=args.capture_session if explicit or args.yes else ask('Reopen your current apps on their current workspaces after future logins?')
     snapshot=None
     if session:
@@ -446,7 +475,7 @@ def main():
         print('This restores apps and workspace placement, not documents, browser tabs, or terminal commands.')
         print('It replaces the older omarchy-restore-startup-apps entry if present; other autostarts stay in place.')
     changes=build_changes(home,state,dock,bindings,snapshot,display_scale=display_scale,dock_cycle=dock_cycle,
-                          rounding=rounding,vesktop=vesktop,btop=btop,htop=htop,remember_geometry=remember_geometry,macos_super_k=macos_super_k)
+                          rounding=rounding,vesktop=vesktop,btop=btop,htop=htop,remember_geometry=remember_geometry,macos_super_k=macos_super_k,nvim=nvim)
     before={path:path.read_bytes() if path.exists() else None for path,_,_ in changes}
     print('\nFloating desktop refinements for Omarchy '+version)
     if dock:
@@ -474,6 +503,8 @@ def main():
         print('  Btop: add a shortcut to the Omarchy menu')
     if htop:
         print('  Htop: install if needed and add a shortcut to the Omarchy menu')
+    if nvim:
+        print('  Neovim: left/right arrows wrap across lines; Down moves to the end of the final line')
     bindings_file = home/'.config/hypr/bindings.lua'
     prior_bindings = bindings_file.read_text() if bindings_file.exists() else ''
     help_key = 'ALT+SUPER+K' if macos_super_k or 'OMARCHYUTILS FLOATING DESKTOP MACOS SHORTCUTS' in prior_bindings else 'SUPER+K'

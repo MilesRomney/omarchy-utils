@@ -46,6 +46,11 @@ and backs up changed files before reloading Hyprland/the shell.
   and direct Discord keybindings to Vesktop. The menu shows Discord without a
   separate Vesktop entry.
 - Optional corner rounding defaults to 5px. Enter another radius or skip it.
+- Optional Neovim arrow-key configuration, copied from `unattended-setup.sh`,
+  lets left/right arrows cross line boundaries in Normal and Insert modes.
+  Down moves to the end of the final line when already on that line.
+  It defaults to Yes and appends only missing settings in `options.lua` and
+  `keymaps.lua`, preserving other Neovim configuration and backing up changed files.
 - The installer enables two-finger tap for right-click and extends mouse natural
   scrolling to the touchpad when mouse natural scrolling is enabled.
 - Optional login snapshot: reopen the currently running apps on their current
@@ -59,6 +64,7 @@ and backs up changed files before reloading Hyprland/the shell.
 ./quattro-refinements.sh --capture-session --dry-run
 ./quattro-refinements.sh --remember-geometry --yes
 ./quattro-refinements.sh --swap-alt-super --macos-super-k --yes
+./quattro-refinements.sh --nvim --yes
 ```
 
 Explicit flags select the optional features. `--yes` confirms the selected actions,

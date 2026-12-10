@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -111,6 +112,44 @@ class DesktopRefinementsTests(unittest.TestCase):
         (hypr/'bindings.lua').write_text('-- Personal bindings\no.bind("SUPER + X", "Example", "example")\n')
         (hypr/'autostart.lua').write_text('-- Other app\no.exec_on_start("my-app")\no.exec_on_start(os.getenv("HOME") .. "/.local/bin/omarchy-restore-startup-apps")\n')
         return hypr
+
+    def test_nvim_copy_preserves_files_is_idempotent_and_runs_in_neovim(self):
+        source=(ROOT/'unattended-setup.sh').read_text()
+        self.assertIn(refine.NVIM_WHICHWRAP,source)
+        self.assertIn(refine.NVIM_DOWN_KEYMAP,source)
+        for existing in [False,True]:
+            with self.subTest(existing=existing),tempfile.TemporaryDirectory() as temporary:
+                home=Path(temporary);directory=home/'.config/nvim/lua/config'
+                options,keymaps=directory/'options.lua',directory/'keymaps.lua'
+                original={}
+                if existing:
+                    directory.mkdir(parents=True)
+                    options.write_text('vim.opt.number = true\n-- Keep my options')
+                    keymaps.write_text('vim.keymap.set("n", "<F2>", "<Nop>")\n-- Keep my keymaps')
+                    original={p:p.read_bytes() for p in [options,keymaps]}
+                def run(argv,**kwargs):return subprocess.CompletedProcess(argv,0,stdout='')
+                backup=refine.apply(refine.nvim_changes(home),home,home/'.local/state/omarchyutils',False,True,run)
+                for p,content in original.items():self.assertTrue(p.read_bytes().startswith(content+b'\n'))
+                self.assertEqual(refine.nvim_changes(home),[])
+                if shutil.which('nvim'):
+                    script=home/'check.lua'
+                    script.write_text('dofile('+json.dumps(str(options))+')\n'
+                        'dofile('+json.dumps(str(keymaps))+')\n'
+                        'for _, key in ipairs({"<", ">", "[", "]"}) do assert(vim.o.whichwrap:find(key,1,true)) end\n'
+                        'vim.api.nvim_buf_set_lines(0,0,-1,false,{"first", "final"})\n'
+                        'local down=vim.fn.maparg("<Down>","n",false,true)\n'
+                        'assert(down.expr==1)\n'
+                        'vim.api.nvim_win_set_cursor(0,{1,0});assert(down.callback()=="j")\n'
+                        'vim.api.nvim_win_set_cursor(0,{2,0});assert(down.callback()=="$")\n'
+                        'print("NVIM_ARROW_KEYS_OK")\n')
+                    result=subprocess.run(['nvim','--headless','-u','NONE','-i','NONE','-c',
+                        'lua dofile('+json.dumps(str(script))+')','-c','qa!'],capture_output=True,text=True,timeout=15)
+                    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+                    self.assertIn('NVIM_ARROW_KEYS_OK',result.stdout+result.stderr)
+                refine.restore_backup(backup,home)
+                for p in [options,keymaps]:
+                    if existing:self.assertEqual(p.read_bytes(),original[p])
+                    else:self.assertFalse(p.exists())
 
     def test_apply_is_idempotent_and_restore_is_byte_exact(self):
         with tempfile.TemporaryDirectory() as temporary:
