@@ -15,6 +15,11 @@ and backs up changed files before reloading Hyprland/the shell.
 - SUPER+TAB cycles the current workspace's windows in stable order.
 - SUPER+grave cycles windows of the same app across workspaces. These replace
   Omarchy's default next-workspace and Quake-console bindings.
+- The MacOS options swap left/right ALT and SUPER through `keyd`, using the
+  same key mapping as `unattended-setup.sh`, and make SUPER+K send CTRL+K to the
+  focused application. Keybindings Help moves to ALT+SUPER+K and Tmux Keybindings
+  Help moves to CTRL+ALT+SUPER+K. SUPER+CTRL+K (Herdr Help) is preserved.
+  Both questions default to Yes; the second uses the requested `[n/Y]` prompt.
 - Double-click a floating window's Omarchy title bar to fit the usable monitor
   area. Double-click again to restore its previous position and size.
 - Remember floating window position and size when a window is tiled then floated,
@@ -53,12 +58,19 @@ and backs up changed files before reloading Hyprland/the shell.
 ./quattro-refinements.sh --display-scale --dock-cycle --rounding 5 --dry-run
 ./quattro-refinements.sh --capture-session --dry-run
 ./quattro-refinements.sh --remember-geometry --yes
+./quattro-refinements.sh --swap-alt-super --macos-super-k --yes
 ```
 
 Explicit flags select the optional features. `--yes` confirms the selected actions,
 and login restore requires `--capture-session`. The script requires the normal
 Omarchy Lua entrypoint to load `hypr.bindings` and, for snapshots, `hypr.autostart`.
 The title-bar and rounding overrides are added to the end of the user entrypoint.
+The modifier swap is system-wide and installs `keyd` if missing. Existing keyd
+settings are preserved and changed configs are backed up before activation.
+It requests sudo in a terminal, or a graphical password prompt otherwise, only
+when setup is needed; an already configured/running swap needs no restart.
+The printed keyd backup/undo instructions are separate from the user-config
+`--restore` backup. Shortcut remapping is installed in the loaded user bindings.
 Geometry tracking loads from `hypr.bindings` before Omarchy restores workspace
 modes. It uses Hyprland's Lua callbacks and timers; no background service is needed.
 Its private data file is `$XDG_STATE_HOME/omarchyutils/floating-geometry/state.tsv`
@@ -67,6 +79,8 @@ file while Hyprland is stopped resets the remembered rectangles. This option
 restores placement when apps open; the separate login snapshot option launches apps.
 
 Geometry checks: `lua tests/window-geometry-test.lua` from the repository root.
+MacOS checks: `python tests/macos-refinements-test.py` and
+`lua tests/macos-shortcuts-test.lua`.
 
 Snapshots store one app per class/workspace pair. Desktop launchers identify the
 apps, including browser web apps and Steam launchers; process command lines and

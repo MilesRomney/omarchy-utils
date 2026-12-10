@@ -14,11 +14,15 @@ import tempfile
 import time
 
 from session import capture, clients, desktop_entries, desktop_info_type, valid_snapshot
+from macos_keys import swapped_config
 
 ASSETS = Path(__file__).resolve().parent
 PLUGIN = 'omarchyutils.dock'
 BEGIN = '-- >>> OMARCHYUTILS FLOATING DESKTOP >>>'
 END = '-- <<< OMARCHYUTILS FLOATING DESKTOP <<<'
+SWAP_KEYS_QUESTION = 'For MacOS converts, swap the ALT and SUPER keys, to maintain keyboard familiarity?'
+SUPER_K_QUESTION = ('For MacOS converts, re-map SUPER+K to alias CTRL+K to maintain keyboard familiarity? '
+                    '(Keybindings Help will be re-mapped to ALT+SUPER+K, and Tmux Keybindings Help will be re-mapped to CTRL+ALT+SUPER+K.)')
 
 
 def atomic(path, content, mode=0o644):
@@ -124,7 +128,7 @@ def load_manifests(directory):
 
 
 def build_changes(home, state, dock, bindings, snapshot=None, *, display_scale=False, dock_cycle=False,
-                  rounding=None, vesktop=False, btop=False, htop=False, remember_geometry=False):
+                  rounding=None, vesktop=False, btop=False, htop=False, remember_geometry=False, macos_super_k=False):
     home, state = Path(home), Path(state)
     config = home/'.config'
     hypr = config/'hypr'
@@ -224,6 +228,9 @@ o.bind("ALT + CTRL + SHIFT + code:21", "Increase display scale", "omarchy hyprla
     text = managed(text,None,'WINDOW ZOOM HELP')
     text = managed(text,'''o.bind("CTRL + SHIFT + code:20", "Decrease window content scale", function() end, { non_consuming = true })
 o.bind("CTRL + SHIFT + code:21", "Increase window content scale", function() end, { non_consuming = true })''', 'WINDOW SCALE HELP')
+    if macos_super_k:
+        changes.append((hypr/'omarchyutils-macos-shortcuts.lua',(ASSETS/'macos-shortcuts.lua').read_bytes(),0o644))
+        text = managed(text,'require("hypr.omarchyutils-macos-shortcuts").install()', 'MACOS SHORTCUTS')
     changes.append((target,text.encode(),0o644))
     if snapshot is not None:
         valid_snapshot(snapshot)
@@ -337,8 +344,22 @@ def apply(changes, home, state, dock, lua, run=subprocess.run):
     return transaction.directory
 
 
-def ask(question, default=False):
-    answer = input(question + (' [Y/n]: ' if default else ' [y/N]: ')).strip().lower()
+def install_modifier_swap(run=subprocess.run, config=Path('/etc/keyd/default.conf')):
+    if shutil.which('keyd') and config.exists():
+        text = config.read_text()
+        if (swapped_config(text,preserve_legacy=True) == text
+                and run(['systemctl','is-active','--quiet','keyd'],check=False).returncode == 0
+                and run(['systemctl','is-enabled','--quiet','keyd'],check=False).returncode == 0):
+            print('ALT and SUPER are already swapped; keyd is enabled and running.')
+            return
+    if not shutil.which('keyd'):
+        run(['omarchy','pkg','add','keyd'],check=True)
+    elevation = 'sudo' if sys.stdin.isatty() else 'pkexec'
+    run([elevation,'/usr/bin/python3',str(ASSETS/'macos_keys.py')],check=True)
+
+
+def ask(question, default=False, suffix=None):
+    answer = input(question + (suffix or (' [Y/n]: ' if default else ' [y/N]: '))).strip().lower()
     return default if not answer else answer in ['y','yes']
 
 
@@ -359,6 +380,8 @@ def main():
     parser.add_argument('--dock',action='store_true')
     parser.add_argument('--bindings',action='store_true')
     parser.add_argument('--remember-geometry',action='store_true',help='Remember floating window positions and sizes across toggles, layout changes and app reopening')
+    parser.add_argument('--swap-alt-super',action='store_true',help='Swap left/right ALT and SUPER through keyd, as in unattended-setup')
+    parser.add_argument('--macos-super-k',action='store_true',help='Send Ctrl+K with SUPER+K and move keybinding help shortcuts')
     parser.add_argument('--display-scale','--display-zoom',action='store_true',help='Install display scaling shortcuts')
     parser.add_argument('--dock-cycle',action='store_true',help='Install the dock visibility shortcut')
     parser.add_argument('--vesktop',action='store_true',help='Install Vesktop and redirect Discord shortcuts')
@@ -390,10 +413,12 @@ def main():
     match=re.match(r'^(\d+)\.(\d+)',version)
     if not match or tuple(map(int,match.groups())) < (4,5):
         parser.error('This script requires the Omarchy 4.5 Lua/shell desktop')
-    explicit=args.dock or args.bindings or args.capture_session or args.display_scale or args.dock_cycle or args.vesktop or args.btop or args.htop or args.rounding is not None or args.remember_geometry
+    explicit=args.dock or args.bindings or args.capture_session or args.display_scale or args.dock_cycle or args.vesktop or args.btop or args.htop or args.rounding is not None or args.remember_geometry or args.swap_alt_super or args.macos_super_k
     dock=args.dock if explicit else (True if args.yes else ask(
         'Apply dock styling, show running apps with indicators, and install Themify for theme-specific app icons?',True))
     bindings=args.bindings if explicit else (True if args.yes else ask('Apply SUPER+TAB and SUPER+grave focus bindings and fix title-bar double-click in Floating mode?',True))
+    swap_keys=args.swap_alt_super if explicit else (True if args.yes else ask(SWAP_KEYS_QUESTION,True))
+    macos_super_k=args.macos_super_k if explicit else (True if args.yes else ask(SUPER_K_QUESTION,True,' [n/Y]: '))
     remember_geometry=args.remember_geometry if explicit else (True if args.yes else ask('Remember floating window positions and sizes across tiled/floating toggles, workspace-mode changes, and app reopening?',True))
     display_scale=args.display_scale if explicit else (True if args.yes else ask('Bind ALT+CTRL+SHIFT+[-/+] to decrease/increase display scale?',True))
     dock_cycle=args.dock_cycle if explicit else (True if args.yes else ask('Bind CTRL+SHIFT+D to cycling between hidden dock, visible dock, and auto-hidden dock?',True))
@@ -421,7 +446,7 @@ def main():
         print('This restores apps and workspace placement, not documents, browser tabs, or terminal commands.')
         print('It replaces the older omarchy-restore-startup-apps entry if present; other autostarts stay in place.')
     changes=build_changes(home,state,dock,bindings,snapshot,display_scale=display_scale,dock_cycle=dock_cycle,
-                          rounding=rounding,vesktop=vesktop,btop=btop,htop=htop,remember_geometry=remember_geometry)
+                          rounding=rounding,vesktop=vesktop,btop=btop,htop=htop,remember_geometry=remember_geometry,macos_super_k=macos_super_k)
     before={path:path.read_bytes() if path.exists() else None for path,_,_ in changes}
     print('\nFloating desktop refinements for Omarchy '+version)
     if dock:
@@ -436,6 +461,11 @@ def main():
         print('  ALT+CTRL+SHIFT+[-/+]: decrease/increase focused monitor scale')
     if remember_geometry:
         print('  Remember floating position/size across individual toggles, workspace-mode changes and app reopening')
+    if swap_keys:
+        print('  Swap left/right ALT and SUPER system-wide through keyd (preserves other keyd settings)')
+    if macos_super_k:
+        print('  SUPER+K: send CTRL+K to the application')
+        print('  ALT+SUPER+K: Keybindings Help; CTRL+ALT+SUPER+K: Tmux Keybindings Help')
     if dock_cycle:
         print('  CTRL+SHIFT+D: cycle hidden, visible, and auto-hidden dock')
     if vesktop:
@@ -444,7 +474,10 @@ def main():
         print('  Btop: add a shortcut to the Omarchy menu')
     if htop:
         print('  Htop: install if needed and add a shortcut to the Omarchy menu')
-    print('  SUPER+K: show the CTRL+SHIFT+[-/+] window content scale shortcuts')
+    bindings_file = home/'.config/hypr/bindings.lua'
+    prior_bindings = bindings_file.read_text() if bindings_file.exists() else ''
+    help_key = 'ALT+SUPER+K' if macos_super_k or 'OMARCHYUTILS FLOATING DESKTOP MACOS SHORTCUTS' in prior_bindings else 'SUPER+K'
+    print('  '+help_key+': show the CTRL+SHIFT+[-/+] window content scale shortcuts')
     print('  Touchpad: two-finger tap for right-click and natural scrolling when enabled for the mouse')
     if rounding is not None:
         print(f'  Window corner rounding: {rounding}px')
@@ -467,6 +500,12 @@ def main():
     if htop and not shutil.which('htop'):
         subprocess.run(['omarchy','pkg','add','htop'],check=True)
     backup=apply(changes,home,state,dock,True)
+    try:
+        if swap_keys:install_modifier_swap()
+    except BaseException:
+        restore_backup(backup,home)
+        reload_config(dock,True)
+        raise
     print('Applied. Backup: '+str(backup))
     print('Undo: '+str(ASSETS.parent/'quattro-refinements.sh')+' --restore '+str(backup))
     if dock:
