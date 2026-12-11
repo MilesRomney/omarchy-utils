@@ -307,14 +307,17 @@ class EngineTests(unittest.TestCase):
             ),
             patch("os.geteuid", return_value=1000),
         ):
-            plan = engine.plan(list(BY_ID), configs)
+            plan = engine.plan(
+                [id for id in BY_ID if id != "legacy-menu-favs"], configs
+            )
         self.assertTrue(plan["ok"], plan["errors"])
-        self.assertEqual(len(plan["steps"]), len(OPTIONS))
+        self.assertEqual(len(plan["steps"]), len(OPTIONS) - 1)
         for step in plan["steps"]:
-            self.assertIn("--yes", step["command"])
+            if not BY_ID[step["id"]].installer:
+                self.assertIn("--yes", step["command"])
             if BY_ID[step["id"]].system:
                 self.assertEqual(step["command"][:2], ["sudo", "-n"])
-            else:
+            elif not BY_ID[step["id"]].installer:
                 self.assertIn("--no-launch", step["command"])
 
     def test_validation_is_all_or_nothing_and_execution_stops_after_failure(self):
@@ -372,7 +375,7 @@ class EngineTests(unittest.TestCase):
             check=False,
         )
         self.assertEqual(p.returncode, 0, p.stderr)
-        self.assertEqual(len(json.loads(p.stdout)["options"]), 27)
+        self.assertEqual(len(json.loads(p.stdout)["options"]), len(OPTIONS))
         out = io.StringIO()
         with contextlib.redirect_stdout(out), patch("subprocess.run") as run:
             code = main(["apply", "nvim", "--json"])
@@ -501,7 +504,9 @@ class LauncherTests(unittest.TestCase):
                 result = self.invoke(*args)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 if "--json" in args:
-                    self.assertEqual(len(json.loads(result.stdout)["options"]), 27)
+                    self.assertEqual(
+                        len(json.loads(result.stdout)["options"]), len(OPTIONS)
+                    )
 
     def test_interactive_uses_locked_uv_entry_and_preserves_arguments_and_exit_code(
         self,

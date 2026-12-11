@@ -1,0 +1,31 @@
+{
+  "manifest_version": 2,
+  "name": "Zen App — Omarchy Utils",
+  "version": "0.1.1",
+  "description": "Open standalone app windows using existing Zen profiles and send external links to regular browsing.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "zen-app@omarchyutils.local",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "permissions": [
+    "tabs", "sessions", "cookies", "nativeMessaging", "webRequest", "webRequestBlocking", "webNavigation",
+    "http://*/*", "https://*/*"
+  ],
+  "background": { "scripts": ["routing.js", "background.js"] },
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "js": ["content.js"],
+    "run_at": "document_start",
+    "all_frames": true
+  }],
+  "browser_action": { "default_title": "Open this Zen App page in regular browsing" },
+  "commands": {
+    "open-in-browser": {
+      "suggested_key": { "default": "Alt+Shift+B" },
+      "description": "Open the current app page in regular browsing"
+    }
+  }
+}

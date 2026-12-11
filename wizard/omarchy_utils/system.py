@@ -21,7 +21,6 @@ DEVELOPER_PACKAGES = (
     "base-devel",
     "nvtop",
     "iotop",
-    "htop",
     "lm_sensors",
     "smartmontools",
 )
@@ -289,7 +288,17 @@ def apply_host(feature, config, user, *, host=None, interactive=False):
             h.command("limine-update")
 
     try:
-        if feature == "developer-tools":
+        if feature == "swap-alt-super":
+            if not shutil.which("keyd"):
+                h.packages(("keyd",))
+            h.command(
+                "/usr/bin/python3",
+                str(
+                    Path(__file__).resolve().parents[2]
+                    / "floating-desktop/macos_keys.py"
+                ),
+            )
+        elif feature == "developer-tools":
             h.packages(DEVELOPER_PACKAGES)
         elif feature == "persistent-journal":
             persistent_journal(h)

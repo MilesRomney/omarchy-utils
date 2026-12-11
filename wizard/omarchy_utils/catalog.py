@@ -22,12 +22,21 @@ class Option:
     summary: str
     explanation: str
     flag: str = ""
+    installer: str = ""
     system: bool = False
     parameters: tuple = ()
     effect: str = "Changes are backed up before application."
 
+    @property
+    def section(self):
+        return (
+            "Unattended Server"
+            if self.group in {"Workstation", "Access", "Boot"}
+            else "UX Refinements"
+        )
+
     def json(self):
-        return asdict(self)
+        return {**asdict(self), "section": self.section}
 
 
 OPTIONS = (
@@ -103,6 +112,7 @@ OPTIONS = (
         "Swap left/right ALT and SUPER with keyd.",
         "System-wide modifier swap, including outside Hyprland. Existing keyd customizations are retained; sudo is used only when setup is needed.",
         "--swap-alt-super",
+        system=True,
         effect="May require administrator authentication; system keyd backups are printed separately.",
     ),
     Option(
@@ -138,19 +148,11 @@ OPTIONS = (
         "--btop",
     ),
     Option(
-        "htop",
-        "Htop menu shortcut",
-        "Applications",
-        "Install Htop and add its menu entry.",
-        "Installs htop if needed and adds its process-monitor shortcut.",
-        "--htop",
-    ),
-    Option(
         "developer-tools",
         "Developer tooling",
         "Workstation",
         "Python environments, build tools and diagnostics.",
-        "Installs python-pip, python-virtualenv, python-pipx, base-devel, nvtop, iotop, htop, lm_sensors and smartmontools. Available in both setup flows. Does not change Docker access.",
+        "Installs python-pip, python-virtualenv, python-pipx, base-devel, nvtop, iotop, lm_sensors and smartmontools. Available in both setup flows. Does not change Docker access.",
         system=True,
         effect="Installs missing packages. Package installations are not automatically uninstalled by file rollback.",
     ),
@@ -315,9 +317,58 @@ OPTIONS = (
         ),
         effect="Boot/security change. The initramfs will contain an unlock key; review physical-access implications.",
     ),
+    Option(
+        "themify",
+        "Themify icon workshop",
+        "Applications",
+        "Install theme-aware AI icon libraries.",
+        "Builds the native icon workshop, imports bundled theme libraries and adds its launcher and theme hook. Artwork and backups are retained when disabling the integration.",
+        installer="install-themify.sh",
+    ),
+    Option(
+        "confirm-close",
+        "Confirm window close",
+        "Desktop",
+        "Ask before SUPER+W closes a window.",
+        "Adds the existing GTK confirmation dialog and managed Hyprland bindings. Undo restores immediate close behavior.",
+        installer="install-confirm-close-window.sh",
+    ),
+    Option(
+        "zen-app",
+        "Zen web app launchers",
+        "Applications",
+        "Create minimal Zen windows using existing profiles.",
+        "Installs the Zen App launcher and native messaging helper. Browser add-on setup remains a separate user step. Undo keeps browser profiles and app definitions.",
+        installer="install-zen-app.sh",
+    ),
+    Option(
+        "steam-shaders",
+        "Steam Vulkan shader workshop",
+        "Applications",
+        "Budget background shader compilation and show progress.",
+        "Installs the theme-aware tray applet and supervisor for Steam's fossilize_replay workers. One shared CPU budget defaults to one logical CPU. Steam must have shader pre-caching and background Vulkan processing enabled; the watcher does not launch games or force shader jobs.",
+        installer="install-shader-watcher.sh",
+    ),
+    Option(
+        "bluetooth-cache",
+        "Repair audio/Bluetooth routing",
+        "Maintenance",
+        "Back up and clear WirePlumber's saved routing state.",
+        "Stops WirePlumber, backs up its state, clears the saved routes and starts it again. Audio may briefly stop. Undo restores the saved state; later changes must be resolved first.",
+        installer="clear-bluetooth-cache.sh",
+    ),
+    Option(
+        "legacy-menu-favs",
+        "Legacy launcher favourites",
+        "Applications",
+        "Walker/Elephant shortcuts for Omarchy 3 only.",
+        "The old favourites installer is included for legacy hosts. Omarchy 4 has these actions built in, so installation is unavailable there.",
+        installer="elephantize-omarchy-menu-favs.sh",
+    ),
 )
 BY_ID = {o.id: o for o in OPTIONS}
 PRESETS = {
+    "server": ("developer-tools", "persistent-journal", "remote-tools"),
     "desktop": ("bindings", "remember-geometry", "natural-scroll", "nvim"),
-    "workstation": ("developer-tools", "persistent-journal", "btop", "htop"),
+    "workstation": ("developer-tools", "persistent-journal", "btop"),
 }

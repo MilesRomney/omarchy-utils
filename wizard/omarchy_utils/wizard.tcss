@@ -10,7 +10,9 @@ Footer { background: #1a1b26; }
 #metrics { width: 1fr; height: 4; padding: 1 2; border-left: tall #414868; content-align: right middle; }
 #filters { height: 3; margin-bottom: 1; }
 #search { width: 2fr; margin-right: 1; }
-#group { width: 1fr; }
+#group { width: 30; min-width: 27; height: 3; border: none; }
+SelectCurrent { height: 3; border: tall #414868; }
+Select { border: none; height: 3; }
 Input,Select { border: tall #414868; background: #1a1b26; }
 Input:focus,Select:focus { border: tall #7aa2f7; }
 #main { height: 1fr; }
@@ -22,7 +24,7 @@ SelectionList > .option-list--option { padding: 0 1; }
 SelectionList > .option-list--option-highlighted { background: #283457; }
 SelectionList > .selection-list--button-selected { color: #9ece6a; }
 #presets { height: 4; padding: 0 1; }
-#presets Button { width: 1fr; min-width: 12; margin: 0 1 0 0; }
+#presets Button { width: 1fr; min-width: 16; margin: 0 1 0 0; }
 #details { width: 1fr; border: round #414868; background: #1a1b26; padding: 1 2; }
 #detail-title { height: auto; margin-bottom: 1; text-style: bold; }
 #detail-status { height: auto; margin-bottom: 1; }
@@ -69,3 +71,9 @@ Screen.compact #details { padding: 0 1; }
 Screen.compact #detail-title,
 Screen.compact #detail-status,
 Screen.compact #detail-summary { margin-bottom: 0; }
+
+#preset-help { height: 2; padding: 0 1; color: #737aa2; }
+Screen.compact #preset-help { display: none; }
+#undo { min-width: 14; }
+#undo { color: #e0af68; background: #24283b; border: tall #e0af68; }
+#undo:hover { background: #414868; }

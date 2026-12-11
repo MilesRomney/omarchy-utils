@@ -4,6 +4,8 @@
 # Run as the desktop user. Honors XDG_STATE_HOME on Omarchy 4.5 and older.
 ################################################################################
 set -euo pipefail
+AUTO_CONFIRM=false
+if [[ ${1:-} == --yes ]]; then AUTO_CONFIRM=true; elif [[ $# -gt 0 ]]; then echo "Usage: $0 [--yes]" >&2; exit 2; fi
 CACHE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/wireplumber"
 
 if [[ ! -d $CACHE_DIR ]]; then
@@ -12,7 +14,7 @@ if [[ ! -d $CACHE_DIR ]]; then
 fi
 
 printf 'This will remove the WirePlumber state cache at:\n  %s\n' "$CACHE_DIR"
-read -r -p "Proceed? (y/N): " -n 1 REPLY
+if [[ $AUTO_CONFIRM == true ]]; then REPLY=y; else read -r -p "Proceed? (y/N): " -n 1 REPLY; fi
 echo
 if [[ ! $REPLY =~ ^[Yy]$ ]]; then
     echo "Cancelled."
@@ -31,7 +33,7 @@ cleanup() {
 trap cleanup EXIT
 
 if systemctl --user is-active --quiet wireplumber; then
-    read -r -p "WirePlumber is running. Restart it now? (y/N): " -n 1 REPLY
+    if [[ $AUTO_CONFIRM == true ]]; then REPLY=y; else read -r -p "WirePlumber is running. Restart it now? (y/N): " -n 1 REPLY; fi
     echo
     if [[ $REPLY =~ ^[Yy]$ ]]; then
         restart=true
@@ -42,6 +44,10 @@ if systemctl --user is-active --quiet wireplumber; then
     fi
 fi
 
+BACKUP_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/omarchyutils/audio-backups/$(date +%s%N)"
+mkdir -p -m 700 "$BACKUP_DIR"
+cp -a -- "$CACHE_DIR" "$BACKUP_DIR/wireplumber"
+echo "Backup: $BACKUP_DIR/wireplumber"
 rm -rf -- "$CACHE_DIR"
 echo "Cache cleared."
 if [[ $restart == true ]]; then

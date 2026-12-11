@@ -30,7 +30,7 @@ if [[ "$1" == configerrors ]]; then printf '%s' "${FIXTURE_ERRORS:-}"; fi
         return home,hypr,env
 
     def run_installer(self,env,uninstall=False):
-        return subprocess.run(['/bin/bash',str(ROOT/'install-confirm-close-window.sh'),*(['--uninstall'] if uninstall else [])],env=env,input='y',text=True,capture_output=True,timeout=15)
+        return subprocess.run(['/bin/bash',str(ROOT/'installers/install-confirm-close-window.sh'),*(['--uninstall'] if uninstall else [])],env=env,input='y',text=True,capture_output=True,timeout=15)
 
     def test_lua_install_updates_loaded_module_and_never_creates_legacy_config(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -87,7 +87,7 @@ if [[ "$1" == configerrors ]]; then printf '%s' "${FIXTURE_ERRORS:-}"; fi
                 self.assertTrue((hypr/'scripts/confirm-close-window').exists())
 
     def test_stale_window_identity_is_never_closed_and_modern_dispatch_is_used(self):
-        source=(ROOT/'install-confirm-close-window.sh').read_text()
+        source=(ROOT/'installers/install-confirm-close-window.sh').read_text()
         embedded=source.split("<< 'PY'\n",1)[1].split('\nPY\n',1)[0]
         with tempfile.TemporaryDirectory() as temporary:
             path=Path(temporary)/'helper.py';path.write_text(embedded)

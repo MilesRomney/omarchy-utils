@@ -121,7 +121,7 @@ pacman() { printf '%s\\n' "$*" >> "$CALLS"; }
 
     def test_omarchy45_legacy_menu_guard_changes_nothing(self):
         with tempfile.TemporaryDirectory() as temporary:
-            result=subprocess.run(['/bin/bash',str(ROOT/'elephantize-omarchy-menu-favs.sh')],env={**os.environ,'HOME':temporary},text=True,capture_output=True)
+            result=subprocess.run(['/bin/bash',str(ROOT/'installers/elephantize-omarchy-menu-favs.sh')],env={**os.environ,'HOME':temporary},text=True,capture_output=True)
             self.assertEqual(result.returncode,1)
             self.assertIn('Nothing was changed',result.stdout)
             self.assertEqual(list(Path(temporary).iterdir()),[])
@@ -136,7 +136,7 @@ if [[ "$2" == stop ]]; then echo flushed > "$XDG_STATE_HOME/wireplumber/shutdown
 if [[ "$2" == start && -d "$XDG_STATE_HOME/wireplumber" ]]; then exit 9; fi
 ''');(tools/'systemctl').chmod(0o755)
             env={**os.environ,'HOME':str(root),'XDG_STATE_HOME':str(root/'state'),'PATH':str(tools)+':/usr/bin:/bin','CALLS':str(root/'calls')}
-            result=subprocess.run(['/bin/bash',str(ROOT/'clear-bluetooth-cache.sh')],env=env,input='yy',text=True,capture_output=True)
+            result=subprocess.run(['/bin/bash',str(ROOT/'installers/clear-bluetooth-cache.sh')],env=env,input='yy',text=True,capture_output=True)
             self.assertEqual(result.returncode,0,result.stderr)
             self.assertFalse(state.exists())
             calls=(root/'calls').read_text();self.assertLess(calls.index('stop'),calls.index('start'))

@@ -1,7 +1,7 @@
 # OmarchyUtils wizard
 
 The repository’s root entry point is `wizard.sh`: a keyboard-first Textual dashboard
-in Tokyo Night. Search or filter 27 options, inspect explanations and live state,
+in Tokyo Night. Search or filter 32 options, inspect explanations and live state,
 select changes with Space, then review their parameters and effects before applying.
 The layout stacks the catalog and details in narrow terminals (tested at 80×32).
 
@@ -21,8 +21,10 @@ returns after the selected actions finish.
 
 Use Tab/Shift+Tab to move between panels, arrows to inspect, Space to select,
 Ctrl+F to search, Ctrl+Enter to review, and Q to quit when focus is outside a text
-field. The review screen accepts Escape to go back. Desktop and workstation
-presets are shortcuts for selecting small groups; network/security choices are
+field. The review screen accepts Escape to go back. **Select UX basics** selects focus cycling, floating geometry, natural scrolling
+and Neovim. **Select server basics** selects developer tools, persistent journals
+and remote utilities. These buttons only select checkboxes; neither applies changes.
+The list and filter separate **UX Refinements** from **Unattended Server**; network/security choices are
 always explicit. Parameter fields are in the scrollable detail panel.
 
 All wizard implementation files, setup entry points, documentation, sample
@@ -121,13 +123,48 @@ use the same developer bundle and journal implementation in
 `wizard/omarchy_utils/system.py` through `wizard/scripts/system-options.py`.
 
 The developer bundle contains Python package/environment tools, base-devel,
-nvtop, iotop, htop, lm_sensors and smartmontools. Docker service/group changes are
+nvtop, iotop, lm_sensors and smartmontools. Docker service/group changes are
 a separate explicit choice. Journals use persistent storage, a 2GB size limit,
 2GB free-space reserve, 128MB files and one-month retention. Package installation
 uses existing databases; run `omarchy update` first if databases are missing.
 SSH setup retains existing allow rules and listening-port directives while adding
 the selected port. Static networking modifies a saved profile; inactive profiles
 are not activated. An active profile may briefly lose connectivity when reapplied.
+
+## Per-feature undo
+
+Select installed options and choose **Undo selected**. The same review/confirmation
+screen explains the removal before it runs. Agents can preview and execute it:
+
+```bash
+./wizard.sh plan rounding persistent-journal --undo --json
+./wizard.sh undo rounding persistent-journal --yes --json
+```
+
+New applications record private before/after files, packages and relevant service
+state per feature. Undo merges unrelated later edits, checks every file before
+writing, and refuses overlapping changes. Package removal is dependency-checked
+and limited to explicit packages introduced by the recorded action. Dependencies
+are retained rather than automatically purged. If journal storage was created by
+the action, its logs are retained in a dated `/var/log/journal.omarchyutils-archive-*`
+directory when returning to the previous volatile-storage behavior. Privileged records
+live under `/var/lib/omarchyutils/wizard-history/<user>/`; user records live under
+`$XDG_STATE_HOME/omarchyutils/wizard-history/`. Repeated changes can be undone in
+reverse order. A no-op reapply does not replace the earlier baseline.
+
+For pre-history installations, targeted removal is offered with explicit limits:
+managed desktop blocks can be disabled, while data/helpers/artwork remain. A
+package bundle with no earlier baseline requires explicit removal of that bundle.
+A static network profile is not guessed back to DHCP without saved settings.
+Disk-unlock undo removes its boot configuration and rebuilds images, retaining
+the private key and LUKS slot for recovery; the existing passphrase is required
+on the next boot. Login/power/boot changes may take effect at next login/reboot.
+
+All former root installers and utilities are in `installers/` and appear in the
+UX list, including Themify, close confirmation, Zen App, Steam’s Vulkan shader
+workshop, audio/Bluetooth routing repair and the legacy favourites tool. The
+legacy tool is unavailable on Omarchy 4+. See [installers](../installers/README.md)
+and [gaming findings/proposals](../gaming/README.md).
 
 ## Backups and recovery
 
@@ -148,8 +185,8 @@ is for Quattro user-file backups only. keyd prints its own backup/undo instructi
 The last static-network recovery command is recorded in
 `/var/lib/omarchyutils/network-before.json`.
 
-Installed packages, service enablement, firewall rules, masked sleep targets and
-group membership are not automatically undone by file restoration. Review those
+The older whole-backup `restore` command restores files only. Per-feature
+**Undo selected** also restores its recorded package/service/group state. Review those
 separately after a partial failure. Disk enrollment failure restores tracked boot
 configuration, rebuilds the restored images, and removes a newly enrolled slot;
 if that recovery cannot complete, the key is retained and its path is reported.
@@ -160,6 +197,7 @@ image and changes the physical-access protection of the machine.
 
 ```bash
 python3 wizard/tests/wizard-test.py
+python3 wizard/tests/history-test.py
 ./wizard.sh --help
 # With Textual installed in a virtual environment:
 .venv/bin/python wizard/tests/wizard-tui-test.py

@@ -13,7 +13,7 @@ or fill the gaps in a library.
 From the OmarchyUtils checkout, as your desktop user:
 
 ```bash
-./install-themify.sh
+./installers/install-themify.sh
 ```
 
 Requires Arch/Omarchy, `base-devel`, `qt6-base`, `qt6-declarative`, `qt6-svg`,
@@ -22,7 +22,7 @@ package transaction. It installs the binary, desktop entry, icon, artwork, and
 theme hook. Omarchy finds Themify through the desktop entry. The installer
 removes the duplicate row added by older versions.
 
-After installing a built package separately, run `./install-themify.sh --integrate-only`
+After installing a built package separately, run `./installers/install-themify.sh --integrate-only`
 to install the theme hook and remove the legacy menu row. `bin/install` is a shortcut to the root installer.
 
 ## AI

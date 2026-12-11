@@ -12,7 +12,9 @@ import tempfile
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+from .actions import install_command
 from .catalog import BY_ID, OPTIONS
+from .history import History
 from .system import DEVELOPER_PACKAGES, validate
 
 REPO = Path(__file__).resolve().parents[2]
@@ -47,6 +49,8 @@ class Status:
     id: str
     state: str
     evidence: list[str]
+    undo_available: bool = False
+    undo_reason: str = ""
 
     def json(self):
         return asdict(self)
@@ -100,7 +104,110 @@ class Engine:
 
     def statuses(self, configs=None):
         self.ctx.cache.clear()
-        return [self.status(o.id, (configs or {}).get(o.id, {})) for o in OPTIONS]
+        return [self.describe(o.id, (configs or {}).get(o.id, {})) for o in OPTIONS]
+
+    def describe(self, feature, config=None):
+        row = self.status(feature, config)
+        row.undo_available, row.undo_reason = self.undo_info(feature)
+        return row
+
+    def history(self, interactive=False):
+        return History(
+            self.ctx.home,
+            self.ctx.state / "omarchyutils/wizard-history",
+            interactive=interactive,
+        )
+
+    def has_history(self, feature):
+        o = BY_ID[feature]
+        receipt = (
+            self.ctx.path("/var/lib/omarchyutils/wizard-history")
+            / self.ctx.user
+            / (feature + ".json")
+            if o.system
+            else self.history().receipt(feature)
+        )
+        try:
+            return receipt.exists()
+        except OSError:
+            return True
+
+    def undo_info(self, feature):
+        o = BY_ID[feature]
+        receipt = (
+            self.ctx.path("/var/lib/omarchyutils/wizard-history")
+            / self.ctx.user
+            / (feature + ".json")
+            if o.system
+            else self.history().receipt(feature)
+        )
+        try:
+            recorded = receipt.exists()
+        except OSError:
+            return (
+                True,
+                "Privileged undo history is checked after authentication; managed removal is available when no baseline exists.",
+            )
+        if feature == "docker-access":
+            return True, (
+                "Restore recorded Docker service state and group membership; this may stop containers if Docker was originally off."
+                if recorded
+                else "Revoke Docker-group access. Keep the Docker daemon and running containers because no earlier service baseline is available."
+            )
+        if not recorded and feature == "ssh":
+            return (
+                True,
+                "Disable SSH and remove this installer’s port rule. This can end remote SSH access; other firewall rules are retained.",
+            )
+        if not recorded and feature == "headless-boot":
+            return (
+                True,
+                "Restore the saved boot target (or graphical boot when unknown), enable SDDM for the next boot and remove the managed gui launcher.",
+            )
+        if not recorded and feature == "login-security":
+            return (
+                True,
+                "Return to password login and remove the autologin lock hook. The current desktop stays open.",
+            )
+        if not recorded and feature == "no-suspend":
+            return (
+                True,
+                "Unmask sleep targets and remove the managed lid/power policy. Logind changes take effect on reboot.",
+            )
+        if recorded and feature == "disk-unlock":
+            return (
+                True,
+                "Restore earlier boot/login files and rebuild images. Added private keys and LUKS slots are retained; the existing passphrase may be needed at the next boot.",
+            )
+        if recorded:
+            return (
+                True,
+                "Restore the last recorded change. Later edits are merged; overlapping edits stop undo before files are replaced.",
+            )
+        if feature == "bluetooth-cache":
+            return False, "No saved routing-state backup is available yet."
+        if (
+            feature == "network"
+            and not self.ctx.path("/var/lib/omarchyutils/network-before.json").exists()
+        ):
+            return (
+                False,
+                "No saved earlier network profile exists; undo will not guess the previous connection.",
+            )
+        if feature in ["developer-tools", "remote-tools", "packages"]:
+            return (
+                True,
+                "No earlier package baseline exists: undo removes the selected bundle using the package manager’s dependency checks.",
+            )
+        if feature == "disk-unlock":
+            return (
+                True,
+                "Remove automatic-unlock boot configuration and rebuild images. Retain the private key and LUKS slot for recovery; the existing passphrase is needed at boot.",
+            )
+        return (
+            True,
+            "Older installation: remove only managed customization. No pre-install baseline is available; application data and unrelated settings are retained.",
+        )
 
     def status(self, feature, config=None):
         c = self.ctx
@@ -117,6 +224,74 @@ class Engine:
         try:
             bindings = c.read(home / ".config/hypr/bindings.lua")
             main = c.read(home / ".config/hypr/hyprland.lua")
+            if feature in {
+                "themify",
+                "confirm-close",
+                "zen-app",
+                "steam-shaders",
+                "bluetooth-cache",
+                "legacy-menu-favs",
+            }:
+                if feature == "themify":
+                    rc, out, _ = c.command("pacman", "-Qq", "themify")
+                    hook = home / ".config/omarchy/hooks/theme-set.d/80-themify"
+                    return result(
+                        not rc and hook.exists(),
+                        "Themify package and theme hook checked.",
+                        partial=not rc or hook.exists(),
+                    )
+                if feature == "confirm-close":
+                    return result(
+                        (home / ".config/hypr/scripts/confirm-close-window").exists()
+                        and "BEGIN omarchy-utils confirm-close-window" in bindings,
+                        "Managed confirmation helper and binding checked.",
+                    )
+                if feature == "zen-app":
+                    return result(
+                        (home / ".local/bin/zen-app").exists()
+                        and (
+                            home
+                            / ".mozilla/native-messaging-hosts/io.omarchyutils.zen_app.json"
+                        ).exists(),
+                        "Zen launcher and native messaging registration checked; browser extension setup is user-controlled.",
+                    )
+                if feature == "steam-shaders":
+                    unit = (
+                        home / ".config/systemd/user/shader-watcher.service"
+                    ).exists()
+                    active = (
+                        c.command(
+                            "systemctl", "--user", "is-active", "shader-watcher.service"
+                        )[1]
+                        == "active"
+                    )
+                    plugin = (
+                        home
+                        / ".config/omarchy/plugins/omarchyutils.shader-watcher/Widget.qml"
+                    ).exists()
+                    return result(
+                        unit and active and plugin,
+                        "Steam shader applet, user unit and active service checked.",
+                        partial=unit or plugin,
+                    )
+                if feature == "bluetooth-cache":
+                    return result(
+                        self.history().receipt(feature).exists(),
+                        "Routing-state repair is an on-demand action; its last saved undo record is checked.",
+                    )
+                rc, version, _ = c.command("omarchy", "version")
+                if not rc and not version.startswith("3."):
+                    return Status(
+                        feature,
+                        "unknown",
+                        [
+                            "Unavailable on Omarchy 4+: the built-in menu already provides these actions."
+                        ],
+                    )
+                return result(
+                    any((home / ".local/share/applications").glob("omarchy-*.desktop")),
+                    "Legacy favourites launcher files checked.",
+                )
             if feature in ["bindings", "remember-geometry", "macos-super-k"]:
                 module = {
                     "bindings": "window-cycle",
@@ -169,7 +344,7 @@ class Engine:
                     "Loaded user module matches current implementation."
                     if loaded and current
                     else "Requires the loaded bindings entry and current helper.",
-                    partial=loaded or bool(actual),
+                    partial=loaded,
                 )
             if feature == "dock":
                 text = c.read(home / ".config/omarchy/shell.json")
@@ -279,7 +454,6 @@ class Engine:
                 )
             if feature in [
                 "btop",
-                "htop",
                 "vesktop",
                 "developer-tools",
                 "remote-tools",
@@ -312,7 +486,7 @@ class Engine:
                         ["Choose package names to check their installation."],
                     )
                 missing = [p for p in wanted if p not in names]
-                if feature in ["btop", "htop"]:
+                if feature in ["btop"]:
                     menu = c.read(
                         home / ".config/omarchy/extensions/omarchy-menu.jsonc"
                     )
@@ -606,7 +780,7 @@ class Engine:
         except Exception as e:  # noqa: BLE001 — isolate unavailable/broken probes
             return Status(feature, "unknown", [str(e)[:250]])
 
-    def plan(self, features, configs=None, interactive=False):
+    def plan(self, features, configs=None, interactive=False, undo=False):
         configs = configs or {}
         steps = []
         errors = []
@@ -625,8 +799,16 @@ class Engine:
                     feature + ": unknown fields: " + ", ".join(sorted(unknown))
                 )
             for p in o.parameters:
-                if p.required and (
-                    config[p.name] is None or str(config[p.name]).strip() == ""
+                if (
+                    p.required
+                    and (
+                        not undo
+                        or (
+                            feature in ["packages", "authorized-key"]
+                            and not self.has_history(feature)
+                        )
+                    )
+                    and (config[p.name] is None or str(config[p.name]).strip() == "")
                 ):
                     errors.append(feature + ": " + p.name + " is required")
                 if p.choices and config[p.name] not in p.choices:
@@ -637,12 +819,22 @@ class Engine:
                     except (ValueError, TypeError):
                         errors.append(feature + ": " + p.name + " must be an integer")
             try:
-                if o.system:
+                if o.system and not undo:
                     validate(feature, config, self.ctx.user, interactive)
                 elif feature == "rounding" and not 0 <= int(config["pixels"]) <= 999:
                     raise ValueError("Radius must be 0–999 pixels")
             except (ValueError, TypeError, KeyError) as e:
                 errors.append(feature + ": " + str(e))
+            if undo:
+                available, reason = self.undo_info(feature)
+                if not available:
+                    errors.append(feature + ": " + reason)
+            if feature == "legacy-menu-favs" and not undo:
+                rc, version, _ = self.ctx.command("omarchy", "version")
+                if not rc and not version.startswith("3."):
+                    errors.append(
+                        "Legacy launcher favourites are unavailable on Omarchy 4+; use its built-in menu."
+                    )
             if o.system:
                 argv = [
                     "/usr/bin/python3",
@@ -654,10 +846,25 @@ class Engine:
                     self.ctx.user,
                     "--yes",
                 ]
+                if undo:
+                    argv.append("--undo")
                 if interactive:
                     argv.append("--interactive")
                 if os.geteuid() != 0:
                     argv = ["sudo", *([] if interactive else ["-n"]), *argv]
+            elif undo:
+                argv = [
+                    "/usr/bin/python3",
+                    str(REPO / "wizard/scripts/user-options.py"),
+                    feature,
+                    "--config-json",
+                    json.dumps(config),
+                    "--yes",
+                ]
+                if interactive:
+                    argv.append("--interactive")
+            elif o.installer:
+                argv = install_command(o)
             else:
                 argv = [
                     "/bin/bash",
@@ -674,20 +881,29 @@ class Engine:
                     "administrator": o.system or feature == "swap-alt-super",
                     "config": config,
                     "command": argv,
-                    "effect": o.effect,
-                    "before": self.status(feature, config).json(),
+                    "effect": self.undo_info(feature)[1] if undo else o.effect,
+                    "action": "undo" if undo else "apply",
+                    "before": self.describe(feature, config).json(),
                 }
             )
         return {
             "ok": not errors,
             "schema": 1,
             "user": self.ctx.user,
+            "action": "undo" if undo else "apply",
             "steps": steps,
             "errors": errors,
         }
 
     def apply(
-        self, features, configs=None, *, yes=False, interactive=False, execute=None
+        self,
+        features,
+        configs=None,
+        *,
+        yes=False,
+        interactive=False,
+        execute=None,
+        undo=False,
     ):
         if not yes:
             raise ValueError(
@@ -697,7 +913,7 @@ class Engine:
             raise ValueError(
                 "An alternate --home is read-only; run as the target desktop user to apply"
             )
-        plan = self.plan(features, configs, interactive)
+        plan = self.plan(features, configs, interactive, undo=undo)
         if not plan["ok"]:
             return {"ok": False, "errors": plan["errors"], "results": []}
         results = []
@@ -706,6 +922,12 @@ class Engine:
         # Stop on the first failed option, keeping earlier successful options.
         for step in plan["steps"]:
             argv = step["command"]
+            history = self.history(interactive)
+            before = (
+                history.capture(step["id"], step["config"])
+                if not execute and not undo and not BY_ID[step["id"]].system
+                else None
+            )
             try:
                 if execute:
                     p = execute(argv)
@@ -721,12 +943,19 @@ class Engine:
                     "results": results,
                     "errors": [step["id"] + ": " + str(e)],
                 }
+            if before is not None:
+                history.finish(
+                    step["id"],
+                    step["config"],
+                    before,
+                    history.capture(step["id"], step["config"]),
+                )
             self.ctx.cache.clear()
             results.append(
                 {
                     "id": step["id"],
                     "exit_code": p.returncode,
-                    "status": self.status(step["id"], step["config"]).json(),
+                    "status": self.describe(step["id"], step["config"]).json(),
                 }
             )
             if p.returncode:
@@ -740,3 +969,6 @@ class Engine:
                     ],
                 }
         return {"ok": True, "results": results, "errors": []}
+
+    def undo(self, features, configs=None, **kwargs):
+        return self.apply(features, configs, undo=True, **kwargs)

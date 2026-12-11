@@ -22,6 +22,7 @@ from textual.widgets import (
     SelectionList,
     Static,
 )
+from textual.widgets.selection_list import Selection
 
 from .catalog import BY_ID, OPTIONS, PRESETS
 from .engine import Engine
@@ -52,7 +53,10 @@ class Review(ModalScreen[bool]):
     def compose(self) -> ComposeResult:
         with Vertical(id="review"):
             yield Static(
-                "REVIEW  /  " + str(len(self.plan["steps"])) + " SELECTED CHANGES",
+                ("UNDO" if self.plan.get("action") == "undo" else "REVIEW")
+                + "  /  "
+                + str(len(self.plan["steps"]))
+                + " SELECTED CHANGES",
                 id="review-title",
             )
             with VerticalScroll(id="review-body"):
@@ -86,7 +90,9 @@ class Review(ModalScreen[bool]):
             with Horizontal(id="review-actions"):
                 yield Button("Back", id="back")
                 yield Button(
-                    "Apply changes",
+                    "Undo changes"
+                    if self.plan.get("action") == "undo"
+                    else "Apply changes",
                     id="confirm",
                     variant="primary",
                     disabled=not self.plan["ok"],
@@ -143,18 +149,7 @@ class Wizard(App):
                     placeholder="Search settings, tools, or explanations…", id="search"
                 )
                 yield Select(
-                    [
-                        (x, x)
-                        for x in [
-                            "All",
-                            "Desktop",
-                            "Input",
-                            "Applications",
-                            "Workstation",
-                            "Access",
-                            "Boot",
-                        ]
-                    ],
+                    [(x, x) for x in ["All", "UX Refinements", "Unattended Server"]],
                     value="All",
                     allow_blank=False,
                     id="group",
@@ -164,8 +159,20 @@ class Wizard(App):
                     yield Static("OPTIONS   /   SPACE TO SELECT", id="catalog-title")
                     yield SelectionList(id="options")
                     with Horizontal(id="presets"):
-                        yield Button("Desktop preset", id="desktop-preset")
-                        yield Button("Workstation preset", id="workstation-preset")
+                        yield Button(
+                            "Select UX basics",
+                            id="desktop-preset",
+                            tooltip="Selects focus cycling, floating geometry, natural scrolling and Neovim. Does not apply changes.",
+                        )
+                        yield Button(
+                            "Select server basics",
+                            id="workstation-preset",
+                            tooltip="Selects developer tools, persistent logs and remote utilities. Does not apply changes.",
+                        )
+                    yield Static(
+                        "Presets select options only. Review before applying.",
+                        id="preset-help",
+                    )
                 with VerticalScroll(id="details"):
                     yield Static("Pick an option to inspect", id="detail-title")
                     yield Static(
@@ -181,6 +188,7 @@ class Wizard(App):
                     "No changes made until you review and confirm.", id="assurance"
                 )
                 yield Button("Refresh", id="refresh")
+                yield Button("Undo selected", id="undo", variant="warning")
                 yield Button("Review selected", id="review", variant="primary")
             yield Static("", id="result")
         yield Footer()
@@ -238,13 +246,26 @@ class Wizard(App):
         self.visible_options = [
             o
             for o in OPTIONS
-            if (group == "All" or o.group == group)
+            if (group == "All" or o.section == group)
             and query
             in (o.title + " " + o.summary + " " + o.explanation + " " + o.id).casefold()
         ]
+        self.visible_options.sort(key=lambda o: o.section == "Unattended Server")
         widget = self.query_one("#options", SelectionList)
         widget.clear_options()
+        section = None
+        positions = {}
         for o in self.visible_options:
+            if o.section != section:
+                section = o.section
+                widget.add_option(
+                    Selection(
+                        Text("━━ " + section.upper() + " ━━", style="bold #7aa2f7"),
+                        "section:" + section,
+                        disabled=True,
+                    )
+                )
+            positions[o.id] = widget.option_count
             status = self.statuses.get(o.id)
             state = status.state if status else "unknown"
             label = Text.assemble(
@@ -256,7 +277,9 @@ class Wizard(App):
         if self.visible_options:
             ids = [o.id for o in self.visible_options]
             widget.highlighted = (
-                ids.index(self.inspected) if self.inspected in ids else 0
+                positions[self.inspected]
+                if self.inspected in ids
+                else positions[ids[0]]
             )
         self.rebuilding = False
         self._metrics()
@@ -373,35 +396,54 @@ class Wizard(App):
     def desktop_preset(self):
         self.selected.update(PRESETS["desktop"])
         self._rebuild()
+        self.notify(
+            "Selected focus cycling, geometry, natural scrolling and Neovim. No changes applied."
+        )
 
     @on(Button.Pressed, "#workstation-preset")
     def workstation_preset(self):
-        self.selected.update(PRESETS["workstation"])
+        self.selected.update(PRESETS["server"])
         self._rebuild()
+        self.notify(
+            "Selected developer tools, persistent logs and remote utilities. No changes applied."
+        )
 
     @on(Button.Pressed, "#review")
     def review_button(self):
         self.action_review()
 
-    def action_review(self):
+    @on(Button.Pressed, "#undo")
+    def undo_button(self):
+        self.action_review(undo=True)
+
+    def action_review(self, undo=False):
         if not self.selected:
             self.notify("Select an option with Space first.")
             return
         features = [o.id for o in OPTIONS if o.id in self.selected]
-        plan = self.engine.plan(features, self.configs, interactive=True)
+        plan = self.engine.plan(
+            features, self.configs, interactive=True, **({"undo": True} if undo else {})
+        )
         self.push_screen(
             Review(plan),
-            lambda confirmed: self.apply_selected(features) if confirmed else None,
+            lambda confirmed: (
+                (
+                    self.apply_selected(features, undo=True)
+                    if undo
+                    else self.apply_selected(features)
+                )
+                if confirmed
+                else None
+            ),
         )
 
-    def apply_selected(self, features):
+    def apply_selected(self, features, undo=False):
         try:
             # Give sudo/cryptsetup the real terminal; restore the dashboard after
             # the selected backends finish. No password is collected by the app.
             with self.suspend():
-                result = self.engine.apply(
-                    features, self.configs, yes=True, interactive=True
-                )
+                action = self.engine.undo if undo else self.engine.apply
+                result = action(features, self.configs, yes=True, interactive=True)
             ok = result["ok"]
             self.query_one("#result", Static).update(
                 Text(

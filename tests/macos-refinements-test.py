@@ -22,7 +22,7 @@ class MacRefinementsTests(unittest.TestCase):
             home=Path(d);hypr=home/'.config/hypr';hypr.mkdir(parents=True)
             (hypr/'hyprland.lua').write_text('require("hypr.bindings")\n')
             (hypr/'bindings.lua').write_text('-- personal bindings\n')
-            answers=['n','n','','']+['n']*12
+            answers=['n','n','','']+['n']*11
             output=io.StringIO()
             with patch.object(refine.Path,'home',return_value=home), patch.object(refine.os,'geteuid',return_value=1000), \
                  patch.object(refine.sys,'argv',['quattro-refinements.sh','--dry-run']), \

@@ -10,8 +10,8 @@
 # No  / Escape / n — cancel
 #
 # Usage:
-#   ./install-confirm-close-window.sh           # install / update
-#   ./install-confirm-close-window.sh --uninstall
+#   ./installers/install-confirm-close-window.sh           # install / update
+#   ./installers/install-confirm-close-window.sh --uninstall
 ################################################################################
 
 set -euo pipefail
@@ -35,6 +35,8 @@ CONF_END="# END omarchy-utils confirm-close-window"
 LUA_BEGIN="-- BEGIN omarchy-utils confirm-close-window"
 LUA_END="-- END omarchy-utils confirm-close-window"
 
+AUTO_CONFIRM=false
+if [[ ${1:-} == --yes ]]; then AUTO_CONFIRM=true; shift; fi
 ACTION="install"
 if [[ "${1:-}" == "--uninstall" ]]; then
     ACTION="uninstall"
@@ -49,8 +51,8 @@ Yes / Enter / y  — close that window
 No  / Escape / n — cancel
 
 Usage:
-  ./install-confirm-close-window.sh           # install / update
-  ./install-confirm-close-window.sh --uninstall
+  ./installers/install-confirm-close-window.sh           # install / update
+  ./installers/install-confirm-close-window.sh --uninstall
 HELP
     exit 0
 elif [[ $# -gt 0 ]]; then
@@ -422,7 +424,7 @@ if [[ "$ACTION" == "uninstall" ]]; then
     echo "  Rules:    $HYPRLAND_CONF"
     [[ -f "$HYPRLAND_LUA" ]] && echo "  Lua:      $HYPRLAND_LUA"
     echo ""
-    read -p "Proceed with uninstall? (y/N): " -n 1 -r
+    if [[ $AUTO_CONFIRM == true ]]; then REPLY=y; else read -p "Proceed with uninstall? (y/N): " -n 1 -r; fi
     echo ""
     if [[ ! $REPLY =~ ^[Yy]$ ]]; then
         echo -e "${RED}Uninstall cancelled.${NC}"
@@ -510,7 +512,7 @@ else
     echo "  • Write the bind and dialog rules to the legacy Hyprland config"
 fi
 echo ""
-read -p "Proceed with installation? (y/N): " -n 1 -r
+if [[ $AUTO_CONFIRM == true ]]; then REPLY=y; else read -p "Proceed with installation? (y/N): " -n 1 -r; fi
 echo ""
 if [[ ! $REPLY =~ ^[Yy]$ ]]; then
     echo -e "${RED}Installation cancelled.${NC}"

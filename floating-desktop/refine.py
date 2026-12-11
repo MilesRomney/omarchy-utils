@@ -156,7 +156,7 @@ def nvim_changes(home):
 
 
 def build_changes(home, state, dock, bindings, snapshot=None, *, display_scale=False, dock_cycle=False,
-                  rounding=None, vesktop=False, btop=False, htop=False, remember_geometry=False, macos_super_k=False, nvim=False, natural_scroll=False):
+                  rounding=None, vesktop=False, btop=False, remember_geometry=False, macos_super_k=False, nvim=False, natural_scroll=False):
     home, state = Path(home), Path(state)
     config = home/'.config'
     hypr = config/'hypr'
@@ -168,7 +168,7 @@ def build_changes(home, state, dock, bindings, snapshot=None, *, display_scale=F
     changes = []
     if nvim:
         changes.extend(nvim_changes(home))
-    if btop or htop:
+    if btop:
         target = config/'omarchy/extensions/omarchy-menu.jsonc'
         text = target.read_text() if target.exists() else '{}\n'
         jsonc = runpy.run_path(str(ASSETS.parent/'themify/bin/install-menu.py'))['jsonc']
@@ -184,7 +184,6 @@ def build_changes(home, state, dock, bindings, snapshot=None, *, display_scale=F
                 text = text[:start] + '"Btop"' + text[end:]
         for program, enabled, label, description in (
             ('btop', btop, 'Btop', 'System monitor'),
-            ('htop', htop, 'Htop', 'Process monitor'),
         ):
             if not enabled or program in menu or any(isinstance(row, dict) and row.get('action') in {
                 f'omarchy-launch-tui {program}', f'omarchy-launch-or-focus-tui {program}'
@@ -423,7 +422,6 @@ def main():
     parser.add_argument('--dock-cycle',action='store_true',help='Install the dock visibility shortcut')
     parser.add_argument('--vesktop',action='store_true',help='Install Vesktop and redirect Discord shortcuts')
     parser.add_argument('--btop',action='store_true',help='Add a Btop shortcut to the Omarchy menu')
-    parser.add_argument('--htop',action='store_true',help='Install Htop if needed and add its Omarchy menu shortcut')
     parser.add_argument('--rounding',type=int,metavar='PX',help='Set the window corner radius in pixels')
     parser.add_argument('--capture-session',action='store_true')
     parser.add_argument('--yes',action='store_true',help='Confirm the explicitly selected refinements')
@@ -450,7 +448,7 @@ def main():
     match=re.match(r'^(\d+)\.(\d+)',version)
     if not match or tuple(map(int,match.groups())) < (4,5):
         parser.error('This script requires the Omarchy 4.5 Lua/shell desktop')
-    explicit=args.dock or args.bindings or args.capture_session or args.display_scale or args.dock_cycle or args.vesktop or args.btop or args.htop or args.rounding is not None or args.remember_geometry or args.swap_alt_super or args.macos_super_k or args.nvim or args.natural_scroll or args.developer_tools or args.persistent_journal
+    explicit=args.dock or args.bindings or args.capture_session or args.display_scale or args.dock_cycle or args.vesktop or args.btop or args.rounding is not None or args.remember_geometry or args.swap_alt_super or args.macos_super_k or args.nvim or args.natural_scroll or args.developer_tools or args.persistent_journal
     dock=args.dock if explicit else (True if args.yes else ask(
         'Apply dock styling, show running apps with indicators, and install Themify for theme-specific app icons?',True))
     bindings=args.bindings if explicit else (True if args.yes else ask('Apply SUPER+TAB and SUPER+grave focus bindings and fix title-bar double-click in Floating mode?',True))
@@ -461,7 +459,6 @@ def main():
     dock_cycle=args.dock_cycle if explicit else (True if args.yes else ask('Bind CTRL+SHIFT+D to cycling between hidden dock, visible dock, and auto-hidden dock?',True))
     vesktop=args.vesktop if explicit else (True if args.yes else ask('Install Vesktop (superior) Discord client via AUR, apply the Discord icon to it, and re-wire Discord shortcuts to it?',True))
     btop=args.btop if explicit else (True if args.yes else ask('Add a menu shortcut for Btop?',True))
-    htop=args.htop if explicit else (True if args.yes else ask('Add a menu shortcut for Htop and install it if needed?',True))
     rounding=args.rounding if explicit else (5 if args.yes else ask_rounding())
     natural_scroll=args.natural_scroll if explicit else (True if args.yes else ask('Enable natural scrolling for the mouse wheel and touchpad?',True))
     developer_tools=args.developer_tools if explicit else (False if args.yes else ask('Install developer tools (Python environments, build tools and system/GPU monitoring)?'))
@@ -487,7 +484,7 @@ def main():
         print('This restores apps and workspace placement, not documents, browser tabs, or terminal commands.')
         print('It replaces the older omarchy-restore-startup-apps entry if present; other autostarts stay in place.')
     changes=build_changes(home,state,dock,bindings,snapshot,display_scale=display_scale,dock_cycle=dock_cycle,
-                          rounding=rounding,vesktop=vesktop,btop=btop,htop=htop,remember_geometry=remember_geometry,macos_super_k=macos_super_k,nvim=nvim,natural_scroll=natural_scroll)
+                          rounding=rounding,vesktop=vesktop,btop=btop,remember_geometry=remember_geometry,macos_super_k=macos_super_k,nvim=nvim,natural_scroll=natural_scroll)
     before={path:path.read_bytes() if path.exists() else None for path,_,_ in changes}
     print('\nFloating desktop refinements for Omarchy '+version)
     if dock:
@@ -513,8 +510,6 @@ def main():
         print('  Vesktop: install via AUR, apply Discord artwork, and redirect Discord launchers and direct Hyprland shortcuts')
     if btop:
         print('  Btop: add a shortcut to the Omarchy menu')
-    if htop:
-        print('  Htop: install if needed and add a shortcut to the Omarchy menu')
     if natural_scroll:print('  Natural scrolling: enabled for both mouse and touchpad')
     if developer_tools:print('  Developer tools: Python environments, build tools and monitoring; no Docker service/group changes')
     if persistent_journal:print('  Persistent logs: 2GB maximum, one-month retention')
@@ -543,8 +538,6 @@ def main():
         if not shutil.which('vesktop'):
             subprocess.run(['omarchy','pkg','aur','add','vesktop-bin'],check=True)
         changes.extend(vesktop_launchers(home))
-    if htop and not shutil.which('htop'):
-        subprocess.run(['omarchy','pkg','add','htop'],check=True)
     backup=apply(changes,home,state,dock,True)
     try:
         if swap_keys:install_modifier_swap()
@@ -559,7 +552,7 @@ def main():
     print('Applied. Backup: '+str(backup))
     print('Undo: '+str(ASSETS.parent/'wizard/scripts/quattro-refinements.sh')+' --restore '+str(backup))
     if dock:
-        subprocess.run([str(ASSETS.parent/'install-themify.sh')],check=True)
+        subprocess.run([str(ASSETS.parent/'installers/install-themify.sh')],check=True)
         if not args.no_launch:subprocess.Popen(['uwsm-app','--','themify','open'],stdin=subprocess.DEVNULL,start_new_session=True)
     return 0
 

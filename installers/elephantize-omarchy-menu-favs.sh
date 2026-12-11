@@ -7,7 +7,7 @@
 # Pre-Quattro only (Walker/Elephant). Omarchy 4+ has a built-in Omarchy menu;
 # this installer exits instead of creating duplicate .desktop stubs.
 #
-# Usage: ./elephantize-omarchy-menu-favs.sh [item1 item2 ...]
+# Usage: ./installers/elephantize-omarchy-menu-favs.sh [item1 item2 ...]
 # Available items: audio bluetooth install-package install-aur wifi suspend lock config
 # If no items specified, all items are installed by default.
 ################################################################################
@@ -257,6 +257,7 @@ install_audio() {
     fi
     cat > "$APPS_DIR/omarchy-audio.desktop" << EOF
 [Desktop Entry]
+X-OmarchyUtils-Favourite=true
 Name=Omarchy Audio
 Comment=Configure audio settings
 Exec=$exec_line
@@ -279,6 +280,7 @@ install_bluetooth() {
     fi
     cat > "$APPS_DIR/omarchy-bluetooth.desktop" << EOF
 [Desktop Entry]
+X-OmarchyUtils-Favourite=true
 Name=Omarchy Bluetooth
 Comment=Manage Bluetooth connections
 Exec=$exec_line
@@ -305,6 +307,7 @@ install_install-package() {
     fi
     cat > "$APPS_DIR/omarchy-install-package.desktop" << EOF
 [Desktop Entry]
+X-OmarchyUtils-Favourite=true
 Name=Install Package
 Comment=Install packages from Arch repositories (interactive)
 Exec=$exec_line
@@ -331,6 +334,7 @@ install_install-aur() {
     fi
     cat > "$APPS_DIR/omarchy-install-aur.desktop" << EOF
 [Desktop Entry]
+X-OmarchyUtils-Favourite=true
 Name=Install AUR Package
 Comment=Install packages from Arch User Repository (interactive)
 Exec=$exec_line
@@ -355,6 +359,7 @@ install_wifi() {
     fi
     cat > "$APPS_DIR/omarchy-wifi.desktop" << EOF
 [Desktop Entry]
+X-OmarchyUtils-Favourite=true
 Name=Omarchy WiFi
 Comment=Manage WiFi connections
 Exec=$exec_line
@@ -371,6 +376,7 @@ EOF
 install_suspend() {
     cat > "$APPS_DIR/omarchy-suspend.desktop" << 'EOF'
 [Desktop Entry]
+X-OmarchyUtils-Favourite=true
 Name=Suspend System
 GenericName=Sleep
 Comment=Suspend the system to sleep mode
@@ -398,6 +404,7 @@ install_lock() {
     fi
     cat > "$APPS_DIR/omarchy-lock.desktop" << EOF
 [Desktop Entry]
+X-OmarchyUtils-Favourite=true
 Name=Lock Screen
 Comment=$comment
 Exec=$exec_line
@@ -420,6 +427,7 @@ install_config() {
     fi
     cat > "$APPS_DIR/omarchy-config.desktop" << EOF
 [Desktop Entry]
+X-OmarchyUtils-Favourite=true
 Name=Omarchy Config
 Comment=Open Omarchy configuration menu (Setup > Configs)
 Exec=$exec_line

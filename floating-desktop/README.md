@@ -43,8 +43,6 @@ and backs up changed files before reloading Hyprland/the shell.
   (skip opening it with `--no-launch`; the wizard uses this).
 - Optional CTRL+SHIFT+D cycles hidden, visible, and auto-hidden dock modes.
 - Optional Btop shortcut adds the system monitor to the Omarchy menu.
-- Optional Htop shortcut adds the process monitor to the Omarchy menu and
-  installs Htop if needed. Use `--htop` to select just this option.
 - Optional Vesktop setup installs `vesktop-bin` through the AUR, gives its
   launcher the Discord artwork, and redirects existing Discord-family launchers
   and direct Discord keybindings to Vesktop. The menu shows Discord without a

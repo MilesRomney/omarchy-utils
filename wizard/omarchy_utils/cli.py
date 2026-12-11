@@ -28,7 +28,7 @@ def main(argv=None):
     )
     sub = p.add_subparsers(dest="command")
     sub.add_parser("list", help="Describe every option and parameter")
-    for name in ["status", "check", "plan", "apply"]:
+    for name in ["status", "check", "plan", "apply", "undo"]:
         q = sub.add_parser(name)
         q.add_argument("options", nargs="*", help="Option IDs (or a preset name)")
         q.add_argument(
@@ -36,11 +36,15 @@ def main(argv=None):
             type=Path,
             help="JSON object mapping option IDs to their parameter values",
         )
-        if name == "apply":
+        if name in ["apply", "undo"]:
             q.add_argument(
                 "--yes",
                 action="store_true",
                 help="Authorize the reviewed selected changes",
+            )
+        if name == "plan":
+            q.add_argument(
+                "--undo", action="store_true", help="Preview undo instead of apply"
             )
     q = sub.add_parser("restore")
     q.add_argument("backup", type=Path)
@@ -91,13 +95,13 @@ def main(argv=None):
             if a.command == "check":
                 data["ok"] = all(s.state == "applied" for s in statuses)
         elif a.command == "plan":
-            data = engine.plan(chosen, configs)
-        elif a.command == "apply":
+            data = engine.plan(chosen, configs, undo=a.undo)
+        elif a.command in ["apply", "undo"]:
             if a.home and a.home.resolve() != Path.home().resolve():
                 raise ValueError(
                     "--home is for inspection; apply must run as the target desktop user"
                 )
-            data = engine.apply(chosen, configs, yes=a.yes)
+            data = engine.apply(chosen, configs, yes=a.yes, undo=a.command == "undo")
         elif a.command == "restore":
             if not a.yes:
                 raise ValueError("Restore requires --yes")

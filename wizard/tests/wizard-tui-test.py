@@ -27,12 +27,15 @@ class FakeEngine:
             for o in OPTIONS
         ]
 
-    def plan(self, features, configs=None, interactive=False):
+    def plan(self, features, configs=None, interactive=False, undo=False):
         engine = Engine()
         engine.status = lambda feature, *a: Status(
             feature, "missing", ["Fixture state."]
         )
-        return engine.plan(features, configs, interactive)
+        return engine.plan(features, configs, interactive, undo=undo)
+
+    def undo(self, features, configs=None, **kw):
+        return self.apply(features, configs, **kw)
 
     def apply(self, features, configs=None, **kw):
         self.calls.append((features, configs, kw))
@@ -41,6 +44,11 @@ class FakeEngine:
 
 
 class PilotTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        import asyncio
+
+        asyncio.get_running_loop().set_debug(False)
+
     async def test_search_selection_persistence_and_review_cancel(self):
         engine = FakeEngine()
         app = Wizard(engine)
@@ -131,9 +139,11 @@ class PilotTests(unittest.IsolatedAsyncioTestCase):
             await pilot.click("#desktop-preset")
             await pilot.pause()
             self.assertEqual(app.selected, set(PRESETS["desktop"]))
-            app.query_one("#group", Select).value = "Boot"
+            app.query_one("#group", Select).value = "Unattended Server"
             await pilot.pause()
-            self.assertTrue(all(o.group == "Boot" for o in app.visible_options))
+            self.assertTrue(
+                all(o.section == "Unattended Server" for o in app.visible_options)
+            )
             app.refresh_status()
             await pilot.pause()
             self.assertEqual(app.selected, set(PRESETS["desktop"]))
@@ -142,6 +152,37 @@ class PilotTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(
                 set(app.query_one("#options", SelectionList).selected), app.selected
             )
+
+    async def test_sections_filter_fits_and_undo_requires_review(self):
+        app = Wizard(FakeEngine())
+        async with app.run_test(size=(100, 36)) as pilot:
+            await pilot.pause()
+            listing = app.query_one("#options", SelectionList)
+            headers = [
+                listing.get_option_at_index(i).value
+                for i in range(listing.option_count)
+                if listing.get_option_at_index(i).disabled
+            ]
+            self.assertEqual(
+                headers, ["section:UX Refinements", "section:Unattended Server"]
+            )
+            select = app.query_one("#group", Select)
+            self.assertEqual(select.region.height, 3)
+            current = select.query_one("SelectCurrent")
+            self.assertGreaterEqual(current.region.y, select.region.y)
+            self.assertLessEqual(current.region.bottom, select.region.bottom)
+            listing.focus()
+            await pilot.press("space")
+            await pilot.pause()
+            undo_button = app.query_one("#undo", Button)
+            self.assertNotEqual(undo_button.styles.color, undo_button.styles.background)
+            await pilot.click("#undo")
+            await pilot.pause()
+            self.assertIsInstance(app.screen, Review)
+            self.assertEqual(app.screen.plan["action"], "undo")
+            await pilot.click("#back")
+            await pilot.pause()
+            self.assertEqual(app.engine.calls, [])
 
     async def test_narrow_layout_has_visible_actions_and_scrollable_forms(self):
         app = Wizard(FakeEngine())

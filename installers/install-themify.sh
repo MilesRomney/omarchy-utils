@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build and install the native app, bundled artwork, launcher, menu and hook.
 set -euo pipefail
-root="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+root="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 if (( EUID == 0 )); then
   echo 'Run this as your desktop user. Package installation will request sudo.' >&2
   exit 1
