@@ -1,0 +1,17 @@
+[Unit]
+Description=Steam shader compilation monitor and CPU budget
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=@EXECUTABLE@ daemon
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+# Replay workers live in individual scopes below shaderwatcher.slice. A daemon restart must not kill them.
+KillMode=process
+
+[Install]
+WantedBy=graphical-session.target

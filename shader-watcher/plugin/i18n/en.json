@@ -1,0 +1,49 @@
+{
+  "title": "Shader workshop",
+  "subtitle": "STEAM · GAME SHADERS",
+  "status.active": "Background processing",
+  "status.idle": "Watching for shader jobs",
+  "status.offline": "Watcher is offline",
+  "status.unenforced": "CPU limit not active",
+  "budget": "CPU BUDGET",
+  "budget.hint": "Steam replay workers only · 100% = one logical CPU · games stay uncapped",
+  "budget.cpus": {
+    "one": "%1 logical CPU",
+    "other": "%1 logical CPUs"
+  },
+  "budget.quiet": "Quieter",
+  "budget.faster": "Faster",
+  "usage": "%1% CPU now",
+  "workers": {
+    "one": "%1 worker",
+    "other": "%1 workers"
+  },
+  "jobs": "STEAM PRE-CACHING",
+  "games": {
+    "one": "%1 game",
+    "other": "%1 games"
+  },
+  "empty.title": "Ready for the next update",
+  "empty.detail": "Steam starts each job. Your CPU budget stays in place.",
+  "offline.title": "Waiting for the watcher",
+  "offline.detail": "Start shader-watcher.service to show live progress.",
+  "state.processing": "Compiling",
+  "state.queued": "Waiting for Steam",
+  "state.downloading": "Downloading shader data",
+  "state.available": "Shader data downloaded",
+  "state.downloadStopped": "Shader download stopped",
+  "state.complete": "Finished",
+  "state.interrupted": "Interrupted",
+  "state.stopped": "Stopped",
+  "state.idle": "Idle",
+  "state.unknown": "Waiting for progress",
+  "pipelines": "%1 / %2 pipelines",
+  "starting": "Waiting for Steam’s progress report",
+  "footer": "Background priority · local only",
+  "controls": "← → adjust · Esc close",
+  "error": "Needs attention",
+  "action.failed": "Could not save the CPU budget. Check the watcher service.",
+  "action.saving": "Saving CPU budget…",
+  "tooltip": "Shader workshop · %1% CPU budget",
+  "tooltip.active": "Shader workshop · %1 workers · %2% CPU budget"
+}

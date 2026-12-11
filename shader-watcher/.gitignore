@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+/preview/runtime/
+/preview/Commons
+/preview/Ui
+/preview/Applet

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "omarchyutils.shader-watcher",
+  "name": "Shader workshop",
+  "version": "1.0.0",
+  "author": "OmarchyUtils",
+  "description": "Steam shader progress and a shared background CPU budget",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Widget.qml" },
+  "barWidget": {
+    "displayName": "Shader workshop",
+    "description": "Steam shader progress and throttling",
+    "category": "System",
+    "allowMultiple": false
+  }
+}
