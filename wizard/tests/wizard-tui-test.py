@@ -6,11 +6,10 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from textual.widgets import Button, Input, Select, SelectionList
-
 from omarchy_utils.catalog import OPTIONS, PRESETS
 from omarchy_utils.engine import Engine, Status
 from omarchy_utils.tui import Review, Wizard
+from textual.widgets import Button, Input, Select, SelectionList
 
 
 class FakeEngine:

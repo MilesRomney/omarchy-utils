@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-SOURCE=(ROOT/'scripts/unattended-setup.sh').read_text()
+SOURCE=(ROOT/'wizard/scripts/unattended-setup.sh').read_text()
 AUTOLOCK=SOURCE[SOURCE.index('# >>> HYPR AUTOLOCK LIB >>>'):SOURCE.index('# <<< HYPR AUTOLOCK LIB <<<')]
 
 

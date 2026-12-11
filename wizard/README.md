@@ -1,19 +1,21 @@
 # OmarchyUtils wizard
 
-The repository’s root entry point is `wizard.py`: a keyboard-first Textual dashboard
+The repository’s root entry point is `wizard.sh`: a keyboard-first Textual dashboard
 in Tokyo Night. Search or filter 27 options, inspect explanations and live state,
 select changes with Space, then review their parameters and effects before applying.
 The layout stacks the catalog and details in narrow terminals (tested at 80×32).
 
 ```bash
 cd ~/Developer/OmarchyUtils
-uv run --locked wizard.py
+./wizard.sh
 ```
 
 Python 3.11+ is required. `uv` installs the pinned Textual dependency in an isolated
-script environment; the checked-in `wizard.py.lock` locks transitive dependencies.
+script environment; `wizard/wizard.py.lock` locks transitive dependencies.
+The launcher finds the checkout from its own path, so it works from any directory.
+Headless commands use system Python directly and require neither uv nor Textual.
 Alternatively, install `textual==8.2.8` in a virtual environment and run
-`python wizard.py`. Run as your desktop user, **without sudo**. Individual system
+`python wizard/wizard.py`. Run as your desktop user, **without sudo**. Individual system
 options ask for authentication in the terminal after confirmation. The dashboard
 returns after the selected actions finish.
 
@@ -22,6 +24,10 @@ Ctrl+F to search, Ctrl+Enter to review, and Q to quit when focus is outside a te
 field. The review screen accepts Escape to go back. Desktop and workstation
 presets are shortcuts for selecting small groups; network/security choices are
 always explicit. Parameter fields are in the scrollable detail panel.
+
+All wizard implementation files, setup entry points, documentation, sample
+configuration, dependency lock and tests live in `wizard/`. Only `wizard.sh`
+remains in the repository root as the launcher.
 
 ## Status dashboard
 
@@ -48,12 +54,12 @@ Run them as the target desktop user. Commands never implicitly select every
 option. JSON stdout contains only the result; backend output is sent to stderr.
 
 ```bash
-python3 wizard.py list --json
-python3 wizard.py status --json
-python3 wizard.py status nvim natural-scroll --json
-python3 wizard.py plan desktop --json
-python3 wizard.py plan natural-scroll developer-tools persistent-journal --json
-python3 wizard.py apply natural-scroll developer-tools persistent-journal --yes --json
+./wizard.sh list --json
+./wizard.sh status --json
+./wizard.sh status nvim natural-scroll --json
+./wizard.sh plan desktop --json
+./wizard.sh plan natural-scroll developer-tools persistent-journal --json
+./wizard.sh apply natural-scroll developer-tools persistent-journal --yes --json
 ```
 
 `--headless` without a command defaults to read-only status. `check` behaves like
@@ -65,16 +71,16 @@ read-only catalog/status/plan objects include `schema: 1`.
 Inspect a different home without applying changes:
 
 ```bash
-python3 wizard.py --home /home/another-user status --json
+./wizard.sh --home /home/another-user status --json
 ```
 
 Option IDs and typed parameters are listed in `list --json`. Supply values in a
 JSON object keyed by option ID; an example is included in
-`wizard-config.example.json`. Only explicitly selected options are applied.
+`wizard/wizard-config.example.json`. Only explicitly selected options are applied.
 
 ```bash
-python3 wizard.py plan rounding ssh --config wizard-config.example.json --json
-python3 wizard.py apply rounding ssh --config wizard-config.example.json --yes --json
+./wizard.sh plan rounding ssh --config wizard/wizard-config.example.json --json
+./wizard.sh apply rounding ssh --config wizard/wizard-config.example.json --yes --json
 ```
 
 All selected inputs are validated before the first change. Execution is sequential
@@ -93,13 +99,13 @@ can instead request the existing passphrase directly in the terminal.
 
 ## Setup flows and ownership
 
-The two interactive shell entry points now live in `scripts/`:
+The two interactive shell entry points live in `wizard/scripts/`:
 
 ```bash
-./scripts/quattro-refinements.sh
-sudo ./scripts/unattended-setup.sh
-python3 wizard.py legacy quattro
-python3 wizard.py legacy unattended
+./wizard/scripts/quattro-refinements.sh
+sudo ./wizard/scripts/unattended-setup.sh
+./wizard.sh legacy quattro
+./wizard.sh legacy unattended
 ```
 
 Quattro owns dock/window/input/editor preferences, session restoration, and desktop
@@ -112,7 +118,7 @@ Unattended setup owns network/SSH access, packages, disk/login security, console
 boot, server power policy and remote utilities. Its modifier-key, scrolling and
 Neovim questions have been removed. Boot/login locking remains there. Both flows
 use the same developer bundle and journal implementation in
-`omarchy_utils/system.py` through `scripts/system-options.py`.
+`wizard/omarchy_utils/system.py` through `wizard/scripts/system-options.py`.
 
 The developer bundle contains Python package/environment tools, base-devel,
 nvtop, iotop, htop, lm_sensors and smartmontools. Docker service/group changes are
@@ -130,8 +136,8 @@ User configuration backups are printed by Quattro and stored under
 Restore one through the wizard or the moved script:
 
 ```bash
-python3 wizard.py restore /absolute/path/to/backup --yes --json
-./scripts/quattro-refinements.sh --restore /absolute/path/to/backup
+./wizard.sh restore /absolute/path/to/backup --yes --json
+./wizard/scripts/quattro-refinements.sh --restore /absolute/path/to/backup
 ```
 
 System file backups are private directories under
@@ -153,10 +159,10 @@ image and changes the physical-access protection of the machine.
 ## Development checks
 
 ```bash
-python3 tests/wizard-test.py
-uv run --locked --script wizard.py --help
+python3 wizard/tests/wizard-test.py
+./wizard.sh --help
 # With Textual installed in a virtual environment:
-.venv/bin/python tests/wizard-tui-test.py
+.venv/bin/python wizard/tests/wizard-tui-test.py
 python3 tests/floating-desktop-test.py
 python3 tests/macos-refinements-test.py
 python3 tests/omarchy-45-test.py

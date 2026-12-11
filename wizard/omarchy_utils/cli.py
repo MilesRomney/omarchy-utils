@@ -17,6 +17,7 @@ def main(argv=None):
     headless = "--headless" in argv
     argv = [a for a in argv if a not in ["--json", "--headless"]]
     p = argparse.ArgumentParser(
+        prog="wizard.sh",
         description="OmarchyUtils • desktop and unattended setup wizard",
         epilog="Use --json for machine-readable output. --headless defaults to read-only status. Run without a command for the Textual dashboard.",
     )
@@ -54,7 +55,7 @@ def main(argv=None):
             if e.name not in ["textual", "rich"]:
                 raise
             print(
-                "The TUI needs Textual. Run: uv run wizard.py\nHeadless commands need only Python: python3 wizard.py status --json",
+                "The TUI needs Textual. Install uv and run ./wizard.sh, or install textual==8.2.8 in a virtual environment.\nHeadless commands need only Python: ./wizard.sh status --json",
                 file=sys.stderr,
             )
             return 2
@@ -102,7 +103,7 @@ def main(argv=None):
                 raise ValueError("Restore requires --yes")
             command = [
                 "/bin/bash",
-                str(REPO / "scripts/quattro-refinements.sh"),
+                str(REPO / "wizard/scripts/quattro-refinements.sh"),
                 "--restore",
                 str(a.backup),
                 "--yes",
@@ -128,7 +129,7 @@ def main(argv=None):
                 "/bin/bash",
                 str(
                     REPO
-                    / "scripts"
+                    / "wizard/scripts"
                     / (
                         "quattro-refinements.sh"
                         if a.flow == "quattro"

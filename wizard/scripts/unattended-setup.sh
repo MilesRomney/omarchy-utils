@@ -5,7 +5,7 @@
 # Supports Omarchy 3.x and Omarchy Quattro (4.x).
 
 set -e  # Exit on error
-REPO_ROOT="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_ROOT="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 # Reattach stdin to terminal if piped
 if [ ! -t 0 ]; then
@@ -21,7 +21,7 @@ echo "unattended remote access (or as a server). You will have these options:"
 echo ""
 echo "  1. Configure networking for a static IP, and set up SSH access"
 echo "  2. Install additional packages through the pacman package manager"
-echo "  Desktop/input/Neovim preferences live in scripts/quattro-refinements.sh or wizard.py"
+echo "  Desktop/input/Neovim preferences live in wizard/scripts/quattro-refinements.sh or wizard.sh"
 echo "  3. Configure disk auto-decryption on boot (with options for mitigating security risk)"
 echo "  4. Configure headless boot (boot to text console; GUI launches on demand)"
 echo "  5. Disable system suspend/hibernate (recommended for unattended servers)"
@@ -1527,7 +1527,7 @@ if [[ "$ENABLE_PERSISTENT_LOGS" =~ ^[Yy]$ ]]; then
     echo "Logs are capped at 2GB total to prevent unbounded disk usage."
     echo ""
 
-    /usr/bin/python3 "$REPO_ROOT/scripts/system-options.py" persistent-journal --yes
+    /usr/bin/python3 "$REPO_ROOT/wizard/scripts/system-options.py" persistent-journal --yes
     echo "✓ Persistent journal enabled (max 2GB, 1-month retention)"
     echo ""
     echo "Useful commands:"
@@ -1543,7 +1543,7 @@ fi
 # Developer tooling is independent of Docker services/groups and remote access.
 read -r -p "Install developer tools (Python environments, build tools and system/GPU monitoring)? [y/N]: " INSTALL_DEVELOPER_TOOLS
 if [[ "$INSTALL_DEVELOPER_TOOLS" =~ ^[Yy]$ ]]; then
-    /usr/bin/python3 "$REPO_ROOT/scripts/system-options.py" developer-tools --yes
+    /usr/bin/python3 "$REPO_ROOT/wizard/scripts/system-options.py" developer-tools --yes
 fi
 
 # Remote workstation support (desktop/developer preferences live in Quattro).
@@ -1553,7 +1553,7 @@ if [[ "$INSTALL_REMOTE_TOOLS" =~ ^[Yy]$ ]]; then
 fi
 read -r -p "Enable Docker and grant $PRIMARY_USER Docker-group access (root-equivalent)? [y/N]: " CONFIGURE_DOCKER
 if [[ "$CONFIGURE_DOCKER" =~ ^[Yy]$ ]]; then
-    /usr/bin/python3 "$REPO_ROOT/scripts/system-options.py" docker-access --user "$PRIMARY_USER" --yes
+    /usr/bin/python3 "$REPO_ROOT/wizard/scripts/system-options.py" docker-access --user "$PRIMARY_USER" --yes
 fi
 
 # ============================================

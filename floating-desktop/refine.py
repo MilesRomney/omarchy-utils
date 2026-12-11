@@ -13,7 +13,7 @@ import sys
 import tempfile
 import time
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"wizard"))
 from omarchy_utils.system import install_developer_tools
 
 from session import capture, clients, desktop_entries, desktop_info_type, valid_snapshot
@@ -551,13 +551,13 @@ def main():
         if developer_tools:install_developer_tools()
         if persistent_journal:
             elevation='sudo' if sys.stdin.isatty() or os.environ.get('OMARCHYUTILS_HEADLESS') else 'pkexec'
-            subprocess.run([elevation,*(['-n'] if os.environ.get('OMARCHYUTILS_HEADLESS') else []),'/usr/bin/python3',str(ASSETS.parent/'scripts/system-options.py'),'persistent-journal','--yes'],check=True)
+            subprocess.run([elevation,*(['-n'] if os.environ.get('OMARCHYUTILS_HEADLESS') else []),'/usr/bin/python3',str(ASSETS.parent/'wizard/scripts/system-options.py'),'persistent-journal','--yes'],check=True)
     except BaseException:
         restore_backup(backup,home)
         reload_config(dock,True)
         raise
     print('Applied. Backup: '+str(backup))
-    print('Undo: '+str(ASSETS.parent/'scripts/quattro-refinements.sh')+' --restore '+str(backup))
+    print('Undo: '+str(ASSETS.parent/'wizard/scripts/quattro-refinements.sh')+' --restore '+str(backup))
     if dock:
         subprocess.run([str(ASSETS.parent/'install-themify.sh')],check=True)
         if not args.no_launch:subprocess.Popen(['uwsm-app','--','themify','open'],stdin=subprocess.DEVNULL,start_new_session=True)

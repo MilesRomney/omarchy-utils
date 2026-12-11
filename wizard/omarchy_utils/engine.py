@@ -15,7 +15,7 @@ from pathlib import Path
 from .catalog import BY_ID, OPTIONS
 from .system import DEVELOPER_PACKAGES, validate
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 
 
 def run_headless(argv):
@@ -646,7 +646,7 @@ class Engine:
             if o.system:
                 argv = [
                     "/usr/bin/python3",
-                    str(REPO / "scripts/system-options.py"),
+                    str(REPO / "wizard/scripts/system-options.py"),
                     feature,
                     "--config-json",
                     json.dumps(config),
@@ -661,7 +661,7 @@ class Engine:
             else:
                 argv = [
                     "/bin/bash",
-                    str(REPO / "scripts/quattro-refinements.sh"),
+                    str(REPO / "wizard/scripts/quattro-refinements.sh"),
                     o.flag,
                 ]
                 if feature == "rounding":

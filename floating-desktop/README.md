@@ -1,9 +1,9 @@
 # Floating desktop refinements
 
-The root [Textual wizard](../WIZARD.md) offers these options with explanations,
+The root [Textual wizard](../wizard/README.md) offers these options with explanations,
 live status checks and a headless CLI.
 
-Run `../scripts/quattro-refinements.sh` as your normal user inside an Omarchy
+Run `../wizard/scripts/quattro-refinements.sh` as your normal user inside an Omarchy
 4.5 desktop session. It asks which refinements to apply, previews the result,
 and backs up changed files before reloading Hyprland/the shell.
 
@@ -68,14 +68,14 @@ and backs up changed files before reloading Hyprland/the shell.
   enabled until the snapshot is shown and confirmed.
 
 ```bash
-./scripts/quattro-refinements.sh
-./scripts/quattro-refinements.sh --dock --bindings --dry-run
-./scripts/quattro-refinements.sh --display-scale --dock-cycle --rounding 5 --dry-run
-./scripts/quattro-refinements.sh --capture-session --dry-run
-./scripts/quattro-refinements.sh --remember-geometry --yes
-./scripts/quattro-refinements.sh --swap-alt-super --macos-super-k --yes
-./scripts/quattro-refinements.sh --nvim --yes
-./scripts/quattro-refinements.sh --natural-scroll --developer-tools --persistent-journal --dry-run
+./wizard/scripts/quattro-refinements.sh
+./wizard/scripts/quattro-refinements.sh --dock --bindings --dry-run
+./wizard/scripts/quattro-refinements.sh --display-scale --dock-cycle --rounding 5 --dry-run
+./wizard/scripts/quattro-refinements.sh --capture-session --dry-run
+./wizard/scripts/quattro-refinements.sh --remember-geometry --yes
+./wizard/scripts/quattro-refinements.sh --swap-alt-super --macos-super-k --yes
+./wizard/scripts/quattro-refinements.sh --nvim --yes
+./wizard/scripts/quattro-refinements.sh --natural-scroll --developer-tools --persistent-journal --dry-run
 ```
 
 Explicit flags select the optional features. `--yes` confirms the selected actions,

@@ -5,7 +5,7 @@ Personal utilities for Omarchy.
 ## Setup wizard
 
 ```bash
-uv run --locked wizard.py
+./wizard.sh
 ```
 
 A Tokyo Night Textual dashboard for 27 desktop, workstation and unattended setup
@@ -16,16 +16,19 @@ normal desktop user; system changes request authentication individually.
 Agents can use the same catalog and validated backend without installing Textual:
 
 ```bash
-python3 wizard.py list --json
-python3 wizard.py status --json
-python3 wizard.py plan natural-scroll developer-tools persistent-journal --json
-python3 wizard.py apply natural-scroll developer-tools persistent-journal --yes --json
+./wizard.sh list --json
+./wizard.sh status --json
+./wizard.sh plan natural-scroll developer-tools persistent-journal --json
+./wizard.sh apply natural-scroll developer-tools persistent-journal --yes --json
 ```
 
-See [the wizard guide](WIZARD.md) for parameters, headless authentication, status
-limits, backups and recovery. The shell flows have moved into `scripts/`;
+See [the wizard guide](wizard/README.md) for parameters, headless authentication, status
+limits, backups and recovery. The shell flows have moved into `wizard/scripts/`;
 Quattro owns input/editor preferences, while unattended setup owns remote access
 and boot/login policy. Both offer the shared developer bundle and persistent logs.
+
+The wizard’s code, setup scripts, documentation, lockfile and tests live together
+in `wizard/`; `wizard.sh` is the only wizard entry point in the repository root.
 
 ## Themify
 
@@ -48,7 +51,7 @@ See [Themify](themify/README.md) for the library, AI setup, CLI, artwork, and re
 ## Floating desktop refinements
 
 ```bash
-./scripts/quattro-refinements.sh
+./wizard/scripts/quattro-refinements.sh
 ```
 
 Optional dock styling, window-focus bindings, and a previewed/confirmed snapshot
@@ -57,7 +60,7 @@ See [details and rollback](floating-desktop/README.md).
 
 ## Other utilities
 
-- `scripts/unattended-setup.sh`: interactive root setup for networking/SSH, package
+- `wizard/scripts/unattended-setup.sh`: interactive root setup for networking/SSH, package
   installation, optional disk auto-unlock, login security and headless boot.
   Supports legacy Omarchy 3 and the Omarchy 4.5 Lua/shell desktop. Run
   `omarchy update` as your normal user before setup if package databases are absent;
@@ -77,8 +80,8 @@ Validated against installed Omarchy **4.5.0-3** and its packaged Lua/shell APIs.
 Host-changing setup branches are exercised with temporary files and command stubs.
 
 ```bash
-bash -n scripts/unattended-setup.sh elephantize-omarchy-menu-favs.sh clear-bluetooth-cache.sh
-bash -n install-confirm-close-window.sh scripts/quattro-refinements.sh install-themify.sh
+bash -n wizard/scripts/unattended-setup.sh elephantize-omarchy-menu-favs.sh clear-bluetooth-cache.sh
+bash -n install-confirm-close-window.sh wizard/scripts/quattro-refinements.sh install-themify.sh
 bash tests/hypr-autolock-test.sh
 python tests/omarchy-45-test.py
 python tests/floating-desktop-test.py

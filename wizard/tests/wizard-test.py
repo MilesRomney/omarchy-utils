@@ -14,8 +14,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "wizard"))
 from omarchy_utils import system
 from omarchy_utils.catalog import BY_ID, OPTIONS
 from omarchy_utils.cli import main
@@ -366,7 +366,7 @@ class EngineTests(unittest.TestCase):
 
     def test_cli_json_needs_no_textual_and_invalid_apply_does_not_run(self):
         p = subprocess.run(
-            [sys.executable, "-S", str(ROOT / "wizard.py"), "list", "--json"],
+            [sys.executable, "-S", str(ROOT / "wizard/wizard.py"), "list", "--json"],
             capture_output=True,
             text=True,
             check=False,
@@ -446,7 +446,7 @@ class EngineTests(unittest.TestCase):
             self.assertNotEqual(engine.status("bindings").state, "applied")
 
     def test_unattended_has_no_desktop_prompts_and_both_use_shared_backend(self):
-        source = (ROOT / "scripts/unattended-setup.sh").read_text()
+        source = (ROOT / "wizard/scripts/unattended-setup.sh").read_text()
         for title in [
             "Reverse mouse",
             "swap the ALT",
@@ -456,10 +456,89 @@ class EngineTests(unittest.TestCase):
             self.assertNotIn('read -p "' + title, source)
         self.assertNotIn("hypr_enable_natural_scroll", source)
         self.assertIn(
-            '"$REPO_ROOT/scripts/system-options.py" developer-tools --yes', source
+            '"$REPO_ROOT/wizard/scripts/system-options.py" developer-tools --yes',
+            source,
         )
         self.assertIn(
-            '"$REPO_ROOT/scripts/system-options.py" persistent-journal --yes', source
+            '"$REPO_ROOT/wizard/scripts/system-options.py" persistent-journal --yes',
+            source,
+        )
+
+
+class LauncherTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.directory = Path(self.temp.name)
+        self.bin = self.directory / "bin"
+        self.bin.mkdir()
+        for name, target in [
+            ("bash", "/bin/bash"),
+            ("dirname", "/usr/bin/dirname"),
+            ("python3", sys.executable),
+        ]:
+            (self.bin / name).symlink_to(target)
+        self.env = {**os.environ, "PATH": str(self.bin)}
+
+    def invoke(self, *args):
+        return subprocess.run(
+            [str(ROOT / "wizard.sh"), *args],
+            cwd=self.directory,
+            env=self.env,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+
+    def test_headless_works_outside_checkout_without_uv_or_textual(self):
+        for args in [
+            ("list", "--json"),
+            ("--json", "list"),
+            ("--help",),
+            ("--home", str(self.directory), "list", "--json"),
+        ]:
+            with self.subTest(args=args):
+                result = self.invoke(*args)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                if "--json" in args:
+                    self.assertEqual(len(json.loads(result.stdout)["options"]), 27)
+
+    def test_interactive_uses_locked_uv_entry_and_preserves_arguments_and_exit_code(
+        self,
+    ):
+        uv = self.bin / "uv"
+        uv.write_text(
+            "#!"
+            + sys.executable
+            + "\nimport json,sys\nprint(json.dumps(sys.argv[1:]))\nsys.exit(19)\n"
+        )
+        uv.chmod(0o755)
+        for args in [
+            (),
+            ("--home", str(self.directory / "home with spaces")),
+            ("--home=" + str(self.directory),),
+        ]:
+            with self.subTest(args=args):
+                result = self.invoke(*args)
+                self.assertEqual(result.returncode, 19, result.stderr)
+                self.assertEqual(
+                    json.loads(result.stdout),
+                    ["run", "--locked", str(ROOT / "wizard/wizard.py"), *args],
+                )
+
+    def test_invalid_cli_propagates_exit_and_relocated_plan_targets_exist(self):
+        result = self.invoke("unknown-command")
+        self.assertEqual(result.returncode, 2)
+        result = self.invoke("plan", "natural-scroll", "persistent-journal", "--json")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        plan = json.loads(result.stdout)
+        self.assertTrue(plan["ok"])
+        self.assertIn(
+            str(ROOT / "wizard/scripts/quattro-refinements.sh"),
+            plan["steps"][0]["command"],
+        )
+        self.assertIn(
+            str(ROOT / "wizard/scripts/system-options.py"), plan["steps"][1]["command"]
         )
 
 
