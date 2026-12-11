@@ -1,0 +1,71 @@
+Screen { background: #16161e; color: #c0caf5; }
+Header { background: #1a1b26; color: #7aa2f7; }
+Footer { background: #1a1b26; }
+#workspace { padding: 1 2; height: 1fr; }
+#hero { height: 6; margin-bottom: 1; }
+#intro { width: 2fr; }
+#eyebrow { color: #7aa2f7; text-style: bold; height: 1; }
+#headline { text-style: bold; color: #c0caf5; height: 2; padding-top: 1; }
+#subtitle { color: #a9b1d6; height: 1; }
+#metrics { width: 1fr; height: 4; padding: 1 2; border-left: tall #414868; content-align: right middle; }
+#filters { height: 3; margin-bottom: 1; }
+#search { width: 2fr; margin-right: 1; }
+#group { width: 1fr; }
+Input,Select { border: tall #414868; background: #1a1b26; }
+Input:focus,Select:focus { border: tall #7aa2f7; }
+#main { height: 1fr; }
+#catalog { width: 55%; margin-right: 2; border: round #414868; background: #1a1b26; }
+#catalog-title { padding: 1 2 0 2; color: #737aa2; text-style: bold; height: 3; }
+#options { height: 1fr; padding: 0 1; border: none; background: #1a1b26; }
+SelectionList:focus { border: none; }
+SelectionList > .option-list--option { padding: 0 1; }
+SelectionList > .option-list--option-highlighted { background: #283457; }
+SelectionList > .selection-list--button-selected { color: #9ece6a; }
+#presets { height: 4; padding: 0 1; }
+#presets Button { width: 1fr; min-width: 12; margin: 0 1 0 0; }
+#details { width: 1fr; border: round #414868; background: #1a1b26; padding: 1 2; }
+#detail-title { height: auto; margin-bottom: 1; text-style: bold; }
+#detail-status { height: auto; margin-bottom: 1; }
+#detail-summary { height: auto; margin-bottom: 1; }
+#detail-evidence { height: auto; padding: 1; background: #202331; margin-bottom: 1; }
+#detail-effect { height: auto; margin-bottom: 1; }
+#parameters { height: auto; }
+.param-label { margin-top: 1; height: auto; color: #c0caf5; }
+.param-help { height: auto; color: #737aa2; }
+#actions { height: 4; padding-top: 1; }
+#assurance { width: 1fr; color: #737aa2; content-align: left middle; height: 3; }
+#actions Button { margin-left: 1; }
+Button { background: #24283b; border: tall #414868; }
+Button.-primary { background: #7aa2f7; color: #16161e; border: tall #7aa2f7; text-style: bold; }
+Button:hover { border: tall #bb9af7; }
+#result { height: auto; max-height: 3; }
+Screen.compact #workspace { padding: 0 1; }
+Screen.compact #hero { height: 5; }
+Screen.compact #metrics { padding: 0 1; width: 30; }
+Screen.compact #main { layout: vertical; }
+Screen.compact #catalog { width: 100%; height: 1fr; margin-right: 0; margin-bottom: 1; }
+Screen.compact #details { width: 100%; height: 1fr; }
+Screen.compact #presets { display: none; }
+Screen.compact #assurance { display: none; }
+
+Screen.compact #subtitle { display: none; }
+Screen.compact #hero { height: 4; margin-bottom: 0; }
+Screen.compact #intro { width: 1fr; }
+Screen.compact #headline { height: 2; }
+Screen.compact #catalog-title { height: 2; padding-top: 0; }
+
+SelectionList > .selection-list--button,
+SelectionList > .selection-list--button-highlighted {
+    color: #414868;
+    background: #414868;
+}
+SelectionList > .selection-list--button-selected,
+SelectionList > .selection-list--button-selected-highlighted {
+    color: #9ece6a;
+    background: #283457;
+}
+Screen.compact #catalog { height: 6; }
+Screen.compact #details { padding: 0 1; }
+Screen.compact #detail-title,
+Screen.compact #detail-status,
+Screen.compact #detail-summary { margin-bottom: 0; }

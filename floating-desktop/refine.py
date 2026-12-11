@@ -13,6 +13,9 @@ import sys
 import tempfile
 import time
 
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from omarchy_utils.system import install_developer_tools
+
 from session import capture, clients, desktop_entries, desktop_info_type, valid_snapshot
 from macos_keys import swapped_config
 
@@ -153,7 +156,7 @@ def nvim_changes(home):
 
 
 def build_changes(home, state, dock, bindings, snapshot=None, *, display_scale=False, dock_cycle=False,
-                  rounding=None, vesktop=False, btop=False, htop=False, remember_geometry=False, macos_super_k=False, nvim=False):
+                  rounding=None, vesktop=False, btop=False, htop=False, remember_geometry=False, macos_super_k=False, nvim=False, natural_scroll=False):
     home, state = Path(home), Path(state)
     config = home/'.config'
     hypr = config/'hypr'
@@ -224,6 +227,8 @@ o.rebind("SUPER + grave", "Cycle same-app windows across workspaces", function()
         # Bindings load before the saved workspace modes. Install here so mode
         # changes are intercepted before Omarchy's default cascade is applied.
         text = managed(text,'require("hypr.omarchyutils-window-geometry").install()', 'GEOMETRY')
+    if natural_scroll:
+        main = managed(main,'hl.config({ input = { natural_scroll = true, touchpad = { natural_scroll = true } } })','NATURAL SCROLL')
     if rounding is not None:
         main = managed(main,f'hl.config({{ decoration = {{ rounding = {rounding} }} }})', 'ROUNDING')
     main = managed(main,'''local touchpad = { tap_to_click = true, tap_button_map = "lrm" }
@@ -381,8 +386,8 @@ def install_modifier_swap(run=subprocess.run, config=Path('/etc/keyd/default.con
             return
     if not shutil.which('keyd'):
         run(['omarchy','pkg','add','keyd'],check=True)
-    elevation = 'sudo' if sys.stdin.isatty() else 'pkexec'
-    run([elevation,'/usr/bin/python3',str(ASSETS/'macos_keys.py')],check=True)
+    elevation = 'sudo' if sys.stdin.isatty() or os.environ.get('OMARCHYUTILS_HEADLESS') else 'pkexec'
+    run([elevation,*(['-n'] if os.environ.get('OMARCHYUTILS_HEADLESS') else []),'/usr/bin/python3',str(ASSETS/'macos_keys.py')],check=True)
 
 
 def ask(question, default=False, suffix=None):
@@ -407,9 +412,13 @@ def main():
     parser.add_argument('--dock',action='store_true')
     parser.add_argument('--bindings',action='store_true')
     parser.add_argument('--remember-geometry',action='store_true',help='Remember floating window positions and sizes across toggles, layout changes and app reopening')
-    parser.add_argument('--swap-alt-super',action='store_true',help='Swap left/right ALT and SUPER through keyd, as in unattended-setup')
+    parser.add_argument('--swap-alt-super',action='store_true',help='Swap left/right ALT and SUPER through keyd, as in the original unattended-setup')
     parser.add_argument('--macos-super-k',action='store_true',help='Send Ctrl+K with SUPER+K and move keybinding help shortcuts')
-    parser.add_argument('--nvim',action='store_true',help='Configure Neovim arrow-key line wrapping, as in unattended-setup')
+    parser.add_argument('--natural-scroll',action='store_true',help='Enable natural scrolling for mouse and touchpad')
+    parser.add_argument('--developer-tools',action='store_true',help='Install Python/build/system monitoring tools; no Docker changes')
+    parser.add_argument('--persistent-journal',action='store_true',help='Keep bounded persistent system logs across reboots')
+    parser.add_argument('--no-launch',action='store_true',help='Do not open Themify after installing the dock')
+    parser.add_argument('--nvim',action='store_true',help='Configure Neovim arrow-key line wrapping, as in the original unattended-setup')
     parser.add_argument('--display-scale','--display-zoom',action='store_true',help='Install display scaling shortcuts')
     parser.add_argument('--dock-cycle',action='store_true',help='Install the dock visibility shortcut')
     parser.add_argument('--vesktop',action='store_true',help='Install Vesktop and redirect Discord shortcuts')
@@ -441,7 +450,7 @@ def main():
     match=re.match(r'^(\d+)\.(\d+)',version)
     if not match or tuple(map(int,match.groups())) < (4,5):
         parser.error('This script requires the Omarchy 4.5 Lua/shell desktop')
-    explicit=args.dock or args.bindings or args.capture_session or args.display_scale or args.dock_cycle or args.vesktop or args.btop or args.htop or args.rounding is not None or args.remember_geometry or args.swap_alt_super or args.macos_super_k or args.nvim
+    explicit=args.dock or args.bindings or args.capture_session or args.display_scale or args.dock_cycle or args.vesktop or args.btop or args.htop or args.rounding is not None or args.remember_geometry or args.swap_alt_super or args.macos_super_k or args.nvim or args.natural_scroll or args.developer_tools or args.persistent_journal
     dock=args.dock if explicit else (True if args.yes else ask(
         'Apply dock styling, show running apps with indicators, and install Themify for theme-specific app icons?',True))
     bindings=args.bindings if explicit else (True if args.yes else ask('Apply SUPER+TAB and SUPER+grave focus bindings and fix title-bar double-click in Floating mode?',True))
@@ -454,6 +463,9 @@ def main():
     btop=args.btop if explicit else (True if args.yes else ask('Add a menu shortcut for Btop?',True))
     htop=args.htop if explicit else (True if args.yes else ask('Add a menu shortcut for Htop and install it if needed?',True))
     rounding=args.rounding if explicit else (5 if args.yes else ask_rounding())
+    natural_scroll=args.natural_scroll if explicit else (True if args.yes else ask('Enable natural scrolling for the mouse wheel and touchpad?',True))
+    developer_tools=args.developer_tools if explicit else (False if args.yes else ask('Install developer tools (Python environments, build tools and system/GPU monitoring)?'))
+    persistent_journal=args.persistent_journal if explicit else (True if args.yes else ask('Keep bounded system logs across reboots (2GB, one month)?',True))
     nvim=args.nvim if explicit else (True if args.yes else ask('Would you like to configure Neovim arrow-key line wrapping?',True))
     session=args.capture_session if explicit or args.yes else ask('Reopen your current apps on their current workspaces after future logins?')
     snapshot=None
@@ -475,7 +487,7 @@ def main():
         print('This restores apps and workspace placement, not documents, browser tabs, or terminal commands.')
         print('It replaces the older omarchy-restore-startup-apps entry if present; other autostarts stay in place.')
     changes=build_changes(home,state,dock,bindings,snapshot,display_scale=display_scale,dock_cycle=dock_cycle,
-                          rounding=rounding,vesktop=vesktop,btop=btop,htop=htop,remember_geometry=remember_geometry,macos_super_k=macos_super_k,nvim=nvim)
+                          rounding=rounding,vesktop=vesktop,btop=btop,htop=htop,remember_geometry=remember_geometry,macos_super_k=macos_super_k,nvim=nvim,natural_scroll=natural_scroll)
     before={path:path.read_bytes() if path.exists() else None for path,_,_ in changes}
     print('\nFloating desktop refinements for Omarchy '+version)
     if dock:
@@ -503,6 +515,9 @@ def main():
         print('  Btop: add a shortcut to the Omarchy menu')
     if htop:
         print('  Htop: install if needed and add a shortcut to the Omarchy menu')
+    if natural_scroll:print('  Natural scrolling: enabled for both mouse and touchpad')
+    if developer_tools:print('  Developer tools: Python environments, build tools and monitoring; no Docker service/group changes')
+    if persistent_journal:print('  Persistent logs: 2GB maximum, one-month retention')
     if nvim:
         print('  Neovim: left/right arrows wrap across lines; Down moves to the end of the final line')
     bindings_file = home/'.config/hypr/bindings.lua'
@@ -533,15 +548,19 @@ def main():
     backup=apply(changes,home,state,dock,True)
     try:
         if swap_keys:install_modifier_swap()
+        if developer_tools:install_developer_tools()
+        if persistent_journal:
+            elevation='sudo' if sys.stdin.isatty() or os.environ.get('OMARCHYUTILS_HEADLESS') else 'pkexec'
+            subprocess.run([elevation,*(['-n'] if os.environ.get('OMARCHYUTILS_HEADLESS') else []),'/usr/bin/python3',str(ASSETS.parent/'scripts/system-options.py'),'persistent-journal','--yes'],check=True)
     except BaseException:
         restore_backup(backup,home)
         reload_config(dock,True)
         raise
     print('Applied. Backup: '+str(backup))
-    print('Undo: '+str(ASSETS.parent/'quattro-refinements.sh')+' --restore '+str(backup))
+    print('Undo: '+str(ASSETS.parent/'scripts/quattro-refinements.sh')+' --restore '+str(backup))
     if dock:
         subprocess.run([str(ASSETS.parent/'install-themify.sh')],check=True)
-        subprocess.Popen(['uwsm-app','--','themify','open'],stdin=subprocess.DEVNULL,start_new_session=True)
+        if not args.no_launch:subprocess.Popen(['uwsm-app','--','themify','open'],stdin=subprocess.DEVNULL,start_new_session=True)
     return 0
 
 

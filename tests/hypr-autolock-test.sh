@@ -14,7 +14,7 @@ FAIL_COUNT=0
 trap 'rm -rf "$TEST_ROOT"' EXIT
 
 sed -n '/^# >>> HYPR AUTOLOCK LIB >>>/,/^# <<< HYPR AUTOLOCK LIB <<</p' \
-    "$REPO_DIR/unattended-setup.sh" > "$LIB_FILE"
+    "$REPO_DIR/scripts/unattended-setup.sh" > "$LIB_FILE"
 # shellcheck source=/dev/null
 source "$LIB_FILE"
 

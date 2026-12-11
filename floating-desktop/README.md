@@ -1,6 +1,9 @@
 # Floating desktop refinements
 
-Run `../quattro-refinements.sh` as your normal user inside an Omarchy
+The root [Textual wizard](../WIZARD.md) offers these options with explanations,
+live status checks and a headless CLI.
+
+Run `../scripts/quattro-refinements.sh` as your normal user inside an Omarchy
 4.5 desktop session. It asks which refinements to apply, previews the result,
 and backs up changed files before reloading Hyprland/the shell.
 
@@ -16,7 +19,7 @@ and backs up changed files before reloading Hyprland/the shell.
 - SUPER+grave cycles windows of the same app across workspaces. These replace
   Omarchy's default next-workspace and Quake-console bindings.
 - The MacOS options swap left/right ALT and SUPER through `keyd`, using the
-  same key mapping as `unattended-setup.sh`, and make SUPER+K send CTRL+K to the
+  key mapping formerly offered by unattended setup, and make SUPER+K send CTRL+K to the
   focused application. Keybindings Help moves to ALT+SUPER+K and Tmux Keybindings
   Help moves to CTRL+ALT+SUPER+K. SUPER+CTRL+K (Herdr Help) is preserved.
   Both questions default to Yes; the second uses the requested `[n/Y]` prompt.
@@ -36,7 +39,8 @@ and backs up changed files before reloading Hyprland/the shell.
   focused monitor through Omarchy. SUPER+K lists
   these chords when enabled and always lists CTRL+SHIFT with minus or plus
   for window content scaling in apps that support those shortcuts.
-- The dock styling option also installs Themify and opens it afterward.
+- The dock styling option also installs Themify and opens it afterward
+  (skip opening it with `--no-launch`; the wizard uses this).
 - Optional CTRL+SHIFT+D cycles hidden, visible, and auto-hidden dock modes.
 - Optional Btop shortcut adds the system monitor to the Omarchy menu.
 - Optional Htop shortcut adds the process monitor to the Omarchy menu and
@@ -46,11 +50,17 @@ and backs up changed files before reloading Hyprland/the shell.
   and direct Discord keybindings to Vesktop. The menu shows Discord without a
   separate Vesktop entry.
 - Optional corner rounding defaults to 5px. Enter another radius or skip it.
-- Optional Neovim arrow-key configuration, copied from `unattended-setup.sh`,
+- Optional Neovim arrow-key configuration, moved from unattended setup,
   lets left/right arrows cross line boundaries in Normal and Insert modes.
   Down moves to the end of the final line when already on that line.
   It defaults to Yes and appends only missing settings in `options.lua` and
   `keymaps.lua`, preserving other Neovim configuration and backing up changed files.
+- Optional natural scrolling explicitly enables both mouse and touchpad scrolling.
+- Optional developer tooling installs Python environment/package tools, base-devel
+  and system/GPU diagnostics; Docker access is a separate unattended setting.
+- Optional persistent journals retain bounded logs across reboots (2GB cap, 2GB
+  free-space reserve, 128MB files and one-month retention). Both setup flows share
+  this implementation.
 - The installer enables two-finger tap for right-click and extends mouse natural
   scrolling to the touchpad when mouse natural scrolling is enabled.
 - Optional login snapshot: reopen the currently running apps on their current
@@ -58,13 +68,14 @@ and backs up changed files before reloading Hyprland/the shell.
   enabled until the snapshot is shown and confirmed.
 
 ```bash
-./quattro-refinements.sh
-./quattro-refinements.sh --dock --bindings --dry-run
-./quattro-refinements.sh --display-scale --dock-cycle --rounding 5 --dry-run
-./quattro-refinements.sh --capture-session --dry-run
-./quattro-refinements.sh --remember-geometry --yes
-./quattro-refinements.sh --swap-alt-super --macos-super-k --yes
-./quattro-refinements.sh --nvim --yes
+./scripts/quattro-refinements.sh
+./scripts/quattro-refinements.sh --dock --bindings --dry-run
+./scripts/quattro-refinements.sh --display-scale --dock-cycle --rounding 5 --dry-run
+./scripts/quattro-refinements.sh --capture-session --dry-run
+./scripts/quattro-refinements.sh --remember-geometry --yes
+./scripts/quattro-refinements.sh --swap-alt-super --macos-super-k --yes
+./scripts/quattro-refinements.sh --nvim --yes
+./scripts/quattro-refinements.sh --natural-scroll --developer-tools --persistent-journal --dry-run
 ```
 
 Explicit flags select the optional features. `--yes` confirms the selected actions,

@@ -114,9 +114,6 @@ class DesktopRefinementsTests(unittest.TestCase):
         return hypr
 
     def test_nvim_copy_preserves_files_is_idempotent_and_runs_in_neovim(self):
-        source=(ROOT/'unattended-setup.sh').read_text()
-        self.assertIn(refine.NVIM_WHICHWRAP,source)
-        self.assertIn(refine.NVIM_DOWN_KEYMAP,source)
         for existing in [False,True]:
             with self.subTest(existing=existing),tempfile.TemporaryDirectory() as temporary:
                 home=Path(temporary);directory=home/'.config/nvim/lua/config'
@@ -142,8 +139,8 @@ class DesktopRefinementsTests(unittest.TestCase):
                         'vim.api.nvim_win_set_cursor(0,{1,0});assert(down.callback()=="j")\n'
                         'vim.api.nvim_win_set_cursor(0,{2,0});assert(down.callback()=="$")\n'
                         'print("NVIM_ARROW_KEYS_OK")\n')
-                    result=subprocess.run(['nvim','--headless','-u','NONE','-i','NONE','-c',
-                        'lua dofile('+json.dumps(str(script))+')','-c','qa!'],capture_output=True,text=True,timeout=15)
+                    result=subprocess.run(['nvim','-n','--headless','-u','NONE','-i','NONE','-c',
+                        'lua dofile('+json.dumps(str(script))+')','-c','qa!'],capture_output=True,text=True,timeout=15,env={**os.environ,'NVIM_LOG_FILE':str(home/'nvim.log')})
                     self.assertEqual(result.returncode,0,result.stdout+result.stderr)
                     self.assertIn('NVIM_ARROW_KEYS_OK',result.stdout+result.stderr)
                 refine.restore_backup(backup,home)

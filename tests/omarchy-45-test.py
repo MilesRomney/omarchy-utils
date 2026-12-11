@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-SOURCE=(ROOT/'unattended-setup.sh').read_text()
+SOURCE=(ROOT/'scripts/unattended-setup.sh').read_text()
 AUTOLOCK=SOURCE[SOURCE.index('# >>> HYPR AUTOLOCK LIB >>>'):SOURCE.index('# <<< HYPR AUTOLOCK LIB <<<')]
 
 
@@ -57,38 +57,6 @@ class Omarchy45Tests(unittest.TestCase):
             result=execute(function('setup_add_initramfs_file')+'setup_add_initramfs_file "$1" /root/key\n',[path])
             self.assertNotEqual(result.returncode,0)
             self.assertEqual(path.read_text(),content)
-
-    def natural(self,base,main,legacy=False):
-        home=base/'home';hypr=home/'.config/hypr';hypr.mkdir(parents=True)
-        target=hypr/('hyprland.conf' if legacy else 'hyprland.lua');target.write_text(main)
-        markers='\n'.join(line for line in SOURCE.splitlines() if re.match(r'^HYPR_NATURAL_SCROLL_\w+=',line))+'\n'
-        script=AUTOLOCK+'\n'+markers+function('hypr_filter_marked_block')+function('hypr_enable_natural_scroll')
-        result=execute(script+'hypr_enable_natural_scroll "$1" "$(id -un)"\nhypr_enable_natural_scroll "$1" "$(id -un)"\n',[home])
-        self.assertEqual(result.returncode,0,result.stderr)
-        return hypr,target
-
-    def test_natural_scroll_uses_loaded_lua_module_with_comments_and_quotes(self):
-        for quote in ['"',"'"]:
-            with self.subTest(quote=quote),tempfile.TemporaryDirectory() as temporary:
-                main=f'require({quote}hypr.input{quote}) -- my input\n'
-                hypr,target=self.natural(Path(temporary),main)
-                self.assertEqual(target.read_text(),main)
-                text=(hypr/'input.lua').read_text()
-                self.assertIn('natural_scroll = true, touchpad = { natural_scroll = true }',text)
-                self.assertEqual(text.count('-- Reverse mouse scroll wheel direction'),1)
-                subprocess.run(['luac','-p',str(hypr/'input.lua')],check=True)
-
-    def test_custom_lua_receives_the_override_without_an_unloaded_module(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            hypr,target=self.natural(Path(temporary),'-- Custom bootstrap\n')
-            self.assertFalse((hypr/'input.lua').exists())
-            self.assertIn('natural_scroll = true',target.read_text())
-
-    def test_legacy_conf_stays_legacy(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            hypr,target=self.natural(Path(temporary),'source = base.conf\n',True)
-            self.assertFalse((hypr/'input.lua').exists())
-            self.assertIn('input {\n  natural_scroll = true\n  touchpad {\n    natural_scroll = true\n  }\n}',target.read_text())
 
     def test_autostart_trailing_comment_preserves_entrypoint(self):
         with tempfile.TemporaryDirectory() as temporary:

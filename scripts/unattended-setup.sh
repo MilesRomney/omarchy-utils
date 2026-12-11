@@ -5,6 +5,7 @@
 # Supports Omarchy 3.x and Omarchy Quattro (4.x).
 
 set -e  # Exit on error
+REPO_ROOT="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # Reattach stdin to terminal if piped
 if [ ! -t 0 ]; then
@@ -20,14 +21,12 @@ echo "unattended remote access (or as a server). You will have these options:"
 echo ""
 echo "  1. Configure networking for a static IP, and set up SSH access"
 echo "  2. Install additional packages through the pacman package manager"
-echo "  3. Manage keybindings"
-echo "  4. Reverse mouse wheel and touchpad scroll direction (natural scrolling)"
-echo "  5. Configure Neovim arrow-key line wrapping"
-echo "  6. Configure disk auto-decryption on boot (with options for mitigating security risk)"
-echo "  7. Configure headless boot (boot to text console; GUI launches on demand)"
-echo "  8. Disable system suspend/hibernate (recommended for unattended servers)"
-echo "  9. Enable persistent system journal logging"
-echo "  10. Install common AI workstation packages (Python, Docker, monitoring tools)"
+echo "  Desktop/input/Neovim preferences live in scripts/quattro-refinements.sh or wizard.py"
+echo "  3. Configure disk auto-decryption on boot (with options for mitigating security risk)"
+echo "  4. Configure headless boot (boot to text console; GUI launches on demand)"
+echo "  5. Disable system suspend/hibernate (recommended for unattended servers)"
+echo "  6. Enable persistent system journal logging"
+echo "  7. Install developer tooling, remote utilities, and optional Docker access"
 echo ""
 echo "Brought to you by Miles David Romney at V42 and The Chief Innovator:"
 echo "https://www.linkedin.com/in/miles-david-romney-8b11a4/"
@@ -531,109 +530,6 @@ hypr_remove_autolock() {
 }
 # <<< HYPR AUTOLOCK LIB <<<
 
-HYPR_NATURAL_SCROLL_LUA_MARKER="-- Reverse mouse scroll wheel direction"
-HYPR_NATURAL_SCROLL_LUA_END_MARKER="-- End reverse mouse scroll wheel direction"
-HYPR_NATURAL_SCROLL_CONF_MARKER="# Reverse mouse scroll wheel direction"
-HYPR_NATURAL_SCROLL_CONF_END_MARKER="# End reverse mouse scroll wheel direction"
-
-hypr_filter_marked_block() {
-    local config="$1"
-    local start="$2"
-    local end="$3"
-
-    awk -v start="$start" -v end="$end" '
-        $0 == start { in_block = 1; next }
-        in_block && $0 == end { in_block = 0; next }
-        in_block { next }
-        { print }
-    ' "$config"
-}
-
-hypr_enable_natural_scroll() {
-    local user_home="$1"
-    local owner="$2"
-    local hypr_dir="$user_home/.config/hypr"
-    local lua_config="$hypr_dir/input.lua"
-    local conf_config="$hypr_dir/input.conf"
-    local hyprland_lua="$hypr_dir/hyprland.lua"
-    local hyprland_conf="$hypr_dir/hyprland.conf"
-    local target
-    local style
-    local tmp_file
-    local start_marker
-    local end_marker
-    local target_existed=false
-
-    if [[ ! -d "$hypr_dir" ]]; then
-        echo "⚠ Warning: No Hyprland config directory at $hypr_dir; scroll direction was not changed." >&2
-        return 1
-    fi
-
-    if [[ -f "$hyprland_lua" ]]; then
-        if grep -Eq "^[[:space:]]*require[[:space:]]*\\([[:space:]]*['\"]hypr\\.input['\"][[:space:]]*\\)[[:space:]]*(--.*)?$" "$hyprland_lua"; then
-            target="$lua_config"
-        else
-            target="$hyprland_lua"
-        fi
-        style=lua
-        start_marker="$HYPR_NATURAL_SCROLL_LUA_MARKER"
-        end_marker="$HYPR_NATURAL_SCROLL_LUA_END_MARKER"
-    elif [[ -f "$conf_config" ]]; then
-        target="$conf_config"
-        style=conf
-        start_marker="$HYPR_NATURAL_SCROLL_CONF_MARKER"
-        end_marker="$HYPR_NATURAL_SCROLL_CONF_END_MARKER"
-    elif [[ -f "$hyprland_conf" ]]; then
-        target="$hyprland_conf"
-        style=conf
-        start_marker="$HYPR_NATURAL_SCROLL_CONF_MARKER"
-        end_marker="$HYPR_NATURAL_SCROLL_CONF_END_MARKER"
-    else
-        echo "⚠ Warning: No Hyprland input config was found in $hypr_dir; scroll direction was not changed." >&2
-        return 1
-    fi
-
-    [[ -f "$target" ]] && target_existed=true
-    if ! hypr_make_backup "$target" "$owner"; then
-        return 1
-    fi
-    if ! tmp_file=$(mktemp "$(dirname "$target")/.hypr-natural-scroll.XXXXXX"); then
-        echo "⚠ Error: Could not create a temporary file beside $target" >&2
-        return 1
-    fi
-
-    if [[ -f "$target" ]]; then
-        if ! hypr_filter_marked_block "$target" "$start_marker" "$end_marker" > "$tmp_file"; then
-            rm -f "$tmp_file"
-            return 1
-        fi
-    fi
-
-    {
-        printf '%s\n' "$start_marker"
-        if [[ "$style" == lua ]]; then
-            printf 'hl.config({ input = { natural_scroll = true, touchpad = { natural_scroll = true } } })\n'
-        else
-            printf 'input {\n  natural_scroll = true\n  touchpad {\n    natural_scroll = true\n  }\n}\n'
-        fi
-        printf '%s\n' "$end_marker"
-    } >> "$tmp_file"
-
-    if ! hypr_set_file_metadata "$tmp_file" "$owner" || ! mv "$tmp_file" "$target"; then
-        rm -f "$tmp_file"
-        echo "⚠ Error: Could not safely update $target" >&2
-        return 1
-    fi
-
-    if [[ "$style" == lua ]] && command -v luac >/dev/null 2>&1 && ! luac -p "$target"; then
-        hypr_restore_backup "$target" "$owner" "$target_existed" || true
-        echo "⚠ Error: Lua validation failed; restored $target from backup." >&2
-        return 1
-    fi
-
-    echo "✓ Reversed mouse wheel and touchpad scroll direction in $target"
-}
-
 setup_wifi_profile_uuid() {
     local uuid profile_type
     uuid=$(nmcli -g connection.uuid connection show "$1" 2>/dev/null) || return 1
@@ -925,157 +821,6 @@ else
     echo "Package installation skipped."
 fi
 
-# ============================================
-# SECTION 3: KEYBINDING CONFIGURATION
-# ============================================
-
-echo ""
-read -p "Would you like to swap the SPECIAL and ALT keybindings? If you're a Mac user, you may find this helpful. If you're a Windows user, you will not. [y/N]: " SWAP_KEYS
-SWAP_KEYS=${SWAP_KEYS:-N}
-
-if [[ "$SWAP_KEYS" =~ ^[Yy]$ ]]; then
-    echo ""
-    echo "=== Keybinding Configuration ==="
-    echo ""
-    
-    # Install keyd
-    echo "Installing keyd..."
-    if ! command -v keyd &> /dev/null; then
-        setup_install_packages keyd
-        echo "✓ keyd installed"
-    else
-        echo "✓ keyd already installed"
-    fi
-    
-    # Create keyd config directory if it doesn't exist
-    echo "Creating keyd configuration..."
-    mkdir -p /etc/keyd
-    
-    # Create the configuration file
-    tee /etc/keyd/default.conf > /dev/null << 'EOF'
-[ids]
-*
-
-[main]
-# Swap Super (Meta) and Alt keys
-leftmeta = leftalt
-leftalt = leftmeta
-rightmeta = rightalt
-rightalt = rightmeta
-EOF
-    
-    echo "✓ Configuration file created at /etc/keyd/default.conf"
-    
-    # Enable and start keyd service
-    echo "Enabling and starting keyd service..."
-    systemctl enable keyd
-    systemctl restart keyd
-    
-    # Check if service is running
-    if systemctl is-active --quiet keyd; then
-        echo "✓ keyd service is running"
-        echo "✓ Super and Alt keys are now swapped system-wide"
-        echo ""
-        echo "  To undo: sudo systemctl stop keyd && sudo systemctl disable keyd"
-        echo "  To modify: edit /etc/keyd/default.conf then sudo systemctl restart keyd"
-    else
-        echo "⚠ Warning: keyd service failed to start"
-        echo "  Check logs with: journalctl -u keyd"
-    fi
-else
-    echo "Keybinding configuration skipped."
-fi
-
-# ============================================
-# SECTION 4: MOUSE SCROLL DIRECTION
-# ============================================
-
-echo ""
-read -p "Would you like to reverse mouse wheel and touchpad scroll direction (natural scrolling)? [y/N]: " REVERSE_SCROLL
-REVERSE_SCROLL=${REVERSE_SCROLL:-N}
-
-if [[ "$REVERSE_SCROLL" =~ ^[Yy]$ ]]; then
-    echo ""
-    echo "=== Mouse Scroll Direction ==="
-    echo ""
-    echo "This enables Hyprland natural scrolling for the mouse wheel and touchpad."
-    echo ""
-
-    USER_HOME=$(eval echo ~$PRIMARY_USER)
-    if hypr_enable_natural_scroll "$USER_HOME" "$PRIMARY_USER"; then
-        echo "  Natural scrolling enabled for the mouse wheel and touchpad."
-    else
-        echo "⚠ Scroll direction was not changed."
-        REVERSE_SCROLL="N"
-    fi
-else
-    echo "Scroll direction left at the default."
-fi
-
-# ============================================
-# SECTION 5: NEOVIM CONFIGURATION
-# ============================================
-
-echo ""
-read -p "Would you like to configure Neovim arrow-key line wrapping? [Y/n]: " CONFIGURE_NVIM
-CONFIGURE_NVIM=${CONFIGURE_NVIM:-Y}
-
-if [[ "$CONFIGURE_NVIM" =~ ^[Yy]$ ]]; then
-    echo ""
-    echo "=== Neovim Configuration ==="
-    echo ""
-
-    NVIM_HOME=$(eval echo ~$PRIMARY_USER)
-    NVIM_CONFIG_DIR="$NVIM_HOME/.config/nvim"
-    NVIM_LUA_CONFIG_DIR="$NVIM_CONFIG_DIR/lua/config"
-    NVIM_OPTIONS_FILE="$NVIM_LUA_CONFIG_DIR/options.lua"
-    NVIM_KEYMAPS_FILE="$NVIM_LUA_CONFIG_DIR/keymaps.lua"
-
-    mkdir -p "$NVIM_LUA_CONFIG_DIR"
-
-    if [[ ! -f "$NVIM_OPTIONS_FILE" ]]; then
-        cat > "$NVIM_OPTIONS_FILE" <<'EOF'
--- Options are automatically loaded before lazy.nvim startup
--- Add any additional options here
-EOF
-    fi
-
-    if ! grep -Fq 'vim.opt.whichwrap:append("<,>,[,]")' "$NVIM_OPTIONS_FILE"; then
-        echo 'vim.opt.whichwrap:append("<,>,[,]")' >> "$NVIM_OPTIONS_FILE"
-        echo "✓ Enabled left/right arrow wrapping across line boundaries"
-    else
-        echo "✓ Left/right arrow wrapping is already configured"
-    fi
-
-    if [[ ! -f "$NVIM_KEYMAPS_FILE" ]]; then
-        cat > "$NVIM_KEYMAPS_FILE" <<'EOF'
--- Keymaps are automatically loaded on the VeryLazy event
--- Add any additional keymaps here
-EOF
-    fi
-
-    if ! grep -Fq 'Move down or to end of final line' "$NVIM_KEYMAPS_FILE"; then
-        cat >> "$NVIM_KEYMAPS_FILE" <<'EOF'
-vim.keymap.set("n", "<Down>", function()
-  if vim.fn.line(".") == vim.fn.line("$") then
-    return "$"
-  end
-
-  return "j"
-end, { expr = true, desc = "Move down or to end of final line" })
-EOF
-        echo "✓ Configured down arrow to move to the end of the final line"
-    else
-        echo "✓ Final-line down arrow behavior is already configured"
-    fi
-
-    chown -R $PRIMARY_USER:$PRIMARY_USER "$NVIM_CONFIG_DIR"
-    echo "✓ Neovim configuration updated for $PRIMARY_USER"
-else
-    echo "Neovim configuration skipped."
-fi
-
-
 # >>> INITRAMFS FILE LIB >>>
 setup_add_initramfs_file() {
     local config="$1" keyfile="$2" tmp_file
@@ -1105,7 +850,7 @@ setup_add_initramfs_file() {
 # <<< INITRAMFS FILE LIB <<<
 
 # ============================================
-# SECTION 6: DISK AUTO-DECRYPTION
+# SECTION 3: DISK AUTO-DECRYPTION
 # ============================================
 
 echo ""
@@ -1607,7 +1352,7 @@ else
 fi
 
 # ============================================
-# SECTION 7: HEADLESS BOOT MODE
+# SECTION 4: HEADLESS BOOT MODE
 # ============================================
 
 echo ""
@@ -1720,7 +1465,7 @@ else
 fi
 
 # ============================================
-# SECTION 8: DISABLE SUSPEND/HIBERNATE
+# SECTION 5: DISABLE SUSPEND/HIBERNATE
 # ============================================
 
 echo ""
@@ -1751,7 +1496,7 @@ HandleLidSwitchDocked=ignore
 HandleLidSwitchExternalPower=ignore
 IdleAction=ignore
 LOGIND_EOF
-    systemctl restart systemd-logind &>/dev/null || true
+    # Read logind changes on reboot; restarting it can terminate the desktop.
     echo "✓ logind configured to ignore power/lid events"
 
     echo ""
@@ -1766,7 +1511,7 @@ else
 fi
 
 # ============================================
-# SECTION 9: PERSISTENT JOURNAL LOGGING
+# SECTION 6: PERSISTENT JOURNAL LOGGING
 # ============================================
 
 echo ""
@@ -1782,24 +1527,7 @@ if [[ "$ENABLE_PERSISTENT_LOGS" =~ ^[Yy]$ ]]; then
     echo "Logs are capped at 2GB total to prevent unbounded disk usage."
     echo ""
 
-    # Create the persistent journal directory
-    mkdir -p /var/log/journal
-    systemd-tmpfiles --create --prefix /var/log/journal &>/dev/null
-
-    # Configure retention limits
-    JOURNAL_CONF="/etc/systemd/journald.conf.d/persistent.conf"
-    mkdir -p /etc/systemd/journald.conf.d
-    cat > "$JOURNAL_CONF" <<'JOURNAL_EOF'
-# Persistent journal with bounded disk usage
-[Journal]
-Storage=persistent
-SystemMaxUse=2G
-SystemKeepFree=2G
-SystemMaxFileSize=128M
-MaxRetentionSec=1month
-JOURNAL_EOF
-
-    systemctl restart systemd-journald
+    /usr/bin/python3 "$REPO_ROOT/scripts/system-options.py" persistent-journal --yes
     echo "✓ Persistent journal enabled (max 2GB, 1-month retention)"
     echo ""
     echo "Useful commands:"
@@ -1812,113 +1540,20 @@ else
 fi
 
 # ============================================
-# SECTION 10: AI WORKSTATION PACKAGES
-# ============================================
+# Developer tooling is independent of Docker services/groups and remote access.
+read -r -p "Install developer tools (Python environments, build tools and system/GPU monitoring)? [y/N]: " INSTALL_DEVELOPER_TOOLS
+if [[ "$INSTALL_DEVELOPER_TOOLS" =~ ^[Yy]$ ]]; then
+    /usr/bin/python3 "$REPO_ROOT/scripts/system-options.py" developer-tools --yes
+fi
 
-echo ""
-read -p "Would you like to install additional AI workstation packages? (Python tooling, monitoring, etc.) [y/N]: " INSTALL_AI_PACKAGES
-INSTALL_AI_PACKAGES=${INSTALL_AI_PACKAGES:-N}
-
-if [[ "$INSTALL_AI_PACKAGES" =~ ^[Yy]$ ]]; then
-    echo ""
-    echo "=== Installing AI Workstation Packages ==="
-    echo ""
-    echo "This will install packages commonly needed for AI work that are NOT already"
-    echo "shipped with Omarchy's base install."
-    echo ""
-    echo "Already provided by Omarchy (will NOT be reinstalled):"
-    echo "  Python (via base deps), git, btop, tmux, jq, docker, docker-compose"
-    if [[ "$OMARCHY_IS_QUATTRO" == true ]]; then
-        echo "  Quattro does NOT add your user to the docker group by default"
-        echo "  (that group is root-equivalent). This script can still add it if missing."
-    else
-        echo "  (Older Omarchy pre-configured docker group membership for your user.)"
-    fi
-    echo ""
-    echo "Additional packages to install:"
-    echo ""
-    echo "  Python ecosystem (beyond what Omarchy ships):"
-    echo "    python-pip python-virtualenv python-pipx"
-    echo ""
-    echo "  Build tools:"
-    echo "    base-devel  (gcc, make, autotools — needed to build Python wheels"
-    echo "                 with native components, e.g., flash-attn, bitsandbytes)"
-    echo ""
-    echo "  Monitoring (beyond btop):"
-    echo "    nvtop       (real-time NVIDIA GPU monitoring)"
-    echo "    iotop       (per-process disk I/O monitoring)"
-    echo "    htop        (some prefer over btop)"
-    echo "    lm_sensors  (CPU/motherboard temperature reading)"
-    echo "    smartmontools (SSD health monitoring; smartctl)"
-    echo ""
-    echo "  Utilities:"
-    echo "    rsync       (efficient file sync, useful for moving model files)"
-    echo "    mosh        (resilient SSH replacement; survives network drops)"
-    echo ""
-    read -p "Proceed with installation? [Y/n]: " CONFIRM_AI_PACKAGES
-    CONFIRM_AI_PACKAGES=${CONFIRM_AI_PACKAGES:-Y}
-
-    if [[ "$CONFIRM_AI_PACKAGES" =~ ^[Yy]$ ]]; then
-        echo "Installing packages (this may take a few minutes)..."
-        if setup_install_packages \
-            python-pip python-virtualenv python-pipx \
-            base-devel \
-            nvtop iotop htop \
-            lm_sensors smartmontools \
-            rsync mosh; then
-            echo "✓ Packages installed"
-        else
-            echo "⚠ Package installation failed; Docker configuration was skipped."
-            INSTALL_AI_PACKAGES="N"
-        fi
-
-        if [[ "$INSTALL_AI_PACKAGES" != "N" ]]; then
-        # Verify docker is functional. Quattro leaves the user out of the docker
-        # group on purpose (sudoless docker is root-equivalent); add it only if missing.
-        echo ""
-        echo "Verifying Docker configuration..."
-        if systemctl is-enabled docker.service &>/dev/null; then
-            echo "✓ Docker service is enabled"
-        else
-            echo "Docker service not enabled; enabling now..."
-            systemctl enable docker.service
-            echo "✓ Docker service enabled"
-        fi
-
-        if groups "$PRIMARY_USER" | grep -q docker; then
-            echo "✓ $PRIMARY_USER is in docker group"
-        else
-            echo "$PRIMARY_USER is not in the docker group."
-            echo "⚠ Adding a user to the docker group is equivalent to passwordless root."
-            usermod -aG docker "$PRIMARY_USER"
-            echo "✓ Added $PRIMARY_USER to docker group (reboot or re-login to take effect)"
-        fi
-
-        echo ""
-        echo "✓ AI workstation packages configured."
-        echo ""
-        echo "Quick references:"
-        echo "  Python isolated environments:"
-        echo "    python -m venv ~/.venvs/myenv && source ~/.venvs/myenv/bin/activate"
-        echo "    pipx install <tool>          # for CLI tools in isolation"
-        echo "  GPU monitoring:"
-        echo "    nvtop                        # NVIDIA GPUs (interactive)"
-        echo "    nvidia-smi -l 1              # NVIDIA, refreshing every second"
-        echo "  System monitoring:"
-        echo "    btop                         # general system (Omarchy default)"
-        echo "    iotop                        # disk I/O per process"
-        echo "    sensors                      # CPU/board temps (run sensors-detect first)"
-        echo "    smartctl -a /dev/nvme0       # SSD health"
-        echo "  Resilient remote sessions:"
-        echo "    mosh user@host               # SSH replacement that survives reconnects"
-        fi
-
-    else
-        echo "AI workstation packages skipped."
-        INSTALL_AI_PACKAGES="N"
-    fi
-else
-    echo "AI workstation packages skipped."
+# Remote workstation support (desktop/developer preferences live in Quattro).
+read -r -p "Install remote utilities (rsync and mosh)? [y/N]: " INSTALL_REMOTE_TOOLS
+if [[ "$INSTALL_REMOTE_TOOLS" =~ ^[Yy]$ ]]; then
+    setup_install_packages rsync mosh
+fi
+read -r -p "Enable Docker and grant $PRIMARY_USER Docker-group access (root-equivalent)? [y/N]: " CONFIGURE_DOCKER
+if [[ "$CONFIGURE_DOCKER" =~ ^[Yy]$ ]]; then
+    /usr/bin/python3 "$REPO_ROOT/scripts/system-options.py" docker-access --user "$PRIMARY_USER" --yes
 fi
 
 # ============================================
@@ -1937,15 +1572,6 @@ fi
 if [[ "$PACKAGES" != "none" && -n "$PACKAGES" ]]; then
     echo "  ✓ Additional packages installed"
 fi
-if [[ "$SWAP_KEYS" =~ ^[Yy]$ ]]; then
-    echo "  ✓ Keybindings swapped (SUPER ↔ ALT)"
-fi
-if [[ "$REVERSE_SCROLL" =~ ^[Yy]$ ]]; then
-    echo "  ✓ Mouse wheel and touchpad scrolling reversed (natural scrolling)"
-fi
-if [[ "$CONFIGURE_NVIM" =~ ^[Yy]$ ]]; then
-    echo "  ✓ Neovim arrow-key behavior configured"
-fi
 if [[ "$CONFIGURE_LUKS" =~ ^[Yy]$ ]]; then
     echo "  ✓ Disk auto-decryption configured"
 fi
@@ -1958,8 +1584,14 @@ fi
 if [[ "$ENABLE_PERSISTENT_LOGS" =~ ^[Yy]$ ]]; then
     echo "  ✓ Persistent journal logging enabled"
 fi
-if [[ "$INSTALL_AI_PACKAGES" =~ ^[Yy]$ ]]; then
-    echo "  ✓ AI workstation packages installed"
+if [[ "$INSTALL_DEVELOPER_TOOLS" =~ ^[Yy]$ ]]; then
+    echo "  ✓ Developer tooling installed"
+fi
+if [[ "$INSTALL_REMOTE_TOOLS" =~ ^[Yy]$ ]]; then
+    echo "  ✓ Remote utilities installed"
+fi
+if [[ "$CONFIGURE_DOCKER" =~ ^[Yy]$ ]]; then
+    echo "  ✓ Docker access configured"
 fi
 echo ""
 read -p "Would you like to reboot now to apply all changes? [y/N]: " REBOOT_NOW

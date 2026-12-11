@@ -1,0 +1,13 @@
+{
+  "rounding": { "pixels": 8 },
+  "packages": { "packages": "jq ripgrep" },
+  "ssh": { "port": 22 },
+  "network": {
+    "interface": "eth0",
+    "address": "192.0.2.40/24",
+    "gateway": "192.0.2.1",
+    "dns": "192.0.2.1",
+    "profile": ""
+  },
+  "login-security": { "mode": "lock" }
+}

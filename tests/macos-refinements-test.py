@@ -22,7 +22,7 @@ class MacRefinementsTests(unittest.TestCase):
             home=Path(d);hypr=home/'.config/hypr';hypr.mkdir(parents=True)
             (hypr/'hyprland.lua').write_text('require("hypr.bindings")\n')
             (hypr/'bindings.lua').write_text('-- personal bindings\n')
-            answers=['n','n','','','n','n','n','n','n','n','n','n','n']
+            answers=['n','n','','']+['n']*12
             output=io.StringIO()
             with patch.object(refine.Path,'home',return_value=home), patch.object(refine.os,'geteuid',return_value=1000), \
                  patch.object(refine.sys,'argv',['quattro-refinements.sh','--dry-run']), \
@@ -48,8 +48,8 @@ class MacRefinementsTests(unittest.TestCase):
         with patch('builtins.input',return_value='n'):
             self.assertFalse(refine.ask(refine.SUPER_K_QUESTION,True,' [n/Y]: '))
 
-    def test_legacy_swap_matches_unattended_setup_and_is_recognized_without_rewriting(self):
-        text=(ROOT/'unattended-setup.sh').read_text().split("tee /etc/keyd/default.conf > /dev/null << 'EOF'\n",1)[1].split('\nEOF',1)[0]+'\n'
+    def test_legacy_unattended_swap_is_recognized_without_rewriting(self):
+        text='[ids]\n*\n[main]\nleftmeta = leftalt\nleftalt = leftmeta\nrightmeta = rightalt\nrightalt = rightmeta\n'
         for key,value in macos_keys.LEGACY_SWAPS.items():self.assertIn(key+' = '+value,text)
         self.assertEqual(macos_keys.swapped_config(text,preserve_legacy=True),text)
         self.assertIn('leftmeta = layer(alt)',macos_keys.swapped_config(text))
