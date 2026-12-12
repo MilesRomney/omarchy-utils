@@ -31,6 +31,9 @@ def install_command(option):
 
 
 def reload_user(feature):
+    if feature in ("game-mode", "game-center"):
+        subprocess.run(["omarchy-shell", "shell", "rescanPlugins"], check=True)
+        return
     if feature in {"dock", "steam-shaders", "themify"}:
         subprocess.run(["omarchy", "restart", "shell"], check=True)
     if feature not in {
@@ -156,11 +159,13 @@ def disable_user(feature, home, state, config):
                     0o644,
                 )
             )
-    elif feature in {"confirm-close", "zen-app", "steam-shaders"}:
+    elif feature in {"confirm-close", "zen-app", "steam-shaders", "game-mode", "game-center"}:
         script = {
             "confirm-close": "install-confirm-close-window.sh",
             "zen-app": "install-zen-app.sh",
             "steam-shaders": "install-shader-watcher.sh",
+            "game-mode": "install-game-mode.sh",
+            "game-center": "install-game-center.sh",
         }[feature]
         subprocess.run(
             [

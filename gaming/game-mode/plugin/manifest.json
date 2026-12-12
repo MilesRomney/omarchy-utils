@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "omarchyutils.game-mode",
+  "name": "Game mode",
+  "version": "1.0.0",
+  "author": "OmarchyUtils",
+  "description": "Reversible background CPU limits while Steam games run",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Widget.qml" },
+  "barWidget": {
+    "displayName": "Game mode",
+    "description": "Background workload limits and protected games",
+    "category": "System",
+    "allowMultiple": false
+  }
+}

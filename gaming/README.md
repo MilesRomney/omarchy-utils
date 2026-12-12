@@ -1,9 +1,28 @@
-# Steam and game optimization: findings and proposed additions
+# Steam and game optimization
 
 Reviewed on 2026-12-11 against earlier Codex chats and the installed Omarchy 4.5
 host. The observations below have different causes; they should not become a
 single global “performance fix.” No games, containers, or agent/build jobs were
 stopped during this review, and no game settings or GPU clocks were changed.
+
+## Game Center is available
+
+[Game Center](game-center/README.md) combines Optimizer and Shader Workshop in one native Omarchy tray control, with
+reversible CPU limits for background applications and identified local CI builds.
+Automatic mode follows verified Steam games; On and Off provide manual control.
+The default shared background budget is four logical CPUs, with desktop, audio,
+input, Steam, games and voice chat protected. The OmarchyUtils wizard includes
+this as **Game Center**.
+
+```bash
+./installers/install-game-center.sh
+game-mode auto --json
+```
+
+The controller records prior limits before changing them and restores them when
+gaming ends, mode is turned off, or its service exits. It leaves jobs running.
+See the applet documentation for selection rules, Docker restoration semantics,
+and recovery commands.
 
 ## Findings from the earlier chats
 
@@ -52,9 +71,9 @@ The watcher update and wizard integration are implemented. See
    GameMode, overlay choices and optional gamescope individually. Store the
    previous per-game options and require Steam to be closed before editing its
    configuration. Use AppIDs rather than process-name guesses.
-3. **Gaming mode for background workloads.** Apply reversible runtime resource
-   limits to selected agent/test/build units and explicitly selected containers.
-   Show the affected workloads before activation and preserve their prior limits.
+3. **Gaming mode for background workloads — implemented.** The native
+   [Game mode applet](game-mode/README.md) applies reversible CPU limits and shows
+   affected applications and CI builds. Broader container policies remain explicit.
 
 [MangoHud](https://github.com/flightlessmango/MangoHud) provides frame-time/FPS
 telemetry and logging for comparisons. [GameMode](https://github.com/FeralInteractive/gamemode)
@@ -98,5 +117,7 @@ Recommended design:
   for renderer-specific cache/HUD controls.
 
 A blanket cap on every non-game process is not recommended. It would include
-services the game and desktop require and could worsen latency. A scoped gaming
-mode is feasible and worth implementing; it is not activated by this update.
+services the game and desktop require and could worsen latency. The scoped
+[Game mode applet](game-mode/README.md) implements CPU control with explicit
+protection and restoration; the broader diagnostics and per-game experiments
+above remain separate.

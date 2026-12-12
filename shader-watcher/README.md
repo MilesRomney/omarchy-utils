@@ -2,6 +2,12 @@
 
 # Shader workshop
 
+The tray interface is now **[Game Center](../gaming/game-center/README.md)** with
+**Optimizer** and **Shader Workshop** tabs. The existing engine and CLI remain
+available. Install or update the unified interface with
+`./installers/install-game-center.sh`.
+
+
 An Omarchy tray applet that follows Steam’s Vulkan shader work and gives all of
 its compiler workers one shared CPU budget. The panel uses Omarchy’s own colors,
 fonts, spacing, corners and popup behavior, and follows theme changes live.

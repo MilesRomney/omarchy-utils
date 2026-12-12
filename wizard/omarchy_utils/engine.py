@@ -13,7 +13,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from .actions import install_command
-from .catalog import BY_ID, OPTIONS
+from .catalog import BY_ID, OPTIONS, GAMING_ALIASES
 from .history import History
 from .system import DEVELOPER_PACKAGES, validate
 
@@ -229,6 +229,8 @@ class Engine:
                 "confirm-close",
                 "zen-app",
                 "steam-shaders",
+                "game-mode",
+                "game-center",
                 "bluetooth-cache",
                 "legacy-menu-favs",
             }:
@@ -273,6 +275,26 @@ class Engine:
                         unit and active and plugin,
                         "Steam shader applet, user unit and active service checked.",
                         partial=unit or plugin,
+                    )
+                if feature == "game-mode":
+                    unit = (home / ".config/systemd/user/game-mode.service").exists()
+                    active = c.command("systemctl", "--user", "is-active", "game-mode.service")[1] == "active"
+                    plugin = (home / ".config/omarchy/plugins/omarchyutils.game-mode/Widget.qml").exists()
+                    return result(
+                        unit and active and plugin,
+                        "Game mode tray applet, recovery-capable user unit and active supervisor checked.",
+                        partial=unit or plugin,
+                    )
+                if feature == "game-center":
+                    units = all((home / ".config/systemd/user" / name).exists()
+                                for name in ("game-mode.service", "shader-watcher.service"))
+                    active = all(c.command("systemctl", "--user", "is-active", name)[1] == "active"
+                                 for name in ("game-mode.service", "shader-watcher.service"))
+                    plugin = (home / ".config/omarchy/plugins/omarchyutils.game-center/Widget.qml").exists()
+                    return result(
+                        units and active and plugin,
+                        "Unified Game Center and both active worker services checked.",
+                        partial=units or plugin,
                     )
                 if feature == "bluetooth-cache":
                     return result(
@@ -782,6 +804,8 @@ class Engine:
 
     def plan(self, features, configs=None, interactive=False, undo=False):
         configs = configs or {}
+        features = list(dict.fromkeys(GAMING_ALIASES.get(feature, feature) for feature in features))
+        configs = {GAMING_ALIASES.get(feature, feature): value for feature, value in configs.items()}
         steps = []
         errors = []
         if not features:

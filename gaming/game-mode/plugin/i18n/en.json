@@ -1,0 +1,49 @@
+{
+  "title": "Game mode",
+  "subtitle": "STEAM · HEADROOM",
+  "mode.auto": "Automatic",
+  "mode.on": "On",
+  "mode.off": "Off",
+  "status.active": "Background workloads are throttled",
+  "status.armed": "Ready when a Steam game starts",
+  "status.off": "Original workload limits restored",
+  "status.offline": "Game mode watcher is offline",
+  "mode.hint": "Automatic follows running Steam games. Off restores prior limits.",
+  "budget": "BACKGROUND CPU BUDGET",
+  "budget.cpus": {
+    "one": "%1 logical CPU",
+    "other": "%1 logical CPUs"
+  },
+  "budget.hint": "100% = one logical CPU · shared by limited workloads",
+  "budget.less": "More game headroom",
+  "budget.more": "More background work",
+  "usage": "%1% CPU now",
+  "games": "PROTECTED GAMES",
+  "games.none": "Steam and game helpers stay outside the limits",
+  "games.unrestricted": "Excluded from game-mode limits",
+  "workloads": "BACKGROUND WORKLOADS",
+  "workloads.count": {
+    "one": "%1 limited",
+    "other": "%1 limited"
+  },
+  "workloads.emptyActive": "Watching for background workloads",
+  "workloads.emptyIdle": "Limits will appear when game mode activates",
+  "workloads.app": "User workload",
+  "workloads.build": "Build",
+  "workloads.cap": "%1% cap",
+  "protected": {
+    "one": "%1 essential workload protected",
+    "other": "%1 essential workloads protected"
+  },
+  "protected.hint": "Desktop, audio, input and voice chat keep their normal scheduling.",
+  "error": "Needs attention",
+  "action.failed": "Could not save game mode settings. Check the watcher service.",
+  "action.saving": "Saving…",
+  "footer": "Reversible limits · local only",
+  "controls": "A auto · G toggle · Esc close",
+  "tooltip.active": "Game mode active · %1 background workloads · %2% shared CPU budget",
+  "tooltip.idle": "Game mode · %1",
+  "tooltip.offline": "Game mode watcher is offline",
+  "status.recovery": "Some workload limits still need restoration",
+  "status.attention": "Game mode needs attention"
+}

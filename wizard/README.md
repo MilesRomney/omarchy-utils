@@ -210,3 +210,6 @@ bash tests/hypr-autolock-test.sh
 The wizard backend tests use temporary filesystem fixtures and fake command
 execution. UI tests drive the real Textual app with a fake host engine. They do
 not install packages or change the host’s network, services, login or boot policy.
+
+Game Center combines the former gaming entries in one tray UI. The headless
+IDs `game-mode` and `steam-shaders` remain aliases for `game-center`.

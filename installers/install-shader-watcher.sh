@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
-# Install the native Omarchy tray applet and its per-user shader supervisor.
+# Keep engine-specific removal compatible; installation now opens Game Center.
 set -euo pipefail
 root="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-exec /usr/bin/python3 "$root/shader-watcher/install.py" "$@"
+for argument in "$@"; do
+  if [[ $argument == --uninstall ]]; then
+    exec /usr/bin/python3 "$root/shader-watcher/install.py" "$@"
+  fi
+done
+exec /bin/bash "$root/installers/install-game-center.sh" "$@"

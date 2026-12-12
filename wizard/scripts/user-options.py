@@ -32,7 +32,12 @@ def main():
         / "omarchyutils"
     )
     history = History(home, state / "wizard-history", interactive=a.interactive)
-    if history.receipt(a.feature).exists():
+    if a.feature == "game-center":
+        # Its installer owns the legacy tray placements and leaves the two
+        # running engines intact when the unified UI is removed.
+        result = disable_user(a.feature, home, state, json.loads(a.config_json))
+        history.receipt(a.feature).unlink(missing_ok=True)
+    elif history.receipt(a.feature).exists():
 
         def reload():
             if a.feature == "bluetooth-cache":

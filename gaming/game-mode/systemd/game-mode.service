@@ -1,0 +1,20 @@
+[Unit]
+Description=Omarchy gaming headroom and background workload limits
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=@EXECUTABLE@ daemon
+# Recovery also runs after an unexpected daemon exit or a forced termination.
+ExecStopPost=@EXECUTABLE@ recover --json
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=60
+# Applications remain in their original units. Only the controller and its
+# short-lived inspection clients live in this service's control group.
+KillMode=control-group
+
+[Install]
+WantedBy=graphical-session.target

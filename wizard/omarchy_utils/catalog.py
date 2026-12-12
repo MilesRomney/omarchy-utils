@@ -350,6 +350,14 @@ OPTIONS = (
         installer="install-shader-watcher.sh",
     ),
     Option(
+        "game-mode",
+        "Game mode for background workloads",
+        "Applications",
+        "Reserve CPU headroom for Steam games without stopping your work.",
+        "Installs an Omarchy tray control and a reversible user supervisor. Automatic mode limits background applications and CI build containers while a Steam game runs; Steam, games, desktop, audio and voice chat stay outside the limits. The shared background budget defaults to four logical CPUs. Existing limits are restored when the game exits or mode is turned off.",
+        installer="install-game-mode.sh",
+    ),
+    Option(
         "bluetooth-cache",
         "Repair audio/Bluetooth routing",
         "Maintenance",
@@ -366,7 +374,19 @@ OPTIONS = (
         installer="elephantize-omarchy-menu-favs.sh",
     ),
 )
+# Keep old IDs available to scripts while presenting one gaming feature.
+LEGACY_GAMING_OPTIONS = {o.id: o for o in OPTIONS if o.id in ("game-mode", "steam-shaders")}
+OPTIONS = tuple(o for o in OPTIONS if o.id not in LEGACY_GAMING_OPTIONS) + (
+    Option(
+        "game-center", "Game Center", "Applications",
+        "One tray control for game optimization and shader workers.",
+        "Combines Optimizer and Shader Workshop in a theme-aware Game Center. Existing optimizer and shader services retain their settings. Automatic optimization follows games, and each section shows its own CPU budget and activity. Removing the combined UI restores the prior tray placement and retains both services.",
+        installer="install-game-center.sh",
+    ),
+)
 BY_ID = {o.id: o for o in OPTIONS}
+BY_ID.update(LEGACY_GAMING_OPTIONS)
+GAMING_ALIASES = {"game-mode": "game-center", "steam-shaders": "game-center"}
 PRESETS = {
     "server": ("developer-tools", "persistent-journal", "remote-tools"),
     "desktop": ("bindings", "remember-geometry", "natural-scroll", "nvim"),

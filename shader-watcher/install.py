@@ -22,7 +22,7 @@ class InstallError(RuntimeError):
 
 class Installer:
     def __init__(self, source: Path, home: Path | None = None, *, no_start: bool = False,
-                 dry_run: bool = False):
+                 dry_run: bool = False, backend_only: bool | None = None):
         self.source = source.resolve()
         self.home = (home or Path.home()).expanduser().resolve()
         # An explicit home is a complete isolated installation root, also used by tests.
@@ -38,6 +38,8 @@ class Installer:
         self.dry_run = dry_run
         self.backup: Path | None = None
         self.changed: list[str] = []
+        center = self.config / "omarchy/plugins/omarchyutils.game-center/manifest.json"
+        self.backend_only = center.is_file() if backend_only is None else backend_only
 
     def read_shell(self) -> dict:
         if not self.shell.exists():
@@ -159,13 +161,16 @@ class Installer:
             if result.returncode:
                 print("Plugin saved; Omarchy IPC reload was unavailable. It will load at next login.", file=sys.stderr)
 
-    def validate_targets(self) -> None:
-        targets = [self.library, self.library / "shader_watcher.py", self.launcher,
-                   self.service, self.plugin, self.shell]
-        for source in (self.source / "plugin").rglob("*"):
-            if source.is_symlink():
-                raise InstallError(f"Refusing symlinked plugin source: {source}")
-            targets.append(self.plugin / source.relative_to(self.source / "plugin"))
+    def validate_targets(self, *, include_ui: bool | None = None) -> None:
+        if include_ui is None:
+            include_ui = not self.backend_only
+        targets = [self.library, self.library / "shader_watcher.py", self.launcher, self.service]
+        if include_ui:
+            targets.extend([self.plugin, self.shell])
+            for source in (self.source / "plugin").rglob("*"):
+                if source.is_symlink():
+                    raise InstallError(f"Refusing symlinked plugin source: {source}")
+                targets.append(self.plugin / source.relative_to(self.source / "plugin"))
         for target in targets:
             for ancestor in [target, *target.parents]:
                 if ancestor == self.home or ancestor == ancestor.parent:
@@ -173,18 +178,48 @@ class Installer:
                 if ancestor.is_symlink():
                     raise InstallError(f"Refusing installation through symlink: {ancestor}")
 
+    def backend_files(self):
+        return [
+            (self.library / "shader_watcher.py", (self.source / "shader_watcher.py").read_bytes(), 0o644),
+            (self.launcher, self.launcher_content(), 0o755),
+            (self.service, self.service_content(), 0o644),
+        ]
+
+    def backend_changed(self) -> bool:
+        return any(not path.is_file() or path.read_bytes() != data
+                   or path.stat().st_mode & 0o777 != mode
+                   for path, data, mode in self.backend_files())
+
+    def ensure_service(self, changed: bool) -> None:
+        if self.no_start or self.dry_run:
+            return
+        if changed:
+            self.run(["systemctl", "--user", "daemon-reload"])
+        enabled = subprocess.run(["systemctl", "--user", "is-enabled", "--quiet", SERVICE],
+                                 capture_output=True, timeout=15)
+        if enabled.returncode:
+            self.run(["systemctl", "--user", "enable", SERVICE])
+        if changed:
+            self.run(["systemctl", "--user", "restart", SERVICE])
+        else:
+            active = subprocess.run(["systemctl", "--user", "is-active", "--quiet", SERVICE],
+                                    capture_output=True, timeout=15)
+            if active.returncode:
+                self.run(["systemctl", "--user", "start", SERVICE])
+
     def preflight(self) -> None:
-        needed = [self.source / "shader_watcher.py", self.source / "systemd" / SERVICE,
-                  self.source / "plugin/manifest.json"]
+        needed = [self.source / "shader_watcher.py", self.source / "systemd" / SERVICE]
+        if not self.backend_only:
+            needed.append(self.source / "plugin/manifest.json")
         for path in needed:
             if not path.is_file():
                 raise InstallError(f"Missing applet source: {path}")
-        manifest = json.loads(needed[-1].read_text())
-        if manifest.get("id") != PLUGIN_ID:
-            raise InstallError("The plugin manifest does not identify Shader Watcher.")
-        # Validate every copied file before any mutation, including nested symlinks.
+        if not self.backend_only:
+            manifest = json.loads(needed[-1].read_text())
+            if manifest.get("id") != PLUGIN_ID:
+                raise InstallError("The plugin manifest does not identify this applet.")
+            self.read_shell()
         self.validate_targets()
-        self.read_shell()
         if not self.no_start and not self.dry_run:
             for executable in ("systemctl", "quickshell"):
                 if not shutil.which(executable):
@@ -195,23 +230,25 @@ class Installer:
 
     def install(self) -> None:
         self.preflight()
-        shell = self.shell_data(True)
-        # Source files are copied, not linked to a checkout that might move or be deleted.
-        self.write(self.library / "shader_watcher.py", (self.source / "shader_watcher.py").read_bytes())
-        for path in sorted((self.source / "plugin").rglob("*")):
-            if path.is_file() and not path.is_symlink():
-                self.write(self.plugin / path.relative_to(self.source / "plugin"), path.read_bytes())
-        self.write(self.launcher, self.launcher_content(), 0o755)
-        self.write(self.service, self.service_content())
-        mode = (self.shell.stat().st_mode & 0o777) if self.shell.exists() else 0o644
-        self.write(self.shell, shell, mode)
-        self.run(["systemctl", "--user", "daemon-reload"])
-        self.run(["systemctl", "--user", "enable", SERVICE])
-        self.run(["systemctl", "--user", "restart", SERVICE])
-        self.reload_shell()
+        shell = None if self.backend_only else self.shell_data(True)
+        changed = self.backend_changed()
+        if changed:
+            if not self.no_start and not self.dry_run and self.service.exists():
+                self.run(["systemctl", "--user", "stop", SERVICE])
+        for path, content, mode in self.backend_files():
+            self.write(path, content, mode)
+        if not self.backend_only:
+            for path in sorted((self.source / "plugin").rglob("*")):
+                if path.is_file() and not path.is_symlink():
+                    self.write(self.plugin / path.relative_to(self.source / "plugin"), path.read_bytes())
+            mode = (self.shell.stat().st_mode & 0o777) if self.shell.exists() else 0o644
+            self.write(self.shell, shell, mode)
+        self.ensure_service(changed)
+        if not self.backend_only:
+            self.reload_shell()
 
     def uninstall(self) -> None:
-        self.validate_targets()
+        self.validate_targets(include_ui=True)
         shell = self.shell_data(False)  # Validate first: malformed settings must stay untouched.
         # Stopping the daemon releases the cap; never stop the Fossilize scopes.
         # A repeat uninstall has no unit file and must remain successful.
@@ -245,6 +282,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--uninstall", action="store_true", help="remove only this applet; keep throttle preferences and backups")
     parser.add_argument("--dry-run", action="store_true", help="show affected paths without changing files or services")
+    parser.add_argument("--backend-only", action="store_true", help="install or update the service without a separate tray icon")
     parser.add_argument("--no-start", action="store_true", help="install files only; skip systemd and Omarchy IPC")
     parser.add_argument("--home", type=Path, help="isolated home for testing or staging (requires --no-start)")
     args = parser.parse_args(argv)
@@ -252,7 +290,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--home requires --no-start to protect the active desktop")
     if os.geteuid() == 0 and not args.home:
         parser.error("run as the desktop user, without sudo")
-    installer = Installer(Path(__file__).parent, args.home, no_start=args.no_start, dry_run=args.dry_run)
+    installer = Installer(Path(__file__).parent, args.home, no_start=args.no_start, dry_run=args.dry_run,
+                          backend_only=True if args.backend_only else None)
     try:
         if args.uninstall:
             installer.uninstall()
@@ -266,7 +305,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{verb}: {path}")
     if installer.backup:
         print(f"Backups: {installer.backup}")
-    if not args.dry_run:
+    if not args.dry_run and installer.backend_only and not args.uninstall:
+        print("Backend checked; Game Center owns the tray controls.")
+    elif not args.dry_run:
         print("Shader Watcher removed. Preferences were preserved." if args.uninstall
               else "Shader Watcher installed in the Omarchy tray. Open the tray drawer to set its CPU budget.")
     return 0

@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .catalog import BY_ID, OPTIONS, PRESETS
+from .catalog import BY_ID, OPTIONS, PRESETS, GAMING_ALIASES
 from .engine import REPO, Context, Engine
 
 
@@ -75,9 +75,11 @@ def main(argv=None):
         unknown = set(configs) - set(BY_ID)
         if unknown:
             raise ValueError("Unknown config options: " + ", ".join(sorted(unknown)))
+        configs = {GAMING_ALIASES.get(key, key): value for key, value in configs.items()}
         chosen = []
         for item in getattr(a, "options", []):
             chosen.extend(PRESETS.get(item, (item,)))
+        chosen = list(dict.fromkeys(GAMING_ALIASES.get(item, item) for item in chosen))
         if a.command == "list":
             data = {
                 "ok": True,

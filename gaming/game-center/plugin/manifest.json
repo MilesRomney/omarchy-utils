@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "omarchyutils.game-center",
+  "name": "Game Center",
+  "version": "1.0.0",
+  "author": "OmarchyUtils",
+  "description": "Game optimization and Steam shader activity in one panel",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Widget.qml" },
+  "barWidget": {
+    "displayName": "Game Center",
+    "description": "Game mode, background shader budgets and runtime activity",
+    "category": "System",
+    "allowMultiple": false
+  }
+}

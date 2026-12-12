@@ -312,7 +312,7 @@ class History:
                 ]
             )
             paths.add(home / ".config/omarchy/extensions/omarchy-menu.jsonc")
-            if feature in ["dock", "steam-shaders"]:
+            if feature in ["dock", "steam-shaders", "game-mode", "game-center"]:
                 paths.add(home / ".config/omarchy/shell.json")
             names = {
                 "bindings": [
@@ -346,19 +346,23 @@ class History:
                 paths.update((home / ".local/share/applications").glob("*.desktop"))
             if feature == "themify":
                 paths.add(home / ".config/omarchy/hooks/theme-set.d/80-themify")
-            if feature == "steam-shaders":
+            if feature in ("steam-shaders", "game-mode"):
+                app = "shader-watcher" if feature == "steam-shaders" else "game-mode"
                 trees.extend(
                     [
-                        home / ".config/omarchy/plugins/omarchyutils.shader-watcher",
-                        home / ".local/share/omarchyutils/shader-watcher",
+                        home / ".config/omarchy/plugins" / ("omarchyutils." + app),
+                        home / ".local/share/omarchyutils" / app,
                     ]
                 )
                 paths.update(
                     [
-                        home / ".local/bin/shader-watcher",
-                        home / ".config/systemd/user/shader-watcher.service",
+                        home / ".local/bin" / app,
+                        home / ".config/systemd/user" / (app + ".service"),
                     ]
                 )
+            if feature == "game-center":
+                trees.append(home / ".config/omarchy/plugins/omarchyutils.game-center")
+                paths.add(self.state.parent.parent / "game-center/migration.json")
             if feature == "zen-app":
                 trees.append(home / ".local/share/zen-app/lib")
                 paths.update(
@@ -398,7 +402,7 @@ class History:
         for unit in (
             SERVICES.get(feature, [])
             if self.system
-            else (["shader-watcher.service"] if feature == "steam-shaders" else [])
+            else ({"steam-shaders": ["shader-watcher.service"], "game-mode": ["game-mode.service"]}.get(feature, []))
         ):
             base = ["systemctl", *([] if self.system else ["--user"])]
             result["services"][unit] = {
@@ -554,7 +558,11 @@ class History:
                         "journal.omarchyutils-archive-" + str(time.time_ns())
                     )
                     directory.rename(journal_archive)
-            if not self.system and feature == "steam-shaders":
+            if not self.system and feature == "game-mode":
+                # Stop before restoring/removing the helper: ExecStopPost needs
+                # the installed executable to release every resource limit.
+                self.checked("systemctl", "--user", "stop", "game-mode.service")
+            if not self.system and feature in ("steam-shaders", "game-mode"):
                 for unit, original in before.get("services", {}).items():
                     final = after["services"].get(unit, {})
                     if original.get("enabled") not in [
@@ -626,7 +634,7 @@ class History:
 
     def restore_runtime(self, feature, before, after, config):
         base = ["systemctl", *([] if self.system else ["--user"])]
-        if not self.system and feature == "steam-shaders":
+        if not self.system and feature in ("steam-shaders", "game-mode"):
             self.checked(*base, "daemon-reload")
         for unit, original in before.get("services", {}).items():
             final = after.get("services", {}).get(unit, {})
